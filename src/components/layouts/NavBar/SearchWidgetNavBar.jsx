@@ -2,13 +2,13 @@ import React from "react";
 
 const SearchWidgetNavBar = () => {
   return (
-    <form className="mx-16  flex h-12 grow">
+    <form className="mx-auto w-9/12 justify-start flex h-10 grow">
       <input
         type="text"
-        className=" w-full border-2 px-6 py-2 rounded-l-md border-brown bg-white/[.3] focus:bg-white/[.8]  duration-500  transition  text-black font-bold  bg-opacity outline-0 "
+        className=" w-10/12 border-2 px-6 rounded-l-md border-brown bg-white/[.3] focus:bg-white/[.8]  duration-500  transition  text-black font-bold  bg-opacity outline-0"
         placeholder="Buscar en más de 200 productos..."
       />
-      <button className="pointer py-3 px-5 rounded-r-lg text-white bg-brown  ">
+      <button className="pointer px-5 rounded-r-lg text-white bg-brown  ">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"

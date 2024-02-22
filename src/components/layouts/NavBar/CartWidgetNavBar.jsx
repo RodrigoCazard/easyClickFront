@@ -6,12 +6,11 @@ const CartWidgetNavBar = () => {
     <div className="flex items-center">
       <Badge content="5" placement="top-end" className="bg-proRed font-bold">
         <div className=" ml-0 lg:ml-10 cursor-pointer">
-          <ShoppingCartRoundedIcon fontSize="large" />
+          <ShoppingCartRoundedIcon />
         </div>
       </Badge>
       <div className=" text-base ml-8 md:block hidden">
-        <p>Carrito</p>
-        <p className=" -mt-1 text-proRed font-bold text-lg whitespace-nowrap ">
+        <p className=" text-proRed font-bold text-lg whitespace-nowrap ">
           US$ 30
         </p>
       </div>
