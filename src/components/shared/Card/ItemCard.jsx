@@ -1,5 +1,5 @@
 import React from "react";
-import img from '../../../assets/mamut-ymago-2-scaled.jpg'
+import img from "../../../assets/mamut-ymago-2-scaled.jpg";
 
 const ItemCard = () => {
   return (
@@ -8,14 +8,16 @@ const ItemCard = () => {
         <img
           src={img}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-100 group-hover:opacity-0"
+          className="absolute inset-0 h-full w-full object-cover opacity-100 group-hover:blur-sm transition duration-300"
         />
-
-        <img
-          src={img}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100"
-        />
+        <div className=" absolute inset-0 flex items-center justify-center flex-col gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <button className="bg-black font-bold hover:bg-white  hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100 transition-all duration-300 ">
+            Agregar al carrito
+          </button>
+          <button className="bg-black font-bold hover:bg-white hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100   transition-all duration-300">
+            Ver Detalles
+          </button>
+        </div>
       </div>
 
       <div className="relative bg-white pt-3">

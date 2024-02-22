@@ -63,7 +63,7 @@ export default function Carousel() {
     ],
   };
   return (
-    <Slider {...settings} className="px-10">
+    <Slider {...settings} className="px-10 py-10">
       <Card />
       <Card />
       <Card />
