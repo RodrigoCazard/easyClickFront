@@ -11,11 +11,11 @@ function App() {
     <>
       <Navbar></Navbar>
       <Hero></Hero>
-      <Section
+      {/* <Section
         title="destacados"
         backgroundColor="greySection"
         content={<Carousel />}
-      ></Section>{" "}
+      ></Section>{" "} */}
     </>
   );
 }
