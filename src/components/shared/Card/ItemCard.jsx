@@ -20,10 +20,10 @@ const ItemCard = () => {
 
       <div className="relative bg-white pt-3">
         <h3 className="text-sm text-gray-700 group-hover:underline group-hover:underline-offset-4">
-          Limited Edition Sports Trainer
+          Mueble de ejemplo
         </h3>
 
-        <p className="mt-1.5 tracking-wide text-gray-900">$189.99</p>
+        <p className="mt-1.5 tracking-wide text-gray-900">$1899.98</p>
       </div>
     </a>
   );
