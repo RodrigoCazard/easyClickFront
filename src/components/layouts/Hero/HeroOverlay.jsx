@@ -5,7 +5,7 @@ const HeroOverlay = () => {
   return (
     <div className=" absolute inset-0 z-10 mx-10 flex justify-center h-full flex-col  items-center">
       <div className=" lg:mt-[160px] lg:text-center md:text-start xs:text-center text-center container">
-        <p className="lg:text-8xl md:text-7xl text-5xl  text-brown ">
+        <p className="2xl:text-8xl lg:text-7xl md:text-6xl text-5xl  text-brown ">
           Hogar, mascotas y exhibidores
         </p>
         <p className=" mt-5 mb-14 lg:px-36 px-2 lg:text-2xl text-xl  text-white ">
