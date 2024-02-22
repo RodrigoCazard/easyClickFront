@@ -1,0 +1,11 @@
+import React from "react";
+
+const ProfileButtonNavBar = () => {
+  return (
+    <button className=" transition hover:bg-green font-bold bg-white/[.1] hover:border-green  text-white py-2 px-6 border-2  rounded-lg">
+      Ingresar
+    </button>
+  );
+};
+
+export default ProfileButtonNavBar;
