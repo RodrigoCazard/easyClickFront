@@ -10,11 +10,11 @@ const ItemCard = () => {
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-100 group-hover:blur-sm transition duration-300"
         />
-        <div className=" absolute inset-0 flex items-center justify-center flex-col gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <button className="bg-black font-bold hover:bg-white  hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100 transition-all duration-300 ">
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 text-center transition-opacity duration-300 h-fit w-[180px]">
+          <button className="bg-black font-bold hover:bg-white my-2 hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100 transition-all duration-300 ">
             Agregar al carrito
           </button>
-          <button className="bg-black font-bold hover:bg-white hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100   transition-all duration-300">
+          <button className="bg-black font-bold hover:bg-white my-2 hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100   transition-all duration-300">
             Ver Detalles
           </button>
         </div>
