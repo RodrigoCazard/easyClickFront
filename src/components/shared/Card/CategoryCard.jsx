@@ -2,7 +2,7 @@ import React from "react";
 
 const CategoryCard = ({ img, title }) => {
   return (
-    <div className="w-full h-auto cursor-pointer z-20 relative group overflow-hidden rounded-lg ">
+    <div className="w-full h-auto cursor-pointer z-20 relative group overflow-hidden rounded-lg my-12">
       <div className="overflow-hidden rounded-lg">
         <img
           src={img}
