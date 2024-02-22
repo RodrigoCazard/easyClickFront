@@ -3,8 +3,8 @@ import ButtonGreen from "../../core/Button/Button";
 
 const HeroOverlay = () => {
   return (
-    <div className=" absolute inset-0 z-10 flex justify-center  flex-col  items-center">
-      <div className=" md:mt-20 mt-0 lg:text-center md:text-start xs:text-center text-center container">
+    <div className=" absolute inset-0 z-10 mx-10 flex justify-center h-full flex-col  items-center">
+      <div className=" lg:mt-[160px] lg:text-center md:text-start xs:text-center text-center container">
         <p className="lg:text-8xl md:text-7xl text-5xl  text-brown ">
           Hogar, mascotas y exhibidores
         </p>

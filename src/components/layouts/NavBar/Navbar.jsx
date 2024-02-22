@@ -10,7 +10,7 @@ import ProfileButtonNavBar from "./ProfileButtonNavBar";
 import { SiderBar } from "../SiderBar/SideBar";
 const Navbar = () => {
   return (
-    <div className="fixed z-50 bg-gradient-to-b from-black   to-transparent text-white w-screen  ">
+    <div className="absolute z-50 bg-gradient-to-b from-black   to-transparent text-white w-screen  ">
       {" "}
       <div className="py-6 sm:px-12 px-6 flex items-center  justify-between ">
         <div className="lg:hidden">

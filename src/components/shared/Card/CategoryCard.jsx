@@ -2,13 +2,15 @@ import React from "react";
 
 const CategoryCard = ({ img, title }) => {
   return (
-    <div className=" w-96 h-auto cursor-pointer z-20 relative group ">
-      <img
-        src={img}
-        alt={title}
-        className=" rounded-lg group-hover:blur-sm transition duration-500 "
-      />
-      <h3 className="absolute text-xl font-bold group-hover:hidden  transition duration-500  bottom-0 right-0 p-5">
+    <div className="w-full h-auto cursor-pointer z-20 relative group overflow-hidden rounded-lg ">
+      <div className="overflow-hidden rounded-lg">
+        <img
+          src={img}
+          alt={title}
+          className="rounded-lg transition-transform duration-500 transform group-hover:scale-110"
+        />
+      </div>
+      <h3 className="absolute text-xl rounded-tl-lg font-bold bottom-0 right-0 p-5 bg-white bg-opacity-75 backdrop-blur-md">
         {title}
       </h3>
     </div>

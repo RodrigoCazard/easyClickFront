@@ -9,7 +9,7 @@ const CartWidgetNavBar = () => {
           <ShoppingCartRoundedIcon fontSize="large" />
         </div>
       </Badge>
-      <div className=" text-base ml-8 hidden">
+      <div className=" text-base ml-8 md:block hidden">
         <p>Carrito</p>
         <p className=" -mt-1 text-proRed font-bold text-lg whitespace-nowrap ">
           US$ 30

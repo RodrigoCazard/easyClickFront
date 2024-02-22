@@ -1,7 +1,7 @@
 import React from "react";
 
 import Slider from "react-slick";
-import Card from "../Card/Card";
+import Card from "../Card/ItemCard";
 
 function SampleNextArrow(props) {
   const { className, style, onClick } = props;
@@ -34,6 +34,7 @@ export default function Carousel() {
     slidesToScroll: 3,
     nextArrow: <SampleNextArrow />,
     prevArrow: <SamplePrevArrow />,
+    arrows: false,
     responsive: [
       {
         breakpoint: 1024,
@@ -62,7 +63,7 @@ export default function Carousel() {
     ],
   };
   return (
-    <Slider {...settings} className="mx-auto lg:container ">
+    <Slider {...settings} className="px-10">
       <Card />
       <Card />
       <Card />
