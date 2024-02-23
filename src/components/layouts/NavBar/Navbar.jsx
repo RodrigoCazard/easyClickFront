@@ -14,7 +14,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > window.innerHeight / 2;
+      const isScrolled = window.scrollY > 1;
       setScrolled(isScrolled);
     };
 
@@ -39,24 +39,30 @@ const Navbar = () => {
           scrolled ? "py-1 " : "py-6"
         } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
-        <div className="lg:hidden">
-          <SiderBar></SiderBar>
-        </div>
         <div className=" sm:block w-max">
           <ImgNavBar />
         </div>
-        <div className="w-full lg:block hidden">
-          <SearchWidgetNavBar />
+        <div>
+          <SiderBar></SiderBar>
         </div>
+        {scrolled && (
+          <>
+            {" "}
+            <div className="w-full lg:block hidden">
+              <SearchWidgetNavBar />
+            </div>
+            <div className=" lg:block hidden">
+              <ProfileButtonNavBar scrolled={scrolled} />
+            </div>
+          </>
+        )}
+        {scrolled && <CartWidgetNavBar />}
+      </div>
+      {scrolled && (
         <div className=" lg:block hidden">
-          <ProfileButtonNavBar scrolled={scrolled} />
+          <CategorysNavWidget />
         </div>
-
-        <CartWidgetNavBar />
-      </div>
-      <div className=" lg:block hidden">
-        <CategorysNavWidget />
-      </div>
+      )}
     </div>
   );
 };

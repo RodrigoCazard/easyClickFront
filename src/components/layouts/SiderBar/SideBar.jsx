@@ -24,7 +24,12 @@ export function SiderBar() {
         sx={{ cursor: "pointer" }}
       ></MenuRoundedIcon>
 
-      <Drawer open={open} onClose={closeDrawer} overlay={false}>
+      <Drawer
+        open={open}
+        onClose={closeDrawer}
+        overlay={false}
+        placement="right"
+      >
         <div className="mb-2 flex items-center justify-between p-4">
           <Typography variant="h5" color="blue-gray">
             Easy Click
