@@ -15,9 +15,9 @@ const CategorysNavWidget = () => {
               </div>
             </li>
           ))}
-          <li className=" list-none py-1  ml-auto cursor-pointer hover:scale-105 transition font-octarineBold">
-            {" "}
+          <li className=" group list-none py-1 ml-auto hover:-translate-y-1 transition cursor-pointer relative w-fit  block text-lg font-octarineBold">
             Contacto{" "}
+            <div className="  h-[2px] block  group-hover:scale-x-100  groupcontact-hover:translate-y-1 bg-white scale-x-0 transform-scale-0  transition  duration-300  origin-center"></div>
           </li>
         </ul>
       </div>

@@ -4,6 +4,7 @@ import Hero from "./components/layouts/Hero/Hero";
 import Navbar from "./components/layouts/NavBar/Navbar";
 import Section from "./components/layouts/Section/Section";
 import SubCategories from "./components/layouts/SubCategories/SubCategories";
+import Wholesale from "./components/layouts/Wholesale/Wholesale";
 
 import ItemCarousel from "./components/shared/Carousel/ItemCarousel";
 function App() {
@@ -17,6 +18,7 @@ function App() {
         content={<ItemCarousel />}
       ></Section>{" "}
       <Section backgroundColor={"brown"} content={<SubCategories />}></Section>{" "}
+      <Wholesale />
     </>
   );
 }

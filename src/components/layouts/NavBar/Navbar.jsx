@@ -27,16 +27,16 @@ const Navbar = () => {
 
   return (
     <div
-      className={`lg:absolute fixed z-50 w-full transition-transform ${
+      className={` fixed z-50 w-full transition-transform  ${
         scrolled
-          ? "bg-white  text-black shadow-md  "
-          : "bg-gradient-to-b from-black to-transparent  text-white "
+          ? "bg-white  text-black shadow-md "
+          : "bg-gradient-to-b from-black to-transparent   text-white "
       }`}
     >
       {" "}
       <div
         className={` ${
-          scrolled ? "py-2 " : "py-6"
+          scrolled ? "py-1 " : "py-6"
         } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
         <div className="lg:hidden">
@@ -49,7 +49,7 @@ const Navbar = () => {
           <SearchWidgetNavBar />
         </div>
         <div className=" lg:block hidden">
-          <ProfileButtonNavBar />
+          <ProfileButtonNavBar scrolled={scrolled} />
         </div>
 
         <CartWidgetNavBar />

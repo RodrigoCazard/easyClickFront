@@ -13,7 +13,7 @@ const config = {
       transparent: "transparent",
       current: "currentColor",
       greenBackground: "#9fb6a9",
-      green: "#668475",
+      green: "#446b24",
       brown: "#bf7940",
       brownHover: "#d8ab7a",
       brownLetter: "#935a29",
