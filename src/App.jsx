@@ -1,31 +1,22 @@
-import { useEffect } from "react";
 import "./App.css";
 import Hero from "./components/layouts/Hero/Hero";
 
 import Navbar from "./components/layouts/NavBar/Navbar";
 import Section from "./components/layouts/Section/Section";
+import SubCategories from "./components/layouts/SubCategories/SubCategories";
 
-import Carousel from "./components/shared/Carousel/Carousel";
-
-import AOS from "aos";
-import "aos/dist/aos.css";
+import ItemCarousel from "./components/shared/Carousel/ItemCarousel";
 function App() {
-  useEffect(() => {
-    AOS.init({ once: true, offset: 500 });
-  }, []);
-
   return (
     <>
       <Navbar></Navbar>
       <Hero></Hero>
-      <div data-aos="fade-up">
-        <Section
-          data-aos="fade-up"
-          title="destacados"
-          backgroundColor="greySection"
-          content={<Carousel />}
-        ></Section>{" "}
-      </div>
+      <Section
+        title="destacados"
+        large
+        content={<ItemCarousel />}
+      ></Section>{" "}
+      <Section backgroundColor={"brown"} content={<SubCategories />}></Section>{" "}
     </>
   );
 }

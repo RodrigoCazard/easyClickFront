@@ -1,11 +1,36 @@
 import React, { Children } from "react";
 
-const Section = ({ title, backgroundColor, content }) => {
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+const Section = ({ title, backgroundColor, content, large }) => {
+  useEffect(() => {
+    AOS.init({ once: true, offset: 500 });
+  }, []);
+
   return (
-    <section className='py-12 '>
-      <h2 className="text-center text-3xl uppercase font-bold ">{title}</h2>
-      {content}
-    </section>
+    <>
+      {large ? (
+        <section className="py-12 px-0 " data-aos="fade-up">
+          <h2 className=" text-center  text-3xl uppercase font-bold ">
+            {title}
+          </h2>
+          {content}
+        </section>
+      ) : (
+        <div className={`bg-${backgroundColor}/[0.1]`}>
+          <section
+            className="mx-auto container py-12 lg:px-0 px-5 "
+            data-aos="fade-up"
+          >
+            <h2 className="text-center text-3xl uppercase font-bold ">
+              {title}
+            </h2>
+            {content}
+          </section>
+        </div>
+      )}
+    </>
   );
 };
 

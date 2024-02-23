@@ -28,7 +28,7 @@ const config = {
       secondary: "#446b24",
       accent: "#36872c",
       primaryDark: "#2c1b0f",
-
+      test: "#f3e4db",
     },
     container: {
       padding: {
@@ -36,15 +36,15 @@ const config = {
         sm: "0rem",
         lg: "0rem",
         xl: "3rem",
-        "2xl": "10rem",
+        "2xl": "3rem",
       },
     },
     extend: {
       fontFamily: {
-        octarineBold: ['OctarineBold', 'sans-serif'],
-        octarineBoldOblique: ['OctarineBoldOblique', 'sans-serif'],
-        octarineLight: ['OctarineLight', 'sans-serif'],
-        publicPlayRegular: ['PublicPlayRegular', 'sans-serif'],
+        octarineBold: ["OctarineBold", "sans-serif"],
+        octarineBoldOblique: ["OctarineBoldOblique", "sans-serif"],
+        octarineLight: ["OctarineLight", "sans-serif"],
+        publicPlayRegular: ["PublicPlayRegular", "sans-serif"],
       },
     },
   },

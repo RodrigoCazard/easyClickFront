@@ -1,5 +1,5 @@
 import React from "react";
-import img from "../../../assets/mamut-ymago-2-scaled.jpg";
+import img from "../../../../public/assets/imgs/mamut-ymago-2-scaled.jpg";
 
 const ItemCard = () => {
   return (
@@ -20,12 +20,14 @@ const ItemCard = () => {
         </div>
       </div>
 
-      <div className="relative bg-white pt-3">
+      <div className="relative bg-white pt-3 sm:ml-4  sm:text-start text-center">
         <h3 className="text-md text-gray-700 group-hover:underline group-hover:underline-offset-4 font-octarineBold ">
           Mueble de ejemplo
         </h3>
 
-        <p className="mt-1.5 tracking-wide text-gray-900 font-octarineBold">$1899.98</p>
+        <p className="mt-1.5 tracking-wide text-gray-900 font-octarineBold">
+          $1899.98
+        </p>
       </div>
     </a>
   );

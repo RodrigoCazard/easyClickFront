@@ -1,5 +1,5 @@
 import React from "react";
-import Img from "../../../assets/logoEjemplo_coloreado.png";
+import Img from "../../../../public/assets/imgs/logoEjemplo_coloreado.png";
 const ImgNavBar = () => {
   return (
     <img

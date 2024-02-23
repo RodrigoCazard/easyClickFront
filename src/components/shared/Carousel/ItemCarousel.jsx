@@ -1,14 +1,24 @@
 import React from "react";
-
+import ArrowBackIosRoundedIcon from "@mui/icons-material/ArrowBackIosRounded";
 import Slider from "react-slick";
 import Card from "../Card/ItemCard";
-
+import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
 function SampleNextArrow(props) {
   const { className, style, onClick } = props;
   return (
-    <div
-      className={className}
-      style={{ ...style, display: "block", background: "red" }}
+    <ArrowBackIosRoundedIcon
+      className="hover:scale-150 hover:transition-all "
+      fontSize="large"
+      style={{
+        cursor: "pointer",
+        display: "block",
+
+        position: "absolute",
+        top: "50%",
+        right: "3%",
+        transform: "rotate(180deg)",
+        zIndex: 1,
+      }}
       onClick={onClick}
     />
   );
@@ -17,15 +27,24 @@ function SampleNextArrow(props) {
 function SamplePrevArrow(props) {
   const { className, style, onClick } = props;
   return (
-    <div
-      className={className}
-      style={{ ...style, display: "block", background: "green" }}
+    <ArrowBackIosRoundedIcon
+      className="hover:scale-150 hover:transition "
+      fontSize="large"
+      style={{
+        cursor: "pointer",
+        display: "block",
+
+        position: "absolute",
+        top: "50%",
+        left: "3%",
+
+        zIndex: 1,
+      }}
       onClick={onClick}
     />
   );
 }
-
-export default function Carousel() {
+export default function ItemCarousel() {
   var settings = {
     dots: false,
     infinite: true,
@@ -34,7 +53,7 @@ export default function Carousel() {
     slidesToScroll: 4,
     nextArrow: <SampleNextArrow />,
     prevArrow: <SamplePrevArrow />,
-    arrows: false,
+
     responsive: [
       {
         breakpoint: 3000,
@@ -72,7 +91,7 @@ export default function Carousel() {
     ],
   };
   return (
-    <Slider {...settings} className="px-10 pt-10">
+    <Slider {...settings} className=" pt-10">
       <Card />
       <Card />
       <Card />

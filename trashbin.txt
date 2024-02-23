@@ -1,0 +1,242 @@
+=true
+ 
+backgroundColor="greySection"
+ 
+     </div>
+ 
+      <div data-aos="fade-up">
+ 
+      </div>
+ 
+      <div data-aos="fade-up">
+ 
+w-screen 
+ 
+transition-all
+ 
+ransition
+ 
+hover:transition
+ 
+duration-300
+ 
+  "&:hover": {
+          transform: "scale(1.5)",
+        },
+ 
+// Asegura que esté por encima del slider
+ 
+// Ajusta la posición horizontal aquí
+ 
+// Ajusta la posición horizontal aquí
+ 
+ // Asegura que esté por encima del slider
+ 
+    background: "red",
+ 
+ background: "green",
+ 
+   className={className}
+ 
+  ...style,
+ 
+...style,
+ 
+ className={className}
+ 
+ ...style,
+ 
+  ...style,
+ 
+ className={className}
+ 
+ transform: "translateY(-50%)", // Centra verticalmente
+ 
+2
+ 
+  style={{
+        display: "block",
+        background: "red",
+      }}
+ 
+      style={{ ...style, display: "absolute", background: "green" }}
+ 
+...style,
+ 
+   transform: "ranslate(20px)",
+ 
+ranslate t
+ 
+ arrows: true,
+ 
+mport Carousel from "./components/shared/Carousel/Carousel";
+ 
+after:absolute after:-bottom-3 after:blur-sm after:left-0 after:w-full after:h-4 after:z-50  after:bg-gradient-to-b from-black to-white
+ 
+after:outline
+ 
+bg-brown
+ 
+roRed
+ 
+py-10 md:
+ 
+gap-2
+ 
+gap-3 
+ 
+ items-center  flex-col
+ 
+justify-center
+ 
+inset-0 flex
+ 
+ dots: true,
+ 
+ dots: true,
+ 
+dots: true,
+ 
+   {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+ 
+className="outline"
+ 
+ {" "}
+        Hola
+ 
+  const aos = () => {}
+ 
+  <script>
+      AOS.init({ once: true });
+    </script>
+ 
+over:scale-105
+ 
+hover:scale-105
+ 
+hover:transform-x-105
+ 
+hover:scale-x-1 
+ 
+roup-
+ 
+after:content-[' '] afteRr
+ 
+hite
+ 
+import ButtonGreen from "../../core/Button/Button";
+ 
+Green
+ 
+flex
+ 
+   <img
+          src={img}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100"
+        />
+ 
+group
+ 
+y-20 
+ 
+/* 
+ 
+*/}
+ 
+ w-screen 
+ 
+w-full
+ 
+lassName="relative w-full"
+ 
+      </div>
+ 
+      <div className="relative ">
+ 
+lassName="relative "
+ 
+py-14
+ 
+nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />,
+ 
+className="mx-auto lg:container "
+ 
+        </div>
+ 
+        <div className="">
+ 
+mt-2 
+ 
+-full h-auto
+ 
+w-full h-vh
+ 
+h-screen w-full
+ 
+h-screen w-full
+ 
+ h-96
+ 
+w-screen
+ 
+w-screen
+ 
+w-screen
+ 
+ h-full
+ 
+h-ful
+ 
+h-lvh
+ 
+h-lvh
+ 
+ mt-10
+ 
+md:mt-[200px]
+ 
+ h-screen w-screen
+ 
+h-full w-screen
+ 
+md:mt-20
+ 
+ h-lvh
+ 
+h-[800px]
+ 
+800
+ 
+ixed 
+ 
+/*
+ 
+px-10
+ 
+justify-center
+ 
+rounded-br-lg
+ 
+ontainer 
+ 
+flex justify-center
+ 
+container
+ 
+justify-center 
+ 
+flex
+ 
+flex-wrap
+ 
+className="overflow-x-hidden"
+ 
