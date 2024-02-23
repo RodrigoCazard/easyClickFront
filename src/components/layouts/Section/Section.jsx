@@ -5,13 +5,13 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 const Section = ({ title, backgroundColor, content, large }) => {
   useEffect(() => {
-    AOS.init({ once: true, offset: 500 });
+    AOS.init({ once: true, offset: 400 });
   }, []);
 
   return (
     <>
       {large ? (
-        <section className="py-12 px-0 " data-aos="fade-up">
+        <section className="py-16 md:py-28 px-0 " data-aos="fade-up">
           <h2 className=" text-center  text-3xl uppercase font-bold ">
             {title}
           </h2>
@@ -20,7 +20,7 @@ const Section = ({ title, backgroundColor, content, large }) => {
       ) : (
         <div className={`bg-${backgroundColor}/[0.1]`}>
           <section
-            className="mx-auto container py-12 lg:px-0 px-5 "
+            className="mx-auto container py-16 md:py-28 lg:px-0 px-5 "
             data-aos="fade-up"
           >
             <h2 className="text-center text-3xl uppercase font-bold ">

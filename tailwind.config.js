@@ -35,8 +35,8 @@ const config = {
         DEFAULT: "0rem",
         sm: "0rem",
         lg: "0rem",
-        xl: "3rem",
-        "2xl": "3rem",
+        xl: "4rem",
+        "2xl": "4rem",
       },
     },
     extend: {
