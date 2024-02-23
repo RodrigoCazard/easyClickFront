@@ -10,7 +10,7 @@ const CategoryCard = ({ img, title }) => {
           className="rounded-lg transition-transform duration-500 transform group-hover:scale-110"
         />
       </div>
-      <h3 className="absolute text-xl rounded-tl-lg font-bold bottom-0 right-0 p-5 bg-white bg-opacity-75 backdrop-blur-md">
+      <h3 className="absolute text-xl rounded-tl-lg bottom-0 right-0 p-5 bg-white bg-opacity-75 backdrop-blur-md font-octarineBold">
         {title}
       </h3>
     </div>

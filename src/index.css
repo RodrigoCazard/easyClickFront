@@ -1,3 +1,27 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+      font-family: 'OctarineBold';
+      src: url('./assets/fonts/octarine/Octarine-Bold.otf');
+}
+
+@font-face {
+      font-family: 'OctarineBoldOblique';
+      src: url('./assets/fonts/octarine/Octarine-BoldOblique.otf');
+}
+
+@font-face {
+      font-family: 'OctarineLight';
+      src: url('./assets/fonts/octarine/Octarine-Light.otf');
+}
+
+@font-face {
+      font-family: 'PublicPlayRegular';
+      src: url('./assets/fonts/publicaplayregular/PublicaPlay-Regular.otf');
+}
+
+body {
+      background-color: #f9f1ec;
+}

@@ -5,7 +5,7 @@ const SearchWidgetNavBar = () => {
     <form className="mx-auto w-9/12 justify-start flex h-10 grow">
       <input
         type="text"
-        className=" w-10/12 border-2 px-6 rounded-l-md border-brown bg-white/[.3] focus:bg-white/[.8]  duration-500  transition  text-black font-bold  bg-opacity outline-0"
+        className=" w-10/12 border-2 px-6 rounded-l-md border-brown bg-white/[.3] focus:bg-white/[.8]  duration-500  transition  text-black font-publicPlayRegular  bg-opacity outline-0"
         placeholder="Buscar en más de 200 productos..."
       />
       <button className="pointer px-5 rounded-r-lg text-white bg-brown  ">

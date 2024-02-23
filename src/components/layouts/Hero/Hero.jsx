@@ -9,9 +9,11 @@ const Hero = () => {
       <div>
         <HeroOverlay></HeroOverlay>
       </div>
-      <div className="relative after:absolute after:bg-brown/[0.2] after:w-full after:h-full after:z-10 after:top-0 after:left-0">
-        <CarouselHero />
 
+      <div className="relative after:absolute  after:w-full after:h-full after:z-[-100] after:top-0 after:left-0 after:bg-gradient-to-b from-brown to-white "
+      >
+
+        <CarouselHero />
         <BottomHero />
       </div>
     </>

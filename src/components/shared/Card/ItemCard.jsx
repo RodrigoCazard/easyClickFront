@@ -21,7 +21,7 @@ const ItemCard = () => {
       </div>
 
       <div className="relative bg-white pt-3">
-        <h3 className="text-sm text-gray-700 group-hover:underline group-hover:underline-offset-4">
+        <h3 className="text-md text-gray-700 group-hover:underline group-hover:underline-offset-4 font-octarineBold ">
           Mueble de ejemplo
         </h3>
 

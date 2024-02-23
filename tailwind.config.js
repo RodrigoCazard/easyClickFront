@@ -14,17 +14,21 @@ const config = {
       current: "currentColor",
       greenBackground: "#9fb6a9",
       green: "#668475",
-      brown: "#935a29",
+      brown: "#bf7940",
       brownHover: "#d8ab7a",
       brownLetter: "#935a29",
       greyLetter: "#777777",
       greyBackground: "rgb(226, 219, 215)",
       greyHover: "#efebe5",
       orange: "#f06023",
-      white: "white",
-      black: "black",
+      white: "#f9f1ec",
+      black: "#080403",
       proRed: "#ee8379",
       greySection: "#f2f4f3",
+      secondary: "#446b24",
+      accent: "#36872c",
+      primaryDark: "#2c1b0f",
+
     },
     container: {
       padding: {
@@ -35,7 +39,14 @@ const config = {
         "2xl": "10rem",
       },
     },
-    extend: {},
+    extend: {
+      fontFamily: {
+        octarineBold: ['OctarineBold', 'sans-serif'],
+        octarineBoldOblique: ['OctarineBoldOblique', 'sans-serif'],
+        octarineLight: ['OctarineLight', 'sans-serif'],
+        publicPlayRegular: ['PublicPlayRegular', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 };
