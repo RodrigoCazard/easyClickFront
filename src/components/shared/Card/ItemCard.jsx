@@ -25,7 +25,7 @@ const ItemCard = () => {
           Mueble de ejemplo
         </h3>
 
-        <p className="mt-1.5 tracking-wide text-gray-900">$1899.98</p>
+        <p className="mt-1.5 tracking-wide text-gray-900 font-octarineBold">$1899.98</p>
       </div>
     </a>
   );
