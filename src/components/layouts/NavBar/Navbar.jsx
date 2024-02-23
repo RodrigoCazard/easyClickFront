@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ImgNavBar from "./ImgNavBar";
 import SearchWidgetNavBar from "./SearchWidgetNavBar";
 import CartWidgetNavBar from "./CartWidgetNavBar";
@@ -8,11 +8,37 @@ import CategorysNavWidget from "./CategorysNavWidget";
 import ProfileButtonNavBar from "./ProfileButtonNavBar";
 
 import { SiderBar } from "../SiderBar/SideBar";
+import { useState } from "react";
 const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > window.innerHeight / 2;
+      setScrolled(isScrolled);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
-    <div className="absolute z-50 bg-gradient-to-b from-black   to-transparent text-white w-full  ">
+    <div
+      className={`lg:absolute fixed z-50 w-full transition-transform ${
+        scrolled
+          ? "bg-white  text-black shadow-md  "
+          : "bg-gradient-to-b from-black to-transparent  text-white "
+      }`}
+    >
       {" "}
-      <div className="py-6 sm:px-12 px-6 flex items-center  justify-between ">
+      <div
+        className={` ${
+          scrolled ? "py-2 " : "py-6"
+        } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
+      >
         <div className="lg:hidden">
           <SiderBar></SiderBar>
         </div>
