@@ -1,15 +1,10 @@
 import React from "react";
-
+import PersonIcon from "@mui/icons-material/Person";
 const ProfileButtonNavBar = ({ scrolled }) => {
   return (
-    <button
-      className={`${
-        scrolled
-          ? "text-black border-black  hover:bg-green/[0.5]  hover:border-green/[0]"
-          : "text-white	border-white hover:bg-green  hover:border-green"
-      } transition  font-bold bg-white/[.1]    py-1 px-6 border-2   rounded-lg font-octarineBold`}
-    >
-      Ingresar
+    <button className="flex items-center space-x-2">
+      <PersonIcon />
+      <span>Ingresar</span>
     </button>
   );
 };

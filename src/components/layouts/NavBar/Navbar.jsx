@@ -29,53 +29,39 @@ const Navbar = () => {
 
   return (
     <div
-      className={` fixed z-50 w-full transition-transform  ${scrolled
-        ? "bg-gradient-to-br from-test to-white text-black  shadow-md"
-        : "bg-gradient-to-b from-black to-transparent text-white "
-        }`}
+      className={` fixed z-50 w-full transition-transform  ${
+        scrolled
+          ? "bg-gradient-to-br from-test to-white text-black  shadow-md"
+          : "bg-gradient-to-b from-black to-transparent text-white "
+      }`}
     >
       {" "}
       <div
-        className={` ${scrolled ? "py-5 " : "py-6"
-          } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
+        className={` ${
+          scrolled ? "py-3 " : "py-6"
+        } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
-        {
-          scrolled && (
-            <SiderBar></SiderBar>
-          )
-        }
-        <div className=" sm:block w-max">
+        <div className=" block xl:hidden w-max">
+          <SiderBar></SiderBar>
+        </div>
+
+        <div className=" xl:block w-max">
           <ImgNavBar />
         </div>
 
-        {!scrolled && (
-          <>
-            <div className=" sm:block w-max mr-auto">
-              <CategorysNavWidget />
-
-            </div>
-
-            <div className=" sm:block w-max">
-              <ActionNavbar />
-            </div>
-          </>
-        )}
-
-        {scrolled && (
-          <>
-            {" "}
-            <div className="w-full lg:block hidden">
-              <SearchWidgetNavBar />
-            </div>
-            <div className=" lg:block hidden">
-              <ProfileButtonNavBar scrolled={scrolled} />
-            </div>
-          </>
-        )}
-        {scrolled && (<><CartWidgetNavBar /></>)}
+        <div className=" xl:block w-max mr-auto hidden">
+          <CategorysNavWidget />
+        </div>
+        <div className="mr-8 xl:block hidden">
+          <SearchWidgetNavBar></SearchWidgetNavBar>
+        </div>
+        <div className=" xl:block hidden">
+          <ProfileButtonNavBar scrolled={scrolled} />
+        </div>
+        <div>
+          <CartWidgetNavBar />
+        </div>
       </div>
-
-
     </div>
   );
 };

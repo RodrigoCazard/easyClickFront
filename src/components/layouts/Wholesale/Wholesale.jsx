@@ -21,7 +21,7 @@ const Wholesale = () => {
             minima voluptates odio neque. Culpa alias totam veritatis sunt
             error!
           </p>
-          <ButtonGreen title={"Ver mas"}></ButtonGreen>
+          <ButtonGreen title={"Ver más"}></ButtonGreen>
         </div>
       </div>
     </div>

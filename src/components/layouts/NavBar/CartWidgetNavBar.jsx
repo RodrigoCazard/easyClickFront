@@ -9,11 +9,11 @@ const CartWidgetNavBar = () => {
           <ShoppingCartRoundedIcon />
         </div>
       </Badge>
-      <div className=" text-base ml-8 md:block hidden">
+      {/* <div className=" text-base ml-8 md:block hidden">
         <p className=" text-proRed font-bold text-lg whitespace-nowrap ">
           US$ 30
         </p>
-      </div>
+      </div> */}
     </div>
   );
 };

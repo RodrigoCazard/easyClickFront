@@ -1,6 +1,7 @@
 import React from "react";
 import Slider from "react-slick";
 import ArrowCircleDownIcon from "@mui/icons-material/ArrowCircleDown";
+import HeroOverlay from "./HeroOverlay";
 
 export default function CarouselHero() {
   var settings = {
@@ -34,6 +35,7 @@ export default function CarouselHero() {
           className="text-brown animate-bounce"
         />
       </div>
+      <HeroOverlay></HeroOverlay>>
     </div>
   );
 }

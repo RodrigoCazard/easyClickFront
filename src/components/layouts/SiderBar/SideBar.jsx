@@ -21,7 +21,7 @@ export function SiderBar() {
       <MenuRoundedIcon
         onClick={openDrawer}
         fontSize="large"
-        sx={{ cursor: "pointer", marginRight: "2.5rem" }}
+        sx={{ cursor: "pointer" }}
       ></MenuRoundedIcon>
 
       <Drawer
