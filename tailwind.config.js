@@ -22,7 +22,7 @@ const config = {
       greyBackground: "rgb(226, 219, 215)",
       greyHover: "#efebe5",
       orange: "#f06023",
-      white: "#f9f1ec",
+      white: "white",
       black: "#080403",
       proRed: "#ee8379",
       greySection: "#f2f4f3",

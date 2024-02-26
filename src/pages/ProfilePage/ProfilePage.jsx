@@ -1,11 +1,18 @@
 import React from "react";
 import Navbar from "../../components/layouts/NavBar/Navbar";
+import Profile from "./Profile";
+import Section from "../../components/layouts/Section/Section";
+import BreadCrumb from "../../components/shared/BreadCrumb/BreadCrumb";
 
+const links = [{ label: "Perfil", url: "#" }];
 const ProfilePage = () => {
   return (
-    <>
-      <Navbar />
-    </>
+    <div>
+      <Navbar variant />
+
+      <BreadCrumb links={links}></BreadCrumb>
+      <Profile />
+    </div>
   );
 };
 

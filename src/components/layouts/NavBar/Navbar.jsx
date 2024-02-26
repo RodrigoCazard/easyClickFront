@@ -9,7 +9,7 @@ import ProfileButtonNavBar from "./ProfileButtonNavBar";
 
 import { SiderBar } from "../SiderBar/SideBar";
 import { useState } from "react";
-const Navbar = () => {
+const Navbar = ({ variant }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,11 +27,15 @@ const Navbar = () => {
 
   return (
     <div
-      className={` fixed z-50 w-full transition-transform  ${
-        scrolled
-          ? "bg-gradient-to-br from-test to-white text-black  shadow-md"
-          : "bg-gradient-to-b from-black to-transparent text-white "
-      }`}
+      className={`${
+        !variant
+          ? `fixed ${
+              scrolled
+                ? "bg-white text-black  shadow-md"
+                : "bg-gradient-to-b from-black to-transparent text-white "
+            } `
+          : "block "
+      } z-50 w-full transition-transform  `}
     >
       {" "}
       <div
