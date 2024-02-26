@@ -35,7 +35,7 @@ export default function CarouselHero() {
           className="text-brown animate-bounce"
         />
       </div>
-      <HeroOverlay></HeroOverlay>>
+      <HeroOverlay></HeroOverlay>
     </div>
   );
 }
