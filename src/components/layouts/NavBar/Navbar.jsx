@@ -7,6 +7,8 @@ import CategorysNavWidget from "./CategorysNavWidget";
 
 import ProfileButtonNavBar from "./ProfileButtonNavBar";
 
+import ActionNavbar from "./ActionNavbar.jsx";
+
 import { SiderBar } from "../SiderBar/SideBar";
 import { useState } from "react";
 const Navbar = () => {
@@ -14,7 +16,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 1;
+      const isScrolled = window.scrollY > 900;
       setScrolled(isScrolled);
     };
 
@@ -27,24 +29,38 @@ const Navbar = () => {
 
   return (
     <div
-      className={` fixed z-50 w-full transition-transform  ${
-        scrolled
-          ? "bg-white  text-black shadow-md "
-          : "bg-gradient-to-b from-black to-transparent   text-white "
-      }`}
+      className={` fixed z-50 w-full transition-transform  ${scrolled
+        ? "bg-gradient-to-br from-test to-white text-black  shadow-md"
+        : "bg-gradient-to-b from-black to-transparent text-white "
+        }`}
     >
       {" "}
       <div
-        className={` ${
-          scrolled ? "py-1 " : "py-6"
-        } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
+        className={` ${scrolled ? "py-5 " : "py-6"
+          } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
+        {
+          scrolled && (
+            <SiderBar></SiderBar>
+          )
+        }
         <div className=" sm:block w-max">
           <ImgNavBar />
         </div>
-        <div>
-          <SiderBar></SiderBar>
-        </div>
+
+        {!scrolled && (
+          <>
+            <div className=" sm:block w-max mr-auto">
+              <CategorysNavWidget />
+
+            </div>
+
+            <div className=" sm:block w-max">
+              <ActionNavbar />
+            </div>
+          </>
+        )}
+
         {scrolled && (
           <>
             {" "}
@@ -56,13 +72,10 @@ const Navbar = () => {
             </div>
           </>
         )}
-        {scrolled && <CartWidgetNavBar />}
+        {scrolled && (<><CartWidgetNavBar /></>)}
       </div>
-      {scrolled && (
-        <div className=" lg:block hidden">
-          <CategorysNavWidget />
-        </div>
-      )}
+
+
     </div>
   );
 };

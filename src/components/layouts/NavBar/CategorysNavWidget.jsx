@@ -9,16 +9,16 @@ const CategorysNavWidget = () => {
         <ul className="  px-12   flex justify-start gap-12 ">
           {categories.map((category, index) => (
             <li key={index} className="group">
-              <div className="list-none py-1 hover:-translate-y-1 transition cursor-pointer relative w-fit  block text-lg font-octarineBold">
+              <div className=" list-none py-1 hover:-translate-y-1 transition cursor-pointer relative w-fit  block text-md font-octarineBold">
                 {category}
-                <div className="  h-[2px] block  group-hover:scale-x-100  group-hover:translate-y-1 bg-white scale-x-0 transform-scale-0  transition  duration-300  origin-center"></div>
+                <div className="  h-[2px] block  group-hover:scale-x-100  group-hover:translate-y-1 bg-white scale-x-0 transform-scale-0  transition  duration-300  origin-center "></div>
               </div>
             </li>
           ))}
-          <li className=" group list-none py-1 ml-auto hover:-translate-y-1 transition cursor-pointer relative w-fit  block text-lg font-octarineBold">
+          {/* <li className=" group list-none py-1 ml-auto hover:-translate-y-1 transition cursor-pointer relative w-fit  block text-lg font-octarineBold">
             Contacto{" "}
             <div className="  h-[2px] block  group-hover:scale-x-100  groupcontact-hover:translate-y-1 bg-white scale-x-0 transform-scale-0  transition  duration-300  origin-center"></div>
-          </li>
+          </li> */}
         </ul>
       </div>
     </div>

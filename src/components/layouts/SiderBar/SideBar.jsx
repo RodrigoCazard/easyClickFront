@@ -21,14 +21,14 @@ export function SiderBar() {
       <MenuRoundedIcon
         onClick={openDrawer}
         fontSize="large"
-        sx={{ cursor: "pointer" }}
+        sx={{ cursor: "pointer", marginRight: "2.5rem" }}
       ></MenuRoundedIcon>
 
       <Drawer
         open={open}
         onClose={closeDrawer}
         overlay={false}
-        placement="right"
+        placement="left"
       >
         <div className="mb-2 flex items-center justify-between p-4">
           <Typography variant="h5" color="blue-gray">
