@@ -1,17 +1,19 @@
 import React from "react";
-import Navbar from "../../components/layouts/NavBar/Navbar";
-import Hero from "../../components/layouts/Hero/Hero";
+// import Navbar from "../../components/layouts/NavBar/Navbar";
+// import Hero from "../../components/layouts/Hero/Hero";
 import Section from "../../components/layouts/Section/Section";
 import Wholesale from "../../components/layouts/Wholesale/Wholesale";
 import ItemCarousel from "../../components/shared/Carousel/ItemCarousel";
 import MoreInfo from "../../components/layouts/MoreInfo/MoreInfo";
 import SubCategories from "../../components/layouts/SubCategories/SubCategories";
+import Header from "../../components/layouts/Header/Header";
 
 const HomePage = () => {
   return (
     <>
-      <Navbar />
-      <Hero />
+      {/* <Navbar />
+      <Hero /> */}
+      <Header></Header>
       <Section
         title="destacados"
         large

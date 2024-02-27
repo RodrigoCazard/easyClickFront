@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import {
   Button,
   Dialog,
@@ -15,9 +15,10 @@ import { UserContext } from "../../../context/UserContext/UserContext";
 const LoginRegister = ({ handleOpen, open }) => {
   const { register, loading, error, message } = useContext(UserContext);
 
-  const [dialogSize, setDialogSize] = useState("xs");
-
+  const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  const [confirm_password, setConfirm_password] = useState("");
   const [user, setUser] = useState({
     email: "",
     password: "",
@@ -25,31 +26,21 @@ const LoginRegister = ({ handleOpen, open }) => {
     last_name: "",
   });
 
+  const [isRegister, setIsRegister] = useState(false);
+
+  useEffect(() => {
+    message && console.log(message) && setIsRegister(false);
+
+    error && console.log(error) && setIsRegister(false);
+  }, [isRegister, message, error]);
+
   const handleRegister = async () => {
-    console.log(user);
-    console.log(error);
-    console.log(message);
-    try {
-      const res = await register(user, confirm_password);
-
-      console.log("Respuesta en Try de try catch en componente");
-    } catch (err) {
-      console.log("Error en Catch de try catch en componente");
-      console.log(err);
-    } finally {
-      console.log("Mensaje en Finally de try catch en componente");
-
-      console.log("Error en Finally de try catch en componente");
-    }
+    register(user)
+      .then(() => {})
+      .finally(() => {
+        setIsRegister(true);
+      });
   };
-};
-
-const handleSubmit = (e) => {
-  e.preventDefault();
-
-  handleRegister();
-
-  e.preventDefault();
 
   const toggleForm = () => {
     setIsLogin((prevIsLogin) => !prevIsLogin);
@@ -65,7 +56,7 @@ const handleSubmit = (e) => {
 
   return (
     <Dialog
-      size={isLogin ? "xs" : "xxl"}
+      size="xs"
       open={open}
       handler={handleOpen}
       className="bg-transparent shadow-none "
@@ -191,7 +182,7 @@ const handleSubmit = (e) => {
           )}
         </CardBody>
         <CardFooter className="pt-0">
-          <Button variant="gradient" onClick={handleSubmit} fullWidth>
+          <Button variant="gradient" onClick={handleRegister} fullWidth>
             {loading
               ? "Cargando..."
               : isLogin
