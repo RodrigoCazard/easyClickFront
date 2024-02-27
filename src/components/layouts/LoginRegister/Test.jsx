@@ -13,7 +13,8 @@ const Register = () => {
   const handleForm = async (e) => {
     e.preventDefault();
 
-    register(user);
+    await register(user);
+
     console.log(message);
   };
 
