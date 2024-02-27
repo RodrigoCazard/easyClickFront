@@ -1,9 +1,8 @@
-import { createContext, useContext, useState, useEffect } from "react";
-import { UsersService } from "../../services/user/user";
+import { createContext, useState } from "react";
+
+import { fetchRegister } from "../../hooks/useFetch/useFetch";
 
 export const UserContext = createContext();
-
-const usersService = new UsersService();
 
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -18,24 +17,15 @@ export const UserProvider = ({ children }) => {
 
   const [id, setId] = useState(null);
 
-  const register = async (user, confirm_password) => {
-    setLoading(true);
-    try {
-      if (confirm_password !== user.password) {
-        throw new Error({
-          error: `Las contraseñas no coinciden`,
-        });
-      }
+  const register = async (userData) => {
+    const response = await fetchRegister(userData);
+    console.log(response);
 
-      const response = usersService.register(user);
-
+    if (response.statusCode === 200 || response.statusCode === 201) {
       setMessage(response.message);
-    } catch (error) {
-      setError(error);
-
-      throw new Error(error);
-    } finally {
-      setLoading(false);
+    } else {
+      setError(response.errors);
+      setMessage(response.message);
     }
   };
 

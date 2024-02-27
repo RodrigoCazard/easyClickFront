@@ -15,6 +15,8 @@ import { UserContext } from "../../../context/UserContext/UserContext";
 const LoginRegister = ({ handleOpen, open }) => {
   const { register, loading, error, message } = useContext(UserContext);
 
+  const [dialogSize, setDialogSize] = useState("xs");
+
   const [showPassword, setShowPassword] = useState(false);
   const [user, setUser] = useState({
     email: "",
@@ -25,20 +27,22 @@ const LoginRegister = ({ handleOpen, open }) => {
 
   const handleRegister = async () => {
     console.log(user);
+    console.log(error);
+    console.log(message);
     try {
       const res = await register(user, confirm_password);
 
       console.log("Respuesta en Try de try catch en componente");
-      console.log(res);
     } catch (err) {
       console.log("Error en Catch de try catch en componente");
       console.log(err);
     } finally {
       console.log("Mensaje en Finally de try catch en componente");
-      console.log(message);
+
       console.log("Error en Finally de try catch en componente");
-      console.log(error);
+
       setConfirm_password("");
+
       setUser({
         email: "",
         password: "",
@@ -46,6 +50,12 @@ const LoginRegister = ({ handleOpen, open }) => {
         last_name: "",
       });
     }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    handleRegister();
   };
 
   const [confirm_password, setConfirm_password] = useState("");
@@ -66,13 +76,13 @@ const LoginRegister = ({ handleOpen, open }) => {
 
   return (
     <Dialog
-      size="sm"
+      size={isLogin ? "xs" : "xxl"}
       open={open}
       handler={handleOpen}
-      className="bg-transparent shadow-none"
+      className="bg-transparent shadow-none "
     >
-      <Card className="mx-auto w-full max-w-[28rem]">
-        <CardBody className="flex flex-col gap-4">
+      <Card className="mx-auto w-full ">
+        <CardBody className="flex flex-col gap-4 ">
           <Typography
             variant="h4"
             color="blue-gray"
@@ -192,7 +202,7 @@ const LoginRegister = ({ handleOpen, open }) => {
           )}
         </CardBody>
         <CardFooter className="pt-0">
-          <Button variant="gradient" onClick={handleRegister} fullWidth>
+          <Button variant="gradient" onClick={handleSubmit} fullWidth>
             {loading
               ? "Cargando..."
               : isLogin

@@ -34,31 +34,25 @@
 
 }; */
 
-export const fetchUsers = async (params, method, body) => {
-  const URL =
-    "https://e-commerce-backend-example-production.up.railway.app/api/users/register";
-
+export const fetchRegister = async (user) => {
   try {
-    const response = await fetch(`${URL}?${params}`, {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...body,
-      }),
-    });
+    const response = await fetch(
+      "https://e-commerce-backend-example-production.up.railway.app/api/users/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...user,
+        }),
+        credentials: "include",
+      }
+    );
 
-    const formattedResponse = await response.json();
+    const data = await response.json();
 
-    if (formattedResponse.statusCode !== 200) {
-      throw new Error({
-        ...formattedResponse,
-      });
-    }
-
-    return formattedResponse;
+    return data;
   } catch (error) {
     throw new Error(error);
   }
