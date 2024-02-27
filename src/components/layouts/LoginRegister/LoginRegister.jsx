@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import {
   Button,
   Dialog,
@@ -10,14 +10,46 @@ import {
   Checkbox,
 } from "@material-tailwind/react";
 
+import { UserContext } from "../../../context/UserContext/UserContext";
+
 const LoginRegister = ({ handleOpen, open }) => {
+  const { register, loading, error, message } = useContext(UserContext);
+
   const [showPassword, setShowPassword] = useState(false);
-  const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [isLogin, setIsLogin] = useState(true); // Controla si es un formulario de inicio de sesión o registro
-  const [repeatPassword, setRepeatPassword] = useState("");
+  const [user, setUser] = useState({
+    email: "",
+    password: "",
+    first_name: "",
+    last_name: "",
+  });
+
+  const handleRegister = async () => {
+    console.log(user);
+    try {
+      const res = await register(user, confirm_password);
+
+      console.log("Respuesta en Try de try catch en componente");
+      console.log(res);
+    } catch (err) {
+      console.log("Error en Catch de try catch en componente");
+      console.log(err);
+    } finally {
+      console.log("Mensaje en Finally de try catch en componente");
+      console.log(message);
+      console.log("Error en Finally de try catch en componente");
+      console.log(error);
+      setConfirm_password("");
+      setUser({
+        email: "",
+        password: "",
+        first_name: "",
+        last_name: "",
+      });
+    }
+  };
+
+  const [confirm_password, setConfirm_password] = useState("");
+  const [isLogin, setIsLogin] = useState(true);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
   const toggleForm = () => {
@@ -65,8 +97,13 @@ const LoginRegister = ({ handleOpen, open }) => {
               <Input
                 label="Nombre"
                 size="lg"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
+                value={user.first_name}
+                onChange={(e) =>
+                  setUser((prevUser) => ({
+                    ...prevUser,
+                    first_name: e.target.value,
+                  }))
+                }
               />
               <Typography className="-mb-2" variant="h6">
                 Apellido
@@ -74,8 +111,13 @@ const LoginRegister = ({ handleOpen, open }) => {
               <Input
                 label="Apellido"
                 size="lg"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
+                value={user.last_name}
+                onChange={(e) =>
+                  setUser((prevUser) => ({
+                    ...prevUser,
+                    last_name: e.target.value,
+                  }))
+                }
               />
             </>
           )}
@@ -85,8 +127,13 @@ const LoginRegister = ({ handleOpen, open }) => {
           <Input
             label="Correo Electrónico"
             size="lg"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={user.email}
+            onChange={(e) =>
+              setUser((prevUser) => ({
+                ...prevUser,
+                email: e.target.value,
+              }))
+            }
           />
           <Typography className="-mb-2" variant="h6">
             Tu Contraseña
@@ -95,8 +142,13 @@ const LoginRegister = ({ handleOpen, open }) => {
           <div className="relative">
             <Input
               type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={user.password}
+              onChange={(e) =>
+                setUser((prevUser) => ({
+                  ...prevUser,
+                  password: e.target.value,
+                }))
+              }
               label="Contraseña"
               size="lg"
             />
@@ -116,8 +168,8 @@ const LoginRegister = ({ handleOpen, open }) => {
               <div className="relative">
                 <Input
                   type={showRepeatPassword ? "text" : "password"}
-                  value={repeatPassword}
-                  onChange={(e) => setRepeatPassword(e.target.value)}
+                  value={confirm_password}
+                  onChange={(e) => setConfirm_password(e.target.value)}
                   label="Repetir Contraseña"
                   size="lg"
                 />
@@ -140,8 +192,12 @@ const LoginRegister = ({ handleOpen, open }) => {
           )}
         </CardBody>
         <CardFooter className="pt-0">
-          <Button variant="gradient" onClick={handleOpen} fullWidth>
-            {isLogin ? "Iniciar Sesión" : "Registrarse"}
+          <Button variant="gradient" onClick={handleRegister} fullWidth>
+            {loading
+              ? "Cargando..."
+              : isLogin
+              ? "Iniciar Sesión"
+              : "Registrarse"}
           </Button>
           <Typography variant="small" className="mt-4 flex text-center">
             {isLogin ? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
@@ -151,7 +207,11 @@ const LoginRegister = ({ handleOpen, open }) => {
               variant="small"
               color="blue-gray"
               className="ml-1 font-bold text-nowrap"
-              onClick={toggleForm}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleForm();
+              }}
             >
               {isLogin ? "Regístrate" : "Inicia Sesión"}
             </Typography>
