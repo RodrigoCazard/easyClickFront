@@ -5,22 +5,34 @@
     "password": "12345678"
 } */
 
-import { fetchUsers } from "../../hooks/useFetch/useFetch";
+import {
+  fetchUsers
+} from "../../hooks/useFetch/useFetch";
 
 export class UsersService {
+
   async register(user) {
+
     try {
-      const response = await fetchUsers("GET", user);
+
+      const response = await fetchUsers(user);
 
       if (!response) {
+
         throw new Error({
           error: "No se puedo obtener respuesta del servidor",
         });
+
       }
 
       return response;
+
     } catch (error) {
-      throw new Error(error);
+
+      throw error
+
     }
+
   }
+
 }

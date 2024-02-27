@@ -19,24 +19,35 @@ export const UserProvider = ({ children }) => {
   const [id, setId] = useState(null);
 
   const register = async (user, confirm_password) => {
+
     setLoading(true);
+
     try {
+
       if (confirm_password !== user.password) {
         throw new Error({
           error: `Las contraseñas no coinciden`,
         });
       }
 
-      const response = usersService.register(user);
+      const response = await usersService.register(user);
 
       setMessage(response.message);
+
     } catch (error) {
+
+      console.log(`Error en UserProvider: ${error}`)
+
       setError(error);
 
       throw new Error(error);
+
     } finally {
+
       setLoading(false);
+
     }
+
   };
 
   return (

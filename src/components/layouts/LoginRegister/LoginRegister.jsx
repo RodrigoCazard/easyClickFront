@@ -24,29 +24,48 @@ const LoginRegister = ({ handleOpen, open }) => {
   });
 
   const handleRegister = async () => {
+
     console.log(user);
+
     try {
+
       const res = await register(user, confirm_password);
 
       console.log("Respuesta en Try de try catch en componente");
       console.log(res);
+
     } catch (err) {
+
       console.log("Error en Catch de try catch en componente");
       console.log(err);
+
     } finally {
+
       console.log("Mensaje en Finally de try catch en componente");
       console.log(message);
       console.log("Error en Finally de try catch en componente");
       console.log(error);
+
       setConfirm_password("");
+
       setUser({
         email: "",
         password: "",
         first_name: "",
         last_name: "",
       });
+
     }
+
   };
+
+  const handleSubmit = (e) => {
+
+    e.preventDefault();
+
+    handleRegister();
+
+  }
 
   const [confirm_password, setConfirm_password] = useState("");
   const [isLogin, setIsLogin] = useState(true);
@@ -192,12 +211,12 @@ const LoginRegister = ({ handleOpen, open }) => {
           )}
         </CardBody>
         <CardFooter className="pt-0">
-          <Button variant="gradient" onClick={handleRegister} fullWidth>
+          <Button variant="gradient" onClick={handleSubmit} fullWidth>
             {loading
               ? "Cargando..."
               : isLogin
-              ? "Iniciar Sesión"
-              : "Registrarse"}
+                ? "Iniciar Sesión"
+                : "Registrarse"}
           </Button>
           <Typography variant="small" className="mt-4 flex text-center">
             {isLogin ? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
