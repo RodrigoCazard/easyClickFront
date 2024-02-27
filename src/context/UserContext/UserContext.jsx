@@ -21,8 +21,10 @@ export const UserProvider = ({ children }) => {
     const response = await fetchRegister(userData);
     console.log(response);
 
+
     if (response.statusCode === 200 || response.statusCode === 201) {
       setMessage(response.message);
+      setError(null);
     } else {
       setError(response.errors);
       setMessage(response.message);

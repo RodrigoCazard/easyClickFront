@@ -10,12 +10,29 @@ const Register = () => {
     password: "",
   });
 
-  const handleForm = async (e) => {
-    e.preventDefault();
+  const [isRegister, setIsRegister] = useState(false);
 
-    register(user);
-    console.log(message);
-  };
+  useEffect(() => {
+
+    message && console.log(message) && setIsRegister(false)
+
+    error && console.log(error) && setIsRegister(false)
+
+  }, [isRegister, message, error])
+
+  const handleForm = (e) => {
+
+    e.preventDefault()
+
+    register(user).then(() => {
+
+    }).finally(() => {
+
+      setIsRegister(true)
+
+    })
+
+  }
 
   const handleChange = (e) => {
     let value = e.target.value;
