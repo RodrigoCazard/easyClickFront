@@ -26,70 +26,30 @@ const LoginRegister = ({ handleOpen, open }) => {
   });
 
   const handleRegister = async () => {
-
     console.log(user);
-<<<<<<< HEAD
     console.log(error);
     console.log(message);
-=======
-
->>>>>>> 763a1876c392fb0cf0acfd4d12bd7f4df040b5a3
     try {
-
       const res = await register(user, confirm_password);
 
       console.log("Respuesta en Try de try catch en componente");
-<<<<<<< HEAD
-=======
-      console.log(res);
-
->>>>>>> 763a1876c392fb0cf0acfd4d12bd7f4df040b5a3
     } catch (err) {
-
       console.log("Error en Catch de try catch en componente");
       console.log(err);
-
     } finally {
-
       console.log("Mensaje en Finally de try catch en componente");
 
       console.log("Error en Finally de try catch en componente");
-<<<<<<< HEAD
-=======
-      console.log(error);
->>>>>>> 763a1876c392fb0cf0acfd4d12bd7f4df040b5a3
-
-      setConfirm_password("");
-
-      setUser({
-        email: "",
-        password: "",
-        first_name: "",
-        last_name: "",
-      });
-
     }
-
   };
+};
 
-  const handleSubmit = (e) => {
-<<<<<<< HEAD
-    e.preventDefault();
+const handleSubmit = (e) => {
+  e.preventDefault();
 
-    handleRegister();
-  };
-=======
+  handleRegister();
 
-    e.preventDefault();
-
-    handleRegister();
-
-  }
->>>>>>> 763a1876c392fb0cf0acfd4d12bd7f4df040b5a3
-
-  const [confirm_password, setConfirm_password] = useState("");
-  const [isLogin, setIsLogin] = useState(true);
-  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  e.preventDefault();
 
   const toggleForm = () => {
     setIsLogin((prevIsLogin) => !prevIsLogin);
@@ -235,8 +195,8 @@ const LoginRegister = ({ handleOpen, open }) => {
             {loading
               ? "Cargando..."
               : isLogin
-                ? "Iniciar Sesión"
-                : "Registrarse"}
+              ? "Iniciar Sesión"
+              : "Registrarse"}
           </Button>
           <Typography variant="small" className="mt-4 flex text-center">
             {isLogin ? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
