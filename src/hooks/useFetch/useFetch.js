@@ -34,21 +34,19 @@
 
 }; */
 
-export const fetchRegister = async (user) => {
+export const fetchUser = async (URL, METHOD, TOKEN, BODY) => {
   try {
-    const response = await fetch(
-      "https://e-commerce-backend-example-production.up.railway.app/api/users/register",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...user,
-        }),
-        credentials: "include",
-      }
-    );
+    const response = await fetch(`${URL}`, {
+      method: METHOD,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${TOKEN}`,
+      },
+      body: JSON.stringify({
+        ...BODY,
+      }),
+      credentials: "include",
+    });
 
     const data = await response.json();
 

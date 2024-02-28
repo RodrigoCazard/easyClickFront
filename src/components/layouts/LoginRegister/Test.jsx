@@ -13,26 +13,20 @@ const Register = () => {
   const [isRegister, setIsRegister] = useState(false);
 
   useEffect(() => {
+    message && console.log(message) && setIsRegister(false);
 
-    message && console.log(message) && setIsRegister(false)
-
-    error && console.log(error) && setIsRegister(false)
-
-  }, [isRegister, message, error])
+    error && console.log(error) && setIsRegister(false);
+  }, [isRegister, message, error]);
 
   const handleForm = (e) => {
+    e.preventDefault();
 
-    e.preventDefault()
-
-    register(user).then(() => {
-
-    }).finally(() => {
-
-      setIsRegister(true)
-
-    })
-
-  }
+    register(user)
+      .then(() => {})
+      .finally(() => {
+        setIsRegister(true);
+      });
+  };
 
   const handleChange = (e) => {
     let value = e.target.value;

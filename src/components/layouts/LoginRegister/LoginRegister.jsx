@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import {
   Button,
   Dialog,
@@ -13,43 +13,99 @@ import {
 import { UserContext } from "../../../context/UserContext/UserContext";
 
 const LoginRegister = ({ handleOpen, open }) => {
-  const { register, loading, error, message } = useContext(UserContext);
+  const { register, login, loading, error, message, currentUser, id, token } = useContext(UserContext);
 
-  const [dialogSize, setDialogSize] = useState("xs");
-
+  const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
-  const [user, setUser] = useState({
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  const [confirm_password, setConfirm_password] = useState("");
+  const [userToRegister, setUserToRegister] = useState({
     email: "",
     password: "",
     first_name: "",
     last_name: "",
   });
 
-  const handleRegister = async () => {
-    console.log(user);
-    console.log(error);
-    console.log(message);
-    try {
-      const res = await register(user, confirm_password);
+  const [userToLogin, setUserToLogin] = useState({
+    email: "",
+    password: "",
+  });
 
-      console.log("Respuesta en Try de try catch en componente");
-    } catch (err) {
-      console.log("Error en Catch de try catch en componente");
-      console.log(err);
-    } finally {
-      console.log("Mensaje en Finally de try catch en componente");
 
-      console.log("Error en Finally de try catch en componente");
+  const [isRegister, setIsRegister] = useState(false);
+  const [isLogging, setIsLogging] = useState(false);
+
+  useEffect(() => {
+    message && console.log(message) && setIsRegister(false);
+
+    error && console.log(error) && setIsRegister(false);
+  }, [isRegister, message, error]);
+
+  useEffect(() => {
+    message && console.log(message) && setIsLogging(false);
+
+    error && console.log(error) && setIsLogging(false);
+
+    currentUser && console.log(currentUser) && setIsLogging(false);
+
+    id && console.log(id) && setIsLogging(false);
+
+    token && console.log(token) && setIsLogging(false);
+  }, [isLogging, message, error, currentUser, id, token]);
+
+  const handleLoginAndRegister = async () => {
+
+    if (isLogin) {
+
+      setUserToLogin({
+        email: userToLogin.email.toLowerCase(),
+        password: userToLogin.password,
+      })
+
+      login(userToLogin)
+        .then(() => { })
+        .finally(() => {
+          setIsRegister(true);
+        });
+
+    } else {
+
+      register(userToRegister)
+        .then(() => { })
+        .finally(() => {
+          setIsRegister(true);
+        });
+
     }
   };
-};
 
-const handleSubmit = (e) => {
-  e.preventDefault();
+  const handleOnChange = (e) => {
 
-  handleRegister();
+    if (isLogin) {
 
-  e.preventDefault();
+      setUserToLogin({ ...userToLogin, [e.target.name]: e.target.value });
+
+    } else {
+
+      if (e.target.name === "confirm_password") {
+
+        setConfirm_password(e.target.value);
+
+      }
+
+      if (e.target.name === "email") {
+
+        setUserToRegister({ ...userToRegister, [e.target.name]: e.target.value.toLowerCase() });
+
+      } else {
+
+        setUserToRegister({ ...userToRegister, [e.target.name]: e.target.value });
+
+      }
+
+    }
+
+  };
 
   const toggleForm = () => {
     setIsLogin((prevIsLogin) => !prevIsLogin);
@@ -65,7 +121,7 @@ const handleSubmit = (e) => {
 
   return (
     <Dialog
-      size={isLogin ? "xs" : "xxl"}
+      size="xs"
       open={open}
       handler={handleOpen}
       className="bg-transparent shadow-none "
@@ -96,13 +152,9 @@ const handleSubmit = (e) => {
               <Input
                 label="Nombre"
                 size="lg"
-                value={user.first_name}
-                onChange={(e) =>
-                  setUser((prevUser) => ({
-                    ...prevUser,
-                    first_name: e.target.value,
-                  }))
-                }
+                value={userToRegister.first_name}
+                onChange={handleOnChange}
+                name="first_name"
               />
               <Typography className="-mb-2" variant="h6">
                 Apellido
@@ -110,13 +162,9 @@ const handleSubmit = (e) => {
               <Input
                 label="Apellido"
                 size="lg"
-                value={user.last_name}
-                onChange={(e) =>
-                  setUser((prevUser) => ({
-                    ...prevUser,
-                    last_name: e.target.value,
-                  }))
-                }
+                value={userToRegister.last_name}
+                onChange={handleOnChange}
+                name="last_name"
               />
             </>
           )}
@@ -126,13 +174,9 @@ const handleSubmit = (e) => {
           <Input
             label="Correo Electrónico"
             size="lg"
-            value={user.email}
-            onChange={(e) =>
-              setUser((prevUser) => ({
-                ...prevUser,
-                email: e.target.value,
-              }))
-            }
+            value={isLogin ? userToLogin.email : userToRegister.email}
+            onChange={handleOnChange}
+            name="email"
           />
           <Typography className="-mb-2" variant="h6">
             Tu Contraseña
@@ -141,15 +185,11 @@ const handleSubmit = (e) => {
           <div className="relative">
             <Input
               type={showPassword ? "text" : "password"}
-              value={user.password}
-              onChange={(e) =>
-                setUser((prevUser) => ({
-                  ...prevUser,
-                  password: e.target.value,
-                }))
-              }
+              value={isLogin ? userToLogin.password : userToRegister.password}
+              onChange={handleOnChange}
               label="Contraseña"
               size="lg"
+              name="password"
             />
             <button
               onClick={togglePasswordVisibility}
@@ -168,9 +208,10 @@ const handleSubmit = (e) => {
                 <Input
                   type={showRepeatPassword ? "text" : "password"}
                   value={confirm_password}
-                  onChange={(e) => setConfirm_password(e.target.value)}
+                  onChange={handleOnChange}
                   label="Repetir Contraseña"
                   size="lg"
+                  name="confirm_password"
                 />
                 <button
                   onClick={toggleRepeatPasswordVisibility}
@@ -191,12 +232,12 @@ const handleSubmit = (e) => {
           )}
         </CardBody>
         <CardFooter className="pt-0">
-          <Button variant="gradient" onClick={handleSubmit} fullWidth>
+          <Button variant="gradient" onClick={handleLoginAndRegister} fullWidth>
             {loading
               ? "Cargando..."
               : isLogin
-              ? "Iniciar Sesión"
-              : "Registrarse"}
+                ? "Iniciar Sesión"
+                : "Registrarse"}
           </Button>
           <Typography variant="small" className="mt-4 flex text-center">
             {isLogin ? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
