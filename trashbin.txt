@@ -1,3 +1,492 @@
+transition: "background-color 0.3s ease-in-out",
+ 
+  zIndex: 1,
+ 
+       borderBottom: "1px solid #e0e0e0",
+ 
+borderBottom: "1px solid #e0e0e0",
+ 
+top: 0,
+          left: 0,
+          right: 0,
+ 
+translate
+ 
+className="relative "
+ 
+transition-all
+ 
+all
+ 
+ container
+        spacing={3}
+ 
+ease-in
+ 
+all 
+ 
+-transform
+ 
+    </div>
+ 
+    <div className={`${!visible ? "" : ""} `}>
+ 
+absolute
+ 
+translate-y-full
+ 
+-translate-y-full
+ 
+lock
+ 
+hidden
+ 
+    </div>
+ 
+ <div
+        className={`transition-opacity duration-500 ease-in-out ${
+          visible ? "opacity-100" : "opacity-0"
+        }`}
+      >
+ 
+bg-white
+ 
+avbar
+ 
+-translate-y-full
+ 
+hidden
+ 
+  display: "hidden",
+ 
+hidden
+ 
+top: 0,
+          left: 0,
+          right: 0,
+ 
+ display: "hidden",
+ 
+hidden
+ 
+    sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1,
+          borderBottom: "1px solid #e0e0e0",
+          transition: "top 0.3s",
+        }}
+ 
+    sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1,
+          borderBottom: "1px solid #e0e0e0",
+          transition: "top 0.3s",
+        }}
+ 
+ container
+        spacing={3}
+ 
+home-page-fashion-slider-02.jpg
+ 
+import ButtonGreen from "../../../core/Button/Button";
+ 
+Divider,
+ 
+  {console.log(user)}
+ 
+  const user = useContext(UserContext);
+ 
+ogout
+ 
+, user }
+ 
+    console.log(message)
+ 
+oken
+ 
+ token
+ 
+false
+ 
+  const [dialogSize, setDialogSize] = useState("xs");
+ 
+const handleSubmit = (e) => {
+  e.preventDefault();
+
+  handleRegister();
+
+  e.preventDefault();
+
+ 
+  e.preventDefault();
+ 
+React
+ 
+.StrictMode
+ 
+    console.log(message);
+ 
+  useEffect(() => {
+   
+  }, [message]);
+ 
+
+  useEffect(() => {});
+ 
+await 
+ 
+)
+ 
+ password: "",
+        first_name: "",
+        last_name: "",
+ 
+=======
+ 
+<<<<<<< HEAD
+ 
+>>>>>>> 763a1876c392fb0cf0acfd4d12bd7f4df040b5a3
+
+ 
+
+
+ 
+
+<<<<<<<
+ 
+=======
+ 
+await settingMessages(response.message, response.errors);
+ 
+await settingMessages(response.message, response.errors);
+ 
+  const settingMessages = async (message, error) => {
+    setMessage(message ? message : null);
+
+    setError(error ? error : null);
+  };
+ 
+ }
+ 
+    try {
+ 
+ catch (error) {
+      console.error("Error al registrar:", error);
+    }
+ 
+// Manejar el error apropiadamente, ya sea lanzándolo nuevamente o realizando alguna otra acción
+ 
+await 
+ 
+  useEffect(()=>{
+    
+  })
+ 
+.then(()=>)
+ 
+)
+ 
+ => {
+      
+    };
+ 
+  await 
+ 
+const result = 
+ 
+  try
+    catch
+ 
+    console.log(result);
+ 
+   const formattedResponse = JSON.stringify(response);
+ 
+    setError(toString);
+ 
+    console.log(toString);
+ 
+    const toString = error.toString();
+ 
+      console.log(formattedResponse);
+ 
+finally {
+      setLoading(false);
+
+      setTimeout(() => {
+        setMessage(null);
+
+        setError(null);
+      }, 2000);
+    }
+ 
+catch (error) {
+ 
+   try {
+ 
+  try {
+ 
+ console.log(formattedResponse);
+ 
+useContext
+ 
+ useEffect
+ 
+import { UsersService } from "../../services/user/user";
+ 
+
+const usersService = new UsersService();
+ 
+    console.log(data);
+ 
+data.
+ 
+ else {
+    
+  }
+ 
+ if (response.status === 200 || response.status === 201) {
+    console.log(data);
+ 
+  if (response.status === 200 || response.status === 201) {
+    console.log(data);
+
+ 
+    console.log(res);
+ 
+      console.log(message);
+ 
+     console.log(error);
+ 
+
+      console.log(response);
+    } catch (error) {
+      console.error(error)
+    }
+ 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    
+  };
+ 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    handleRegister();
+  };
+ 
+
+    console.log(response);
+ 
+const response = await 
+ 
+fetchUsers();
+ 
+user
+ 
+user.last_name
+ 
+user.first_name
+ 
+10203040
+ 
+rodrigocazard
+ 
+new Error(
+ 
+throw new Error(error);
+ 
+setError(errors);
+ 
+setToken(response.token);
+        setId(response.id);
+ 
+console.log(error);
+ 
+  console.log(user);
+ 
+      console.log("Respuesta en Try de try catch en componente");
+
+ 
+      console.log("Error en Catch de try catch en componente");
+
+ 
+ console.log("Mensaje en Finally de try catch en componente");
+      console.log(message);
+      console.log("Error en Finally de try catch en componente");
+ 
+  setId(response.id);
+ 
+  setToken(response.token);
+ 
+    setMessage(response.message);
+ 
+overflow-scroll
+ 
+verflow-scroll
+ 
+window.addEventListener("resize", updateDialogSize);
+    updateDialogSize();
+
+    return () => {
+      window.removeEventListener("resize", updateDialogSize);
+    };
+ 
+// Clase que representa el contenido del diálogo (ajústala según tu código)
+ 
+
+    console.log(formattedResponse);
+ 
+} catch (error) {
+      throw error;
+    }
+ 
+    try {
+ 
+ew Error(error);
+ 
+ew Error(error.toString());
+ 
+hrow new Error(error.toString());
+ 
+  console.log(user);
+ 
+hrow new Error(error);
+ 
+
+    throw new Error(error);
+ 
+"",
+ 
+// Esto debería ser handleRegister para cerrar el diálogo después de registrar
+ 
+user
+ 
+ // Cambia entre registro e inicio de sesión
+ 
+// Evita que el navegador siga el enlace
+ 
+   loading,
+ 
+  const user = use;
+ 
+ const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+ 
+ // Controla si es un formulario de inicio de sesión o registro
+ 
+  setUser(response.payload)
+ 
+return response;
+ 
+????
+ 
+ const unsubscribe = onAuthStateChanged(auth, (authUser) => {
+      setUser(authUser);
+      setLoading(false);
+    });
+ 
+ loading,
+ 
+  const [loading, setLoading] = useState(true);
+ 
+    logout,
+ 
+     isAuthenticated,
+ 
+  const isAuthenticated = () => {
+    return user !== null;
+  };
+ 
+  const logout = async () => {
+    const auth = getAuth();
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Error:", error.message);
+    }
+  };
+
+ 
+    deleteUserAccount,
+ 
+const deleteUserAccount = async () => {
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    if (currentUser) {
+      try {
+        await deleteUser(currentUser);
+
+        toast.success("User deleted successfully.");
+      } catch (error) {
+        console.log("Error deleting user account:", error.message);
+        toast.error("There was an error deleting the user account.");
+      }
+    } else {
+      console.error("User not authenticated.");
+      toast.error("You must be logged in before deleting the user account.");
+    }
+  };
+ 
+};
+ 
+const deleteUserAccount = async () => {
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    if (currentUser) {
+      try {
+        await deleteUser(currentUser);
+
+        toast.success("User deleted successfully.");
+      } catch (error) {
+        console.log("Error deleting user account:", error.message);
+        toast.error("There was an error deleting the user account.");
+      }
+    } else {
+      console.error("User not authenticated.");
+      toast.error("You must be logged in before deleting the user account.");
+    }
+  };
+ 
+
+  const isAuthenticated = () => {
+    return user !== null;
+  };
+
+  const logout = async () => {
+    const auth = getAuth();
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Error:", error.message);
+    }
+  };
+ 
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const auth = getAuth();
+
+    const unsubscribe = onAuthStateChanged(auth, (authUser) => {
+      setUser(authUser);
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+ 
   { label: "Inicio", url: "#" },
  
 // Luego, en el lugar donde uses el componente BreadCrumb:

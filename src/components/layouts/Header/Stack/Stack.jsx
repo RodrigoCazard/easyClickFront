@@ -37,7 +37,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 export default function DividerStack() {
   return (
-    <div>
+    <div className="lg:block  hidden">
       <Stack direction="row" spacing={6}>
         <Item
           sx={{
