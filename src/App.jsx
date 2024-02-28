@@ -29,6 +29,7 @@ function App() {
 
       <HashRouter>
         <AppRoutes />
+        <AddShippingAddress />
         <AddBillingAddress />
         <Footer />
       </HashRouter>
