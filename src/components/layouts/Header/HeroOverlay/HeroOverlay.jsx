@@ -37,7 +37,7 @@ const HeroOverlay = () => {
             paddingTop: "0px",
           }}
         >
-          <p className="text-[10vw] 2xl:text-[3vw] xl:text-[4vw] lg:text-[5vw] md:text-[5vw] sm:text-[5vw] font-bold ">
+          <p className="text-black text-[10vw] 2xl:text-[3vw] xl:text-[4vw] lg:text-[5vw] md:text-[5vw] sm:text-[5vw] font-bold ">
             Hogar, mascotas y más
           </p>
         </Grid>

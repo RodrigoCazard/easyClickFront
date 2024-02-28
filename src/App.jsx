@@ -9,6 +9,7 @@ import { HashRouter } from "react-router-dom";
 import { UserContext } from "./context/UserContext/UserContext.jsx";
 import { useContext } from "react";
 import Login from "./components/layouts/LoginRegister/TestLogin.jsx";
+import { SideBar } from "./components/layouts/SiderBar/SideBar.jsx";
 
 function App() {
   const logout = useContext(UserContext);
@@ -20,7 +21,6 @@ function App() {
       </button> */}
 
       {/* <Login/> */}
-
 
       <HashRouter>
         <AppRoutes />

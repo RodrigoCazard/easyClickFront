@@ -1,3 +1,367 @@
+React.Fragment
+ 
+     </div>
+ 
+   </label>
+        </div>
+        <div className="drawer-side">
+          <label
+            htmlFor="my-drawer"
+            aria-label="close sidebar"
+            className="drawer-overlay"
+          ></label>
+          <ul className="menu p-4 w-80 min-h-full bg-white text-black ">
+            {/* Sidebar content here */}
+            <li>
+              <a>Sidebar Item 1</a>
+            </li>
+            <li>
+              <a>Sidebar Item 2</a>
+            </li>
+          </ul>
+        </div>
+ 
+  <div className="drawer drawer-end">
+ 
+       <input id="my-drawer" type="checkbox" className="drawer-toggle" />
+        <div className="drawer-content">
+          {/* Page content here */}
+          <label htmlFor="my-drawer" className=" drawer-button cursor-pointer">
+ 
+ <MenuIcon></MenuIcon>
+ 
+text-base-content
+ 
+text-base-content
+ 
+btn btn-primary
+ 
+ onMouseOver={() => setBadgeVisible(false)}
+              onMouseOut={() => setBadgeVisible(true)}
+ 
+import ProfileButtonNavBar from "../NavBar/ProfileButtonNavBar";
+import MenuIcon from "@mui/icons-material/Menu";
+ 
+import {
+  Drawer,
+  Button,
+  Typography,
+  IconButton,
+  List,
+  ListItem,
+} from "@material-tailwind/react";
+ 
+  const [open, setOpen] = React.useState(false);
+  const bodyRef = useRef(document.body);
+
+ 
+  const closeDrawer = () => setOpen(false);
+  const openDrawer = () => setOpen(true);
+ 
+  <MenuIcon
+        onClick={openDrawer}
+        fontSize="large"
+        sx={{ cursor: "pointer", fontSize: 22, opacity: 0.9 }}
+      ></MenuIcon>
+ 
+      <button className="btn btn-neutral">Neutral</button>
+ 
+"daisyui"
+ 
+module.exports = {
+ 
+module.exports = {
+ 
+   //...
+    plugins: ,
+  }
+ 
+ <SiderBar>
+ 
+</div>
+ 
+className="z-50 "
+ 
+verlay={false}
+ 
+fixed
+ 
+overflow-scroll
+ 
+ListItemPrefix,
+ 
+   <div id="portal-root"></div>
+ 
+ cursor: "pointer"
+ 
+cursor: "pointer"
+ 
+   <React.Fragment>
+ 
+enuRoundedIcon
+ 
+import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
+ 
+ // Agrega aquí la función para manejar la apertura del menú
+ 
+ />
+ 
+   <MenuIcon
+            sx={{
+            
+            }}
+ 
+        </div>
+ 
+<div className=" block xl:hidden w-max">
+ 
+import { Navigate } from "react-router-dom";
+ 
+import React from "react";
+ 
+return (
+
+ 
+  <React.Fragment>
+    <button className="flex items-center space-x-2">
+      <SearchIcon />
+      <span>Buscar</span>
+    </button>
+  </React.Fragment>
+);
+ 
+ Button,
+  Typography,
+  IconButton,
+ 
+export default function DrawerDefault() {
+ 
+
+import SearchIcon from "@mui/icons-material/Search";
+ 
+const Item = styled(Paper)(({ theme }) => ({
+  ...theme.typography.body2,
+  fontSize: 10,
+  color: "#080403",
+  padding: theme.spacing(1),
+  opacity: 0.9,
+}));
+ 
+import AOS from "aos";
+import "aos/dist/aos.css";
+ 
+  useEffect(() => {
+    AOS.init({ once: true, offset: 400 });
+  }, []);
+ 
+   data-aos="fade-up"
+ 
+useEffect(() => {
+  AOS.init({ once: true, offset: 400 });
+}, []);
+ 
+my-1
+ 
+0
+ 
+className="hidden lg:block
+ 
+ </div>
+ 
+  <div>
+ 
+ const [badgeVisible, setBadgeVisible] = useState(true);
+ 
+ margin: "auto",
+ 
+margin: "auto",
+ 
+ margin: "auto",
+ 
+ margin: "auto",
+ 
+     marginRight: 1,
+ 
+arginRight: 1,
+ 
+  marginRight: 1,
+ 
+   marginRight: 1,
+ 
+  "&::after": {
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                borderRadius: "50%",
+                content: '""',
+              },
+ 
+borderRadius: "50%",
+ 
+  fontSize: "0.75rem",
+              height: "16px",
+              width: "16px",
+              opacity: badgeVisible ? 1 : 0,
+              transition: "opacity 0.3s ease",
+              color: "white",
+ 
+pr-4 
+ 
+ justify-between
+ 
+ spacing={3}
+ 
+ container
+ 
+tem xs={2}
+ 
+item md={8} xs={0} 
+ 
+ull
+ 
+ slidesToShow: 1,
+          slidesToScroll: 1,
+ 
+   arrows: false,
+ 
+alse
+ 
+ dots: true,
+ 
+{
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+ 
+d
+ 
+className="hidden"
+ 
+fontWeight: "light"
+ 
+120
+ 
+5
+ 
+bg-black 
+ 
+h-fit
+ 
+after:w-15 after-h-15 after:bg-black after:absolute
+ 
+w-15'
+ 
+className=""
+ 
+-z-10
+ 
+z-0
+ 
+z-10
+ 
+ className=""
+ 
+lassName=""
+ 
+95
+ 
+0
+ 
+column
+ 
+w-full h-auto
+ 
+w-full h-auto"
+ 
+dolor sit.
+ 
+dolor sit
+ 
+dolor sit.
+ 
+<div>
+ 
+ustify-center
+ 
+l direction-column justify-center align-center place-items-center
+ 
+grid place-items-center
+ 
+lace-center
+ 
+backgroundColor={"brown"}
+ 
+w-80
+ 
+w-1/3
+ 
+w-full
+ 
+className="flex"
+ 
+    {" "}
+ 
+max
+ 
+ h-auto 
+ 
+h-auto 
+ 
+h-auto
+ 
+ </div>
+ 
+   <div>
+ 
+w-2/3
+ 
+align-center
+ 
+<img src={Category2Img} className=" h-auto object-cover"></img>
+ 
+w-1/3
+ 
+w-1/3
+ 
+w-1/3
+ 
+w-1/3
+ 
+iv
+ 
+ategories
+ 
+min-h-[600px]
+ 
+min-h-[600px]
+ 
+/ Reiniciar tamaño después de 3500ms
+ 
+cursor-ew-resize
+ 
+  style={{
+          cursor: "pointer",
+        }}
+ 
+cursor: 
+ 
+ew-resize
+ 
+cursor: ew-resize,
+ 
 transition: "background-color 0.3s ease-in-out",
  
   zIndex: 1,

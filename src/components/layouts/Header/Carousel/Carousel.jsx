@@ -50,7 +50,7 @@ export default function Carousel() {
     slidesToScroll: 1,
     responsive: [
       {
-        breakpoint: 700,
+        breakpoint: 900,
         settings: {
           arrows: false,
         },
@@ -60,7 +60,7 @@ export default function Carousel() {
 
   return (
     <div className="relative">
-      <Slider {...settings} className="-z-100 ">
+      <Slider {...settings} className="">
         <img
           className="object-cover h-lvh min-h-[600px] "
           src={img1}

@@ -49,7 +49,6 @@ const config = {
       },
     },
   },
-
   plugins: [],
 };
 

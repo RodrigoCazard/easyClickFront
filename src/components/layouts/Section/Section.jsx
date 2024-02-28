@@ -3,6 +3,7 @@ import React, { Children } from "react";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+
 const Section = ({ title, backgroundColor, content, large, titleLeft }) => {
   useEffect(() => {
     AOS.init({ once: true, offset: 400 });

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Category1Img from "../../../../public/assets/imgs/Categories/home-shop-classic-01.png";
 import Category2Img from "../../../../public/assets/imgs/Categories/home-shop-classic-02.png";
 import Category3Img from "../../../../public/assets/imgs/Categories/home-shop-classic-03.png";

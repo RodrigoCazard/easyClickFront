@@ -7,7 +7,6 @@ import CategorysNavWidget from "./CategorysNavWidget";
 
 import ProfileButtonNavBar from "./ProfileButtonNavBar";
 
-import { SiderBar } from "../SiderBar/SideBar";
 import { useState } from "react";
 const Navbar = ({ variant }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -43,10 +42,6 @@ const Navbar = ({ variant }) => {
           scrolled ? "py-3 " : "py-6"
         } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
-        <div className=" block xl:hidden w-max">
-          <SiderBar></SiderBar>
-        </div>
-
         <div className=" xl:block w-max">
           <ImgNavBar />
         </div>
