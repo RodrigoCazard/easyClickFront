@@ -64,7 +64,7 @@ export const UserProvider = ({ children }) => {
       setId(user._id);
       setToken(payload.token);
       setShipping_address(user.shipping_addresses);
-      setBilling_address(user.billing_address);
+      setBilling_address(user.billing_address[0]);
       setMessage(response.message);
       setError(null);
     } else {
@@ -127,7 +127,7 @@ export const UserProvider = ({ children }) => {
 
       const billing_address = user.billing_address;
 
-      setBilling_address(billing_address);
+      setBilling_address(billing_address[0]);
 
       setCurrentUser(user);
       setMessage(response.message);
@@ -173,9 +173,7 @@ export const UserProvider = ({ children }) => {
 
       if (addressType === "billing") {
 
-        const billing_address = user.billing_addresses;
-
-        setBilling_address(billing_address);
+        setBilling_address(null);
 
         setCurrentUser(user);
         setMessage(response.message);

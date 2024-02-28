@@ -45,9 +45,18 @@ const AddShippingAddress = () => {
   };
 
   const handleChange = (e) => {
+
     let value = e.target.value;
 
-    setAddress({ ...address, [e.target.name]: value });
+    if (e.target.name === "phone") {
+
+      setAddress({ ...address, [e.target.name]: value });
+
+    } else {
+
+      setAddress({ ...address, [e.target.name]: value.charAt(0).toUpperCase() + value.slice(1) });
+
+    }
 
   };
 
@@ -64,6 +73,7 @@ const AddShippingAddress = () => {
           placeholder="Departamento"
           name="state"
           onChange={handleChange}
+          value={address.state}
         />
 
         <br />
@@ -74,6 +84,7 @@ const AddShippingAddress = () => {
           placeholder="Localidad"
           name="location"
           onChange={handleChange}
+          value={address.location}
         />
 
         <br />
@@ -84,6 +95,7 @@ const AddShippingAddress = () => {
           placeholder="Dirección"
           name="address"
           onChange={handleChange}
+          value={address.address}
         />
 
         <br />
@@ -94,6 +106,7 @@ const AddShippingAddress = () => {
           placeholder="Teléfono de contacto"
           name="phone"
           onChange={handleChange}
+          value={address.phone}
         />
 
         <br />
@@ -104,6 +117,7 @@ const AddShippingAddress = () => {
           placeholder="Nombre de contacto"
           name="name"
           onChange={handleChange}
+          value={address.name}
         />
 
         <br />

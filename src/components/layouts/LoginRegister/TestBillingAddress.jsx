@@ -46,9 +46,18 @@ const AddBillingAddress = () => {
       };
 
       const handleChange = (e) => {
+
             let value = e.target.value;
 
-            setAddress({ ...address, [e.target.name]: value });
+            if (e.target.name === "phone") {
+
+                  setAddress({ ...address, [e.target.name]: value });
+
+            } else {
+
+                  setAddress({ ...address, [e.target.name]: value.charAt(0).toUpperCase() + value.slice(1) });
+
+            }
 
       };
 
@@ -65,6 +74,7 @@ const AddBillingAddress = () => {
                               placeholder="Departamento"
                               name="state"
                               onChange={handleChange}
+                              value={address.state}
                         />
 
                         <br />
@@ -75,6 +85,7 @@ const AddBillingAddress = () => {
                               placeholder="Localidad"
                               name="location"
                               onChange={handleChange}
+                              value={address.location}
                         />
 
                         <br />
@@ -85,6 +96,7 @@ const AddBillingAddress = () => {
                               placeholder="Dirección"
                               name="address"
                               onChange={handleChange}
+                              value={address.address}
                         />
 
                         <br />
@@ -95,6 +107,7 @@ const AddBillingAddress = () => {
                               placeholder="Teléfono de contacto"
                               name="phone"
                               onChange={handleChange}
+                              value={address.phone}
                         />
 
                         <br />
@@ -105,6 +118,7 @@ const AddBillingAddress = () => {
                               placeholder="Nombre de contacto"
                               name="name"
                               onChange={handleChange}
+                              value={address.name}
                         />
 
                         <br />
