@@ -21,8 +21,10 @@ const Register = () => {
   const handleForm = (e) => {
     e.preventDefault();
 
+    console.log("EL BOLUDO DE RODRI HIZO UN PULL MAL")
+
     register(user)
-      .then(() => {})
+      .then(() => { })
       .finally(() => {
         setIsRegister(true);
       });
