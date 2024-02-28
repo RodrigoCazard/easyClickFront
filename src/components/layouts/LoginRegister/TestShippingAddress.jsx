@@ -7,8 +7,6 @@ const AddShippingAddress = () => {
     error,
     message,
     shipping_addresses,
-    shipping_addressesIds,
-    shipping_addressesToShow,
   } = useContext(UserContext);
 
   const [address, setAddress] = useState({
@@ -29,20 +27,11 @@ const AddShippingAddress = () => {
 
     shipping_addresses && console.log(shipping_addresses) && setIsAdding(false);
 
-    shipping_addressesIds &&
-      console.log(shipping_addressesIds) &&
-      setIsAdding(false);
-
-    shipping_addressesToShow &&
-      console.log(shipping_addressesToShow) &&
-      setIsAdding(false);
   }, [
     isAdding,
     message,
     error,
     shipping_addresses,
-    shipping_addressesIds,
-    shipping_addressesToShow,
   ]);
 
   const handleForm = (e) => {
@@ -64,7 +53,9 @@ const AddShippingAddress = () => {
 
   return (
     <>
-      <h2>Agregar dirección de envío</h2>
+      <h2 style={{
+        marginTop: "20px"
+      }}>Agregar dirección de envío</h2>
 
       <form onSubmit={handleForm}>
         <label htmlFor="state">Departamento</label>
@@ -75,6 +66,8 @@ const AddShippingAddress = () => {
           onChange={handleChange}
         />
 
+        <br />
+
         <label htmlFor="location">Localidad</label>
         <input
           type="text"
@@ -82,6 +75,8 @@ const AddShippingAddress = () => {
           name="location"
           onChange={handleChange}
         />
+
+        <br />
 
         <label htmlFor="address">Dirección</label>
         <input
@@ -91,6 +86,8 @@ const AddShippingAddress = () => {
           onChange={handleChange}
         />
 
+        <br />
+
         <label htmlFor="phone">Teléfono de contacto</label>
         <input
           type="text"
@@ -98,6 +95,8 @@ const AddShippingAddress = () => {
           name="phone"
           onChange={handleChange}
         />
+
+        <br />
 
         <label htmlFor="name">Nombre de contacto</label>
         <input
@@ -107,9 +106,15 @@ const AddShippingAddress = () => {
           onChange={handleChange}
         />
 
+        <br />
+
         <input type="hidden" value={"shipping"} name="typeAddress" />
 
-        <button type="submit">Agregar dirección</button>
+        <button style={{
+          marginTop: "20px",
+          border: "1px solid black",
+          padding: "5px"
+        }} type="submit">Agregar dirección</button>
       </form>
     </>
   );

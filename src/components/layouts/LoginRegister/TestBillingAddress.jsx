@@ -54,7 +54,9 @@ const AddBillingAddress = () => {
 
       return (
             <>
-                  <h2>Agregar dirección de facturación</h2>
+                  <h2 style={{
+                        marginTop: "20px"
+                  }}>Agregar dirección de facturación</h2>
 
                   <form onSubmit={handleForm}>
                         <label htmlFor="state">Departamento</label>
@@ -65,6 +67,8 @@ const AddBillingAddress = () => {
                               onChange={handleChange}
                         />
 
+                        <br />
+
                         <label htmlFor="location">Localidad</label>
                         <input
                               type="text"
@@ -72,6 +76,8 @@ const AddBillingAddress = () => {
                               name="location"
                               onChange={handleChange}
                         />
+
+                        <br />
 
                         <label htmlFor="address">Dirección</label>
                         <input
@@ -81,6 +87,8 @@ const AddBillingAddress = () => {
                               onChange={handleChange}
                         />
 
+                        <br />
+
                         <label htmlFor="phone">Teléfono de contacto</label>
                         <input
                               type="text"
@@ -88,6 +96,8 @@ const AddBillingAddress = () => {
                               name="phone"
                               onChange={handleChange}
                         />
+
+                        <br />
 
                         <label htmlFor="name">Nombre de contacto</label>
                         <input
@@ -97,9 +107,15 @@ const AddBillingAddress = () => {
                               onChange={handleChange}
                         />
 
+                        <br />
+
                         <input type="hidden" value={"billing"} name="typeAddress" />
 
-                        <button type="submit">Agregar dirección</button>
+                        <button type="submit" style={{
+                              marginTop: "20px",
+                              border: "1px solid black",
+                              padding: "5px"
+                        }}>Agregar dirección</button>
                   </form>
             </>
       );

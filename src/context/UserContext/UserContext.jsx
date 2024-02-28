@@ -19,11 +19,6 @@ export const UserProvider = ({ children }) => {
 
   const [shipping_addresses, setShipping_address] = useState(null);
 
-  const [shipping_addressesIds, setShipping_addressesIds] = useState(null);
-
-  const [shipping_addressesToShow, setShipping_addressesToShow] =
-    useState(null);
-
   const [billing_address, setBilling_address] = useState(null);
 
   const register = async (userData) => {
@@ -68,6 +63,8 @@ export const UserProvider = ({ children }) => {
       setCurrentUser(user);
       setId(user._id);
       setToken(payload.token);
+      setShipping_address(user.shipping_addresses);
+      setBilling_address(user.billing_address);
       setMessage(response.message);
       setError(null);
     } else {
@@ -96,19 +93,8 @@ export const UserProvider = ({ children }) => {
 
       const shipping_addresses = user.shipping_addresses;
 
-      const shipping_addressesIds = shipping_addresses.map(
-        (address) => address._id
-      );
-
-      const shipping_addressesToShow = shipping_addresses.map(
-        (address) => address.address
-      );
 
       setShipping_address(shipping_addresses);
-
-      setShipping_addressesIds(shipping_addressesIds);
-
-      setShipping_addressesToShow(shipping_addressesToShow);
 
       setCurrentUser(user);
       setMessage(response.message);
@@ -139,7 +125,7 @@ export const UserProvider = ({ children }) => {
 
       const user = response.payload;
 
-      const billing_address = user.billing_addresses;
+      const billing_address = user.billing_address;
 
       setBilling_address(billing_address);
 
@@ -158,7 +144,6 @@ export const UserProvider = ({ children }) => {
 
   const deleteAddress = async (addressType, addressId) => {
 
-
     const response = await fetchUser(
       `https://e-commerce-backend-example-production.up.railway.app/api/users/updateOne/delete/${addressType}/${addressId}`,
       "PUT",
@@ -172,37 +157,33 @@ export const UserProvider = ({ children }) => {
 
       const user = response.payload;
 
-      if (addressType === "shipping_addresses") {
+      if (addressType === "shipping") {
 
         const shipping_addresses = user.shipping_addresses;
 
-        const shipping_addressesIds = shipping_addresses.map(
-          (address) => address._id
-        );
-
-        const shipping_addressesToShow = shipping_addresses.map(
-          (address) => address.address
-        );
-
         setShipping_address(shipping_addresses);
 
-        setShipping_addressesIds(shipping_addressesIds);
+        setCurrentUser(user);
 
-        setShipping_addressesToShow(shipping_addressesToShow);
+        setMessage(response.message);
+
+        setError(null);
 
       }
 
-      if (addressType === "billing_address") {
+      if (addressType === "billing") {
 
         const billing_address = user.billing_addresses;
 
         setBilling_address(billing_address);
 
+        setCurrentUser(user);
+        setMessage(response.message);
+        setError(null);
+
       }
 
-      setCurrentUser(user);
-      setMessage(response.message);
-      setError(null);
+
 
     } else {
 
@@ -236,10 +217,9 @@ export const UserProvider = ({ children }) => {
         login,
         addShippingAddress,
         shipping_addresses,
-        shipping_addressesIds,
-        shipping_addressesToShow,
         addBillingAddress,
         billing_address,
+        deleteAddress,
       }}
     >
       {children}

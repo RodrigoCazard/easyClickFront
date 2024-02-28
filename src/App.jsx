@@ -2,10 +2,6 @@ import "./App.css";
 import Footer from "./components/layouts/Footer/Footer";
 import { UserProvider } from "./context/UserContext/UserContext.jsx";
 
-import AddShippingAddress from "./components/layouts/LoginRegister/TestShippingAddress.jsx";
-
-import AddBillingAddress from "./components/layouts/LoginRegister/TestBillingAddress.jsx";
-
 import AppRoutes from "./routes/Routes.jsx";
 
 import { HashRouter } from "react-router-dom";
@@ -23,14 +19,11 @@ function App() {
         lOGOUT
       </button> */}
 
-      {/* <Login></Login>
-      <AddShippingAddress /> */}
+      {/* <Login/> */}
 
 
       <HashRouter>
         <AppRoutes />
-        <AddShippingAddress />
-        <AddBillingAddress />
         <Footer />
       </HashRouter>
     </UserProvider>

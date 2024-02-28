@@ -9,6 +9,8 @@ import {
 import React from "react";
 import ProfileSection from "./ProfileSection";
 
+import TestDeleteAddress from "../../components/layouts/LoginRegister/TestShowAddress.jsx";
+
 const Profile = () => {
   return (
     <div className="bg-white">
@@ -39,7 +41,7 @@ const Profile = () => {
           </List>
         </Grid>
         <Grid item xs={8} className="outline rounded">
-          <ProfileSection title={"Test"}></ProfileSection>
+          <ProfileSection title={"Test"} content={<TestDeleteAddress />} />
         </Grid>
       </Grid>
     </div>
