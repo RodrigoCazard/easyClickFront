@@ -49,7 +49,7 @@ const AddShippingAddress = () => {
     e.preventDefault();
 
     addShippingAddress(address)
-      .then(() => {})
+      .then(() => { })
       .finally(() => {
         setIsAdding(true);
       });
@@ -60,7 +60,6 @@ const AddShippingAddress = () => {
 
     setAddress({ ...address, [e.target.name]: value });
 
-    console.log(address);
   };
 
   return (
@@ -100,10 +99,10 @@ const AddShippingAddress = () => {
           onChange={handleChange}
         />
 
-        <label htmlFor="name">Nombre Completo</label>
+        <label htmlFor="name">Nombre de contacto</label>
         <input
           type="text"
-          placeholder="Nombre Completo"
+          placeholder="Nombre de contacto"
           name="name"
           onChange={handleChange}
         />

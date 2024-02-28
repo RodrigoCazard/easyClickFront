@@ -4,6 +4,8 @@ import { UserProvider } from "./context/UserContext/UserContext.jsx";
 
 import AddShippingAddress from "./components/layouts/LoginRegister/TestShippingAddress.jsx";
 
+import AddBillingAddress from "./components/layouts/LoginRegister/TestBillingAddress.jsx";
+
 import AppRoutes from "./routes/Routes.jsx";
 
 import { HashRouter } from "react-router-dom";
@@ -23,8 +25,11 @@ function App() {
 
       {/* <Login></Login>
       <AddShippingAddress /> */}
+
+
       <HashRouter>
         <AppRoutes />
+        <AddBillingAddress />
         <Footer />
       </HashRouter>
     </UserProvider>
