@@ -64,6 +64,8 @@ const TestShowAddress = () => {
                                           <li key={address.name} style={{
                                                 marginBottom: "10px"
                                           }}>Nombre: {address.name}</li>
+
+                                          <Divider />
                                     </>
                               ))}
 
@@ -96,6 +98,9 @@ const TestShowAddress = () => {
                         </ul>
 
                   }
+
+                  <Divider />
+
             </>
 
       )
@@ -111,7 +116,7 @@ const TestDeleteAddress = () => {
             error
       } = useContext(UserContext);
 
-      const [selectedAddressId, setSelectedAddressId] = useState(shipping_addresses?.[0]?._id || '');
+      const [selectedAddressId, setSelectedAddressId] = useState(shipping_addresses && shipping_addresses[0]?._id || "");
       const [isDeleting, setIsDeleting] = useState(false);
 
       const [actionType, setActionType] = useState("add");
@@ -156,7 +161,7 @@ const TestDeleteAddress = () => {
       return (
             <div>
 
-                  <TestShowAddress />
+
 
                   <button style={{
                         marginTop: "20px",
@@ -179,20 +184,22 @@ const TestDeleteAddress = () => {
                   <button style={{
                         marginLeft: "10px",
                         border: "1px solid black",
-                        padding: "5px"
+                        padding: "5px",
+                        marginBottom: "20px"
                   }} onClick={() => {
                         setActionType("delete")
                   }}>Eliminar dirección</button>
 
                   <br />
 
-                  {actionType === "add" && <TestAddAddress type={addressType} />}
+
 
 
 
                   {!isDeleting &&
                         <>
-
+                              <TestShowAddress />
+                              {actionType === "add" && <TestAddAddress type={addressType} />}
                               <h2 style={{
                                     marginTop: "20px"
                               }}>Shipping Addresses</h2>

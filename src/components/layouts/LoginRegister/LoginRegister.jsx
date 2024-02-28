@@ -91,11 +91,14 @@ const LoginRegister = ({ handleOpen, open }) => {
 
         setConfirm_password(e.target.value);
 
-      }
-
-      if (e.target.name === "email") {
+      } else if (e.target.name === "email") {
 
         setUserToRegister({ ...userToRegister, [e.target.name]: e.target.value.toLowerCase() });
+
+      } else if (e.target.name === "first_name" || e.target.name === "last_name") {
+
+        // El nombre y apellido con la primera letra en mayúscula
+        setUserToRegister({ ...userToRegister, [e.target.name]: e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1) });
 
       } else {
 
