@@ -100,6 +100,7 @@ const ProductImage = styled('img')({
 });
 
 const ProductItem = ({ imageSrc, productName, productPrice, productOldPrice }) => (
+
       <Grid item xs={12} sm={6} md={4} lg={3} xl={2.4} className="group">
             <div className="relative mb-6 h-96 overflow-hidden">
                   <a href="single-product.html" className="block w-full h-full">
@@ -127,6 +128,7 @@ const ProductItem = ({ imageSrc, productName, productPrice, productOldPrice }) =
                   </p>
             </div>
       </Grid>
+
 );
 
 export const ProductSection = () => (
