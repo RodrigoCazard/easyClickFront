@@ -5,7 +5,7 @@ import StackCart from "../StackCart/StackCart.jsx";
 import { Grid } from "@mui/material";
 import { Link } from "react-router-dom";
 
-const Navbar = ({ profile }) => {
+const Navbar = ({ variant }) => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [visible, setVisible] = useState(true);
   const [fondoNegro, setFondoNegro] = useState(false);
@@ -19,6 +19,7 @@ const Navbar = ({ profile }) => {
       setPrevScrollPos(currentScrollPos);
       setVisible(visible);
       setFondoNegro(isScrolled);
+      console.log(visible);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -31,13 +32,13 @@ const Navbar = ({ profile }) => {
   return (
     <>
       <div
-        className={` flex w-screen justify-between  ${
-          profile ? "border-b-black/[0.2] " : "border-b-white/[0.6]"
-        } z-10 border-b-2 px-4 md:px-12  py-4 transition duration-300 ease-in  ${
-          !profile && fondoNegro ? "shadow-md" : ""
-        } ${profile && !visible ? "-translate-y-full" : "translate-y-0"} `}
+        className={` flex w-screen justify-between z-50  border-b-2 px-4 md:px-12  py-4 ${
+          !variant ? "transition" : "transition-none"
+        } duration-300 ease-in  ${fondoNegro ? "shadow-md" : ""} ${
+          !visible ? "-translate-y-full" : "translate-y-0"
+        } `}
         style={{
-          position: profile ? "relative" : "fixed",
+          position: variant ? "relative" : "fixed",
 
           backgroundColor: fondoNegro ? "white" : "transparent",
         }}
