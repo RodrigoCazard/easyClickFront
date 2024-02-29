@@ -73,6 +73,48 @@ export const UserProvider = ({ children }) => {
     }
   };
 
+  const checkSession = async () => {
+    setLoading(true);
+
+    const response = await fetchUser(
+      "https://e-commerce-backend-example-production.up.railway.app/api/users/checkSession",
+      "GET",
+    );
+
+    console.log(response);
+
+    if (response.statusCode === 200 || response.statusCode === 201) {
+
+      const payload = response.payload;
+
+      const user = payload.user;
+
+      setCurrentUser(user);
+
+      setId(user._id);
+
+      setToken(payload.token);
+
+      setShipping_address(user.shipping_addresses);
+
+      setBilling_address(user.billing_address[0]);
+
+      setMessage(response.message);
+
+      setError(null);
+
+    } else {
+
+      setError(response.errors);
+
+      setMessage(response.message);
+
+    }
+
+    setLoading(false);
+
+  }
+
   const addShippingAddress = async (addressData) => {
     addressData = {
       ...addressData,
@@ -213,6 +255,7 @@ export const UserProvider = ({ children }) => {
         id,
         register,
         login,
+        checkSession,
         addShippingAddress,
         shipping_addresses,
         addBillingAddress,

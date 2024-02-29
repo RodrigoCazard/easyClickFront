@@ -35,25 +35,31 @@
 }; */
 
 export const fetchUser = async (URL, METHOD, TOKEN, BODY) => {
-  try {
-    const response = await fetch(`${URL}`, {
-      method: METHOD,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      body: JSON.stringify({
-        ...BODY,
-      }),
-      credentials: "include",
-    });
 
-    const data = await response.json();
+      try {
 
-    return data;
-  } catch (error) {
-    console.error(error);
+            const options = {
+                  method: METHOD,
+                  headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${TOKEN}`,
+                  },
+                  credentials: "include",
+            };
 
-    throw error;
-  }
+
+            if (METHOD.toUpperCase() !== 'GET' && BODY) {
+                  options.body = JSON.stringify(BODY);
+            }
+
+            const response = await fetch(URL, options);
+
+            const data = await response.json();
+
+            return data;
+      } catch (error) {
+            console.error(error);
+
+            throw error;
+      }
 };

@@ -24,7 +24,7 @@ const HeroOverlay = () => {
         container
         direction="column"
         justifyContent="center"
-        className="absolute text-center pb-60 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-8/12 lg:w-6/12 xl:w-4/12 2xl:w-3/12 bg-transparent p-4 rounded-xl 2xl:px-40 xl:px-40 lg:px-32 md:px-24 sm:px-12"
+        className="absolute text-center top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-8/12 lg:w-6/12 xl:w-4/12 2xl:w-3/12 bg-transparent p-4 rounded-xl 2xl:px-40 xl:px-40 lg:px-32 md:px-24 sm:px-12"
       >
         <Grid item className="text-start ">
           <p>Productos para tu</p>
