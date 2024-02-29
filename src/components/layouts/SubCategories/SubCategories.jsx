@@ -5,19 +5,20 @@ import Img3 from "../../../../public/assets/imgs/SubCategories/furniture-modern-
 import Img4 from "../../../../public/assets/imgs/SubCategories/furniture-modern-05-a-600x600.jpg.webp";
 const SubCategories = () => {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 grid-rows-4 gap-3 ">
+    <div className="grid grid-cols-1 lg:grid-cols-4 lg:grid-rows-2 grid-rows-6 gap-3 ">
       <div className="object-cover">
         <img src={Img1} className="object-cover w-full h-full " />
       </div>
       <div className="object-cover">
         <img src={Img2} className="object-cover w-full h-full " />
+        <p></p>
       </div>
-      <div className="row-span-2 col-span-2 ">
+      <div className="lg:row-span-2 col-span-2 ">
         {" "}
         <img src={Img4} className="w-full h-full object-cover" />
       </div>
 
-      <div className="col-span-2  row-start-2 ">
+      <div className="lg:col-span-2  lg:row-start-2 ">
         {" "}
         <img src={Img3} className="w-full h-full object-cover" />
       </div>

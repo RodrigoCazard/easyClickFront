@@ -15,7 +15,12 @@ const Categories = () => {
   }, []);
 
   return (
-    <Grid container columnSpacing={15} className="justify-center ">
+    <Grid
+      container
+      columnSpacing={15}
+      rowSpacing={{ xs: 8, md: "0" }}
+      className="justify-center "
+    >
       <Grid
         item
         md={4}
