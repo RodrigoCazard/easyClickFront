@@ -31,7 +31,7 @@ export const UserProvider = ({ children }) => {
     }
 
     const response = await fetchUser(
-      "https://e-commerce-backend-example-production.up.railway.app/api/users/register",
+      "https://test-deploy-front-inky.vercel.app/api/users/register",
       "POST",
       null,
       userToRegister
@@ -49,7 +49,7 @@ export const UserProvider = ({ children }) => {
 
   const login = async (userData) => {
     const response = await fetchUser(
-      "https://e-commerce-backend-example-production.up.railway.app/api/users/login",
+      "https://test-deploy-front-inky.vercel.app/api/users/login",
       "POST",
       null,
       userData
@@ -77,7 +77,7 @@ export const UserProvider = ({ children }) => {
     setLoading(true);
 
     const response = await fetchUser(
-      "https://e-commerce-backend-example-production.up.railway.app/api/users/checkSession",
+      "https://test-deploy-front-inky.vercel.app/api/users/checkSession",
       "GET",
     );
 
@@ -122,7 +122,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await fetchUser(
-      "https://e-commerce-backend-example-production.up.railway.app/api/users/updateOne/add/shipping_addresses",
+      "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/shipping_addresses",
       "PUT",
       token,
       addressData
@@ -155,7 +155,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await fetchUser(
-      "https://e-commerce-backend-example-production.up.railway.app/api/users/updateOne/add/billing_address",
+      "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/billing_address",
       "PUT",
       token,
       addressData
@@ -187,7 +187,7 @@ export const UserProvider = ({ children }) => {
   const deleteAddress = async (addressType, addressId) => {
 
     const response = await fetchUser(
-      `https://e-commerce-backend-example-production.up.railway.app/api/users/updateOne/delete/${addressType}/${addressId}`,
+      `https://test-deploy-front-inky.vercel.app/api/users/updateOne/delete/${addressType}/${addressId}`,
       "PUT",
       token,
       null
