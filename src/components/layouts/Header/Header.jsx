@@ -36,13 +36,7 @@ const Header = () => {
     <>
       <Navbar />
 
-      <Carousel
-        className="w-full"
-        style={{
-          height: "auto",
-          zIndex: -1,
-        }}
-      />
+      <Carousel />
     </>
   );
 };

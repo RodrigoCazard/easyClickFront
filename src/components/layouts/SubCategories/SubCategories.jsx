@@ -1,27 +1,25 @@
 import React from "react";
-import Img1 from "../../../../public/assets/imgs/mamut-ymago-2-scaled.jpg";
-import ImgSubCategories from "./ImgSubCategories";
+import Img1 from "../../../../public/assets/imgs/SubCategories/furniture-modern-01-a-600x600.jpg.webp";
+import Img2 from "../../../../public/assets/imgs/SubCategories/furniture-modern-02-a-600x600.jpg.webp";
+import Img3 from "../../../../public/assets/imgs/SubCategories/furniture-modern-04-b-600x300.jpg.webp";
+import Img4 from "../../../../public/assets/imgs/SubCategories/furniture-modern-05-a-600x600.jpg.webp";
 const SubCategories = () => {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-3 grid-rows-5 gap-3 ">
-      <div className="...">
-        <ImgSubCategories img={Img1} title={"Exhibidores"} />
+    <div className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 grid-rows-5 gap-3 ">
+      <div className="object-cover">
+        <img src={Img1} className="object-cover" />
       </div>
-      <div className="...">
-        {" "}
-        <ImgSubCategories img={Img1} title={"Cajones"} />
+      <div className="object-cover">
+        <img src={Img2} className="object-cover" />
       </div>
-      <div className="row-span-3">
+      <div className="row-span-2 col-span-2 ">
         {" "}
-        <ImgSubCategories img={Img1} title={"Mesas"} />
+        <img src={Img4} className="w-full object-cover" />
       </div>
-      <div className="row-span-3">
+
+      <div className="col-span-2 row-span-2 row-start-2 ">
         {" "}
-        <ImgSubCategories img={Img1} title={"Sillas"} />
-      </div>
-      <div className="col-span-2 row-span-2 row-start-2">
-        {" "}
-        <ImgSubCategories img={Img1} title={"Percheros"} />
+        <img src={Img3} className="w-full h-auto object-cover" />
       </div>
     </div>
   );

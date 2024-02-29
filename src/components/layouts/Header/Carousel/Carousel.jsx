@@ -59,8 +59,8 @@ export default function Carousel() {
   };
 
   return (
-    <div className="relative">
-      <Slider {...settings} className="">
+    <>
+      <Slider {...settings} className="-z-50">
         <img
           className="object-cover h-lvh min-h-[600px] "
           src={img1}
@@ -93,6 +93,6 @@ export default function Carousel() {
         />
       </div>
       <HeroOverlay />
-    </div>
+    </>
   );
 }

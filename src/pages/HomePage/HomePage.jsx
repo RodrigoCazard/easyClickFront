@@ -3,7 +3,7 @@ import React from "react";
 // import Hero from "../../components/layouts/Hero/Hero";
 import Section from "../../components/layouts/Section/Section";
 import Wholesale from "../../components/layouts/Wholesale/Wholesale";
-import ItemCarousel from "../../components/shared/Carousel/ItemCarousel";
+
 import MoreInfo from "../../components/layouts/MoreInfo/MoreInfo";
 import SubCategories from "../../components/layouts/SubCategories/SubCategories";
 import Header from "../../components/layouts/Header/Header";
@@ -11,9 +11,8 @@ import Categories from "../../components/layouts/Categories/Categories";
 
 import { Divider } from "@mui/material";
 
-import { TestBanner } from "../../components/Test/TestBanners.jsx";
-
-import { ProductSection } from "../../components/Test/Test.jsx";
+import ItemList from "../../components/shared/ItemList/ItemList.jsx";
+import { Banner } from "../../components/shared/Banner/Banners.jsx";
 
 const HomePage = () => {
   return (
@@ -22,11 +21,15 @@ const HomePage = () => {
       <Hero /> */}
       <Header></Header>
       <Section content={<Categories />}></Section>
-      <Divider sx={{
-        marginBottom: "50px"
-      }} />
-      <ProductSection />
-      <TestBanner />
+      <Divider />
+      <Section
+        title={"Hogar"}
+        subtitle={"Nuevos productos"}
+        large
+        content={<ItemList></ItemList>}
+      ></Section>
+
+      <Banner />
       {/* <Section
         title="destacados"
         large
