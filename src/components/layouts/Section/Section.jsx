@@ -1,25 +1,23 @@
 import React, { Children } from "react";
 
 import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
-const Section = ({ title, backgroundColor, content, large, titleLeft }) => {
-  useEffect(() => {
-    AOS.init({ once: true, offset: 400 });
-  }, []);
-
+const Section = ({
+  title,
+  subtitle,
+  backgroundColor,
+  content,
+  large,
+  titleLeft,
+}) => {
   return (
     <>
       {large ? (
-        <section className="py-16 md:py-28 px-0 " data-aos="fade-up">
-          <h2
-            className={` ${
-              !titleLeft ? "text-center" : "text-start"
-            } text-3xl uppercase font-bold `}
-          >
-            {title}
-          </h2>
+        <section className="py-16 md:py-28 px-7 ">
+          <div className="text-center mb-20">
+            <p className="text-xl uppercase text-brownHover pb-1">{title}</p>
+            <p className="text-4xl font-bold pb-2">{subtitle}</p>
+          </div>
           {content}
         </section>
       ) : (
@@ -28,9 +26,15 @@ const Section = ({ title, backgroundColor, content, large, titleLeft }) => {
             className="mx-auto container py-16 md:py-28 lg:px-0 px-5 "
             data-aos="fade-up"
           >
-            <h2 className="text-center text-3xl uppercase font-bold ">
-              {title}
-            </h2>
+            {title && (
+              <div className="text-center mb-20">
+                <p className="text-xl uppercase text-brownHover pb-1">
+                  {title}
+                </p>
+                <p className="text-4xl font-bold pb-2">{subtitle}</p>
+              </div>
+            )}
+
             {content}
           </section>
         </div>

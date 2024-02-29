@@ -1,19 +1,30 @@
 import React, { useEffect } from "react";
-import Category1Img from "../../../../public/assets/imgs/Categories/home-shop-classic-01.png";
-import Category2Img from "../../../../public/assets/imgs/Categories/home-shop-classic-02.png";
-import Category3Img from "../../../../public/assets/imgs/Categories/home-shop-classic-03.png";
 import { Grid } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+import Category1Img from "../../../../public/assets/imgs/Categories/home-shop-classic-01.png";
+import Category2Img from "../../../../public/assets/imgs/Categories/home-shop-classic-02.png";
+import Category3Img from "../../../../public/assets/imgs/Categories/home-shop-classic-03.png";
+
 const Categories = () => {
+  useEffect(() => {
+    AOS.init({ once: true, duration: 1000, offset: 0 });
+  }, []);
+
   return (
-    <Grid
-      container
-      columnSpacing={15}
-      rowSpacing={7}
-      className="justify-center"
-    >
-      <Grid item md={4} sm={6} xs={12} className="flex">
+    <Grid container columnSpacing={15} className="justify-center ">
+      <Grid
+        item
+        md={4}
+        sm={6}
+        xs={12}
+        className="flex"
+        data-aos="zoom-in"
+        data-aos-delay="0"
+      >
         <div className="relative group ">
           <img
             src={Category1Img}
@@ -30,7 +41,15 @@ const Categories = () => {
           <p className="text-nowrap">Lorem ipsum </p>
         </div>
       </Grid>
-      <Grid item md={4} sm={6} xs={12} className="flex">
+      <Grid
+        item
+        md={4}
+        sm={6}
+        xs={12}
+        className="flex"
+        data-aos="zoom-in"
+        data-aos-delay="200"
+      >
         <div className="relative group ">
           <img
             src={Category2Img}
@@ -47,7 +66,15 @@ const Categories = () => {
           <p className="text-nowrap">Lorem ipsum </p>
         </div>
       </Grid>
-      <Grid item md={4} sm={6} xs={12} className="flex">
+      <Grid
+        item
+        md={4}
+        sm={6}
+        xs={12}
+        className="flex"
+        data-aos="zoom-in"
+        data-aos-delay="400"
+      >
         <div className="relative group ">
           <img
             src={Category3Img}

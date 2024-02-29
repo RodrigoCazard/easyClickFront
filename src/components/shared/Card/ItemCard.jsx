@@ -1,46 +1,62 @@
-import React from "react";
-import img from "../../../../public/assets/imgs/mamut-ymago-2-scaled.jpg";
-import ProductPopUp from "../ProductPopUp/ProductPopUp";
+import { Grid } from "@mui/material";
 
-const ItemCard = () => {
-  const [open, setOpen] = React.useState(false);
+import { styled } from "@mui/material/styles";
+import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import ZoomInIcon from "@mui/icons-material/ZoomIn";
+import { useEffect } from "react";
 
-  const handleOpen = () => setOpen(!open);
-
+import AOS from "aos";
+import "aos/dist/aos.css";
+const ItemCard = ({ product }) => {
   return (
-    <>
-      <a className="group block overflow-hidden">
-        <div className="relative h-[350px] sm:h-[450px]">
+    <Grid
+      item
+      xs={12}
+      sm={6}
+      md={4}
+      lg={3}
+      xl={2.4}
+      data-aos="fade-zoom-in"
+      data-aos-delay={product.id * 100}
+      data-aos-offset="400"
+    >
+      <div className="  relative mb-6 h-96 overflow-hidden group">
+        <a
+          href="single-product.html"
+          className=" w-full h-full overflow-hidden"
+        >
           <img
-            src={img}
+            src={product.imageSrc}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-100 group-hover:blur-sm transition duration-300"
+            className=" w-full h-full object-cover group-hover:scale-105 group-hover:blur-sm transition-transform duration-300 ease-in-out"
           />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 text-center transition-opacity duration-300 h-fit w-[180px]">
-            <button className="bg-black font-bold hover:bg-white my-2 hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100 transition-all duration-300 ">
-              Agregar al carrito
+        </a>
+        <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out group-hover:opacity-100">
+          <div className="absolute top-0 pt-4 flex justify-between items-center w-full px-4 transition-all duration-500 ease-in-out group-hover:translate-y-0 transform -translate-y-full">
+            <button className="bg-white p-2 rounded-full">
+              <ZoomInIcon />
             </button>
-            <button
-              onClick={handleOpen}
-              className="bg-black font-bold hover:bg-white my-2 hover:text-black  text-white px-4 py-2 rounded-lg transform scale-0 group-hover:scale-100   transition-all duration-300"
-            >
-              Ver Detalles
+            <button className="bg-white p-2 rounded-full">
+              <FavoriteBorderOutlinedIcon />
             </button>
           </div>
+          <button className="border-black text-white bg-black transition-all duration-500 ease-in-out outline-none border-2 px-6 py-2 uppercase text-sm absolute bottom-0 transform translate-y-full group-hover:translate-y-0 w-full">
+            Agregar al carrito
+          </button>
         </div>
-
-        <div className="relative bg-white pt-3 sm:ml-4  sm:text-start text-center">
-          <h3 className="text-md text-gray-700 group-hover:underline group-hover:underline-offset-4 font-octarineBold ">
-            Mueble de ejemplo
-          </h3>
-
-          <p className="mt-1.5 tracking-wide text-gray-900 font-octarineBold">
-            $1899.98
-          </p>
-        </div>
-      </a>
-      <ProductPopUp open={open} handleClose={handleOpen}></ProductPopUp>
-    </>
+      </div>
+      <div className="text-center pb-16">
+        <p className="text-lg font-semibold mb-1">{product.productName}</p>
+        <p className="text-base">
+          {product.productOldPrice && (
+            <span className="line-through text-gray-500">
+              {product.productOldPrice}
+            </span>
+          )}
+          <span className="text-gray-800 ml-3">{product.productPrice}</span>
+        </p>
+      </div>
+    </Grid>
   );
 };
 

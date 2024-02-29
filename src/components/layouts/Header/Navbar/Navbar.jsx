@@ -31,9 +31,11 @@ const Navbar = ({ profile }) => {
   return (
     <>
       <div
-        className={`flex w-screen justify-between  border-b-white/[0.6] z-10 border-b-2 px-4 md:px-12  py-4 transition duration-300 ease-in  ${
-          fondoNegro ? "shadow-md" : ""
-        } ${!visible ? "-translate-y-full" : "translate-y-0"} `}
+        className={` flex w-screen justify-between  ${
+          profile ? "border-b-black/[0.2] " : "border-b-white/[0.6]"
+        } z-10 border-b-2 px-4 md:px-12  py-4 transition duration-300 ease-in  ${
+          !profile && fondoNegro ? "shadow-md" : ""
+        } ${profile && !visible ? "-translate-y-full" : "translate-y-0"} `}
         style={{
           position: profile ? "relative" : "fixed",
 

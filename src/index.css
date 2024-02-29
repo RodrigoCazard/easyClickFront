@@ -28,7 +28,7 @@ body {
   letter-spacing: 1px;
   scroll-behavior: smooth;
 }
-* {
+ {
   scrollbar-gutter: stable;
 }
 
