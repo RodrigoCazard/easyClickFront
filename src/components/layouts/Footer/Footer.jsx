@@ -1,58 +1,35 @@
+import { Grid } from "@mui/material";
 import React from "react";
+import logo from "../../../../public/assets/imgs/logoEjemplo_coloreado.png";
 
 const Footer = () => {
   return (
-    <div>
-      <div className="border-black border-y-2 py-10 bg-brown/[0.1]">
-        <div className="container mx-auto">
-          <div className="text-center w-full ">
-            <h2 className="lg:text-5xl text-3xl mb-2 ">Newsletter</h2>
-            <p className="text-base mb-7">
-              ¡Suscribite y recibí todas nuestras novedades!
+    <div className="bg-[#232323] pt-40 pb-20 relative flex justify-center items-center mt-20">
+      <div className="absolute rounded-lg -top-20    container h-40 bg-gradient-to-r from-red-400 to-pink-400 mx-auto flex justify-around items-center">
+        <p>Join our newsletter and get 15% sale discount</p>
+        <input className="ml-10"></input>
+      </div>
+      <Grid container className=" container mx-auto text-[#828282]">
+        <Grid xs={4.5} item>
+          <div className="flex flex-col gap-4">
+            <img src={logo} width={200}></img>
+            <p>
+              We create digital experiences for brands companies by using
+              creativity.
             </p>
-            <input
-              type="text"
-              className="h-max mb-10 rounded-lg px-5 py-3  border-black border w-full"
-            />
-            <div className="flex lg:gap-20 gap-5 flex-wrap  w-full justify-center">
-              <div className="w-14 h-14 rounded-full bg-proRed"></div>
-              <div className="w-14 h-14 rounded-full bg-proRed"></div>
-              <div className="w-14 h-14 rounded-full bg-proRed"></div>
-              <div className="w-14 h-14 rounded-full bg-proRed"></div>
-              <div className="w-14 h-14 rounded-full bg-proRed"></div>
-            </div>
+            <p>© Copyright 2024 Exhibirte</p>
           </div>
-          <div className="grid sm:grid-cols-3 grid-cols-2 gap-5 text-center mt-10 font-sans ">
-            <div className="">
-              <h4 className="text-xl mb-2 font-bold">Categorias</h4>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-            </div>
-            <div>
-              <h4 className="text-xl mb-2 font-bold">Compras</h4>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-            </div>
-            <div>
-              <h4 className="text-xl mb-2 font-bold">Mi cuenta</h4>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-              <p>Lorem ipsum </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="py-2 px-4 flex justify-between bg-black text-white">
-        <h4>Derechos reservados</h4>
-        <h4>
-          Desarollado por <span className="font-bold"> Exhibirte</span>
-        </h4>
-      </div>
+        </Grid>
+        <Grid xs={2.5} item>
+          b
+        </Grid>
+        <Grid xs={2.5} item>
+          c
+        </Grid>
+        <Grid xs={2.5} item>
+          d
+        </Grid>
+      </Grid>
     </div>
   );
 };
