@@ -26,21 +26,18 @@ const Navbar = ({ variant }) => {
 
   return (
     <div
-      className={`${
-        !variant
-          ? `fixed ${
-              scrolled
-                ? "bg-white text-black  shadow-md"
-                : "bg-gradient-to-b from-black to-transparent text-white "
-            } `
+      className={`${!variant
+          ? `fixed ${scrolled
+            ? "bg-white text-black  shadow-md"
+            : "bg-gradient-to-b from-black to-transparent text-white "
+          } `
           : "block "
-      } z-50 w-full transition-transform  `}
+        } z-50 w-full transition-transform  `}
     >
       {" "}
       <div
-        className={` ${
-          scrolled ? "py-3 " : "py-6"
-        } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
+        className={` ${scrolled ? "py-3 " : "py-6"
+          } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
         <div className=" xl:block w-max">
           <ImgNavBar />

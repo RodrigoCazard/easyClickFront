@@ -8,7 +8,7 @@ const links = [{ label: "Perfil", url: "#" }];
 const ProfilePage = () => {
   return (
     <div>
-      <Navbar profile={true} />
+      <Navbar />
 
       <BreadCrumb links={links}></BreadCrumb>
       <Profile />
