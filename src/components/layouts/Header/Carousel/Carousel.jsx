@@ -8,6 +8,13 @@ import img1 from "../../../../../public/assets/imgs/Carousel/mamut-ymago-4-scale
 import img2 from "../../../../../public/assets/imgs/Carousel/mamut-ymago-5-scaled.jpg";
 
 export default function Carousel() {
+  const scrollToContent = () => {
+    window.scrollTo({
+      top: window.scrollY + window.innerHeight,
+      behavior: "smooth",
+    });
+  };
+
   var settings = {
     dots: false,
     prevArrow: (
@@ -73,7 +80,8 @@ export default function Carousel() {
         />
       </Slider>
       <div
-        className="absolute bottom-9 left-1/2 transform -translate-x-1/2  animate-bounce"
+        onClick={scrollToContent}
+        className=" cursor-pointer z-20 absolute bottom-9 left-1/2 transform -translate-x-1/2  animate-bounce"
         style={{
           backgroundColor: "white",
           borderRadius: "50%",

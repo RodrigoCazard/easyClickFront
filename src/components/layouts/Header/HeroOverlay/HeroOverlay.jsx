@@ -20,7 +20,8 @@ const HeroOverlay = () => {
         <p
           data-aos="fade-zoom-in"
           data-aos-delay="1000"
-          className="text-black/50 mb-6" >
+          className="text-black/50 mb-6"
+        >
           Apoyando el cuidado del medio ambiente, <br />
           ofrecemos las alternativas más sencillas y económicas <br /> para tu
           hogar, tus mascotas y más.

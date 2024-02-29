@@ -6,6 +6,7 @@ import BasicButton from "../../core/Button/BasicButton";
 const Wholesale = () => {
   return (
     <div className="relative w-full lg:h-[650px] h-[450px] ">
+      <div className="bg-black/[0.4] w-full h-full absolute "></div>
       <img
         src={Img}
         className="w-full h-full object-cover  "

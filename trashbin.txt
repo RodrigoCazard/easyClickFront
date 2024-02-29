@@ -1,3 +1,636 @@
+red-
+ 
+z-10
+ 
+</>
+ 
+x-auto 
+ 
+ustify-center
+ 
+flex 
+ 
+container
+ 
+ mx-40 
+ 
+</>
+ 
+my-50
+ 
+../../../../../public/assets/imgs/
+ 
+ <div className="border-black border-y-2 py-10 bg-brown/[0.1]">
+        <div className="container mx-auto">
+          <div className="text-center w-full ">
+            <h2 className="lg:text-5xl text-3xl mb-2 ">Newsletter</h2>
+            <p className="text-base mb-7">
+              ¡Suscribite y recibí todas nuestras novedades!
+            </p>
+            <input
+              type="text"
+              className="h-max mb-10 rounded-lg px-5 py-3  border-black border w-full"
+            />
+            <div className="flex lg:gap-20 gap-5 flex-wrap  w-full justify-center">
+              <div className="w-14 h-14 rounded-full bg-proRed"></div>
+              <div className="w-14 h-14 rounded-full bg-proRed"></div>
+              <div className="w-14 h-14 rounded-full bg-proRed"></div>
+              <div className="w-14 h-14 rounded-full bg-proRed"></div>
+              <div className="w-14 h-14 rounded-full bg-proRed"></div>
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-3 grid-cols-2 gap-5 text-center mt-10 font-sans ">
+            <div className="">
+              <h4 className="text-xl mb-2 font-bold">Categorias</h4>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+            </div>
+            <div>
+              <h4 className="text-xl mb-2 font-bold">Compras</h4>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+            </div>
+            <div>
+              <h4 className="text-xl mb-2 font-bold">Mi cuenta</h4>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+              <p>Lorem ipsum </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="py-2 px-4 flex justify-between bg-black text-white">
+        <h4>Derechos reservados</h4>
+        <h4>
+          Desarollado por <span className="font-bold"> Exhibirte</span>
+        </h4>
+      </div>
+ 
+riant 
+ 
+'
+ 
+1_XUb1jsIBLi16AU9ThaOk-g.png
+ 
+col-span-2  lg:row-start-2
+ 
+lg:row-span-2 lg:col-span-2 
+ 
+lg:col-span-2 col-span-1
+ 
+grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 grid-rows-3 gap-3
+ 
+row-span-2
+ 
+2
+ 
+ <script type="module" src="/src/main.jsx"></script>
+ 
+    <!-- Scripts -->
+ 
+    <!-- Aquí se montará la aplicación React -->
+ 
+row-span-2
+ 
+row-start-2
+ 
+w-full
+ 
+ h-auto 
+ 
+ object-cover
+ 
+h-auto
+ 
+   </div>
+ 
+    <div className="object-cover">
+ 
+  </div>
+ 
+  </div>
+ 
+    <div className="object-cover">
+ 
+   {" "}
+ 
+title={"Percheros"}
+ 
+title={"Mesas"
+ 
+ title={"Cajones"}
+ 
+title={"Exhibidores"}
+ 
+ <div className="row-span-3">
+        {" "}
+        <img src={Img4} title={"Sillas"} />
+      </div>
+ 
+/furniture-modern-04-b-600x300.jpg.webp
+ 
+/furniture-modern-02-a-600x600.jpg.webp
+ 
+     <div className="col-span-2 row-span-2 row-start-2">
+        {" "}
+        <img img={Img5} title={"Percheros"} />
+      </div>
+ 
+import ImgSubCategories from "./ImgSubCategories";
+ 
+ImgSubCategories
+ 
+ounded-lg 
+ 
+rounded-lg 
+ 
+0
+ 
+ data-aos-offset="600
+ 
+data-aos-offset="600"
+ 
+  data-aos-delay={product.id * 100}
+ 
+ useEffect(() => {
+    AOS.init({ once: true, duration: 1000 });
+  }, []);
+
+ 
+offset: 1500
+ 
+ data-aos-duration
+ 
+fade-up
+ 
+data-aos="fade-up"
+ 
+import { TestBanner } from "../../components/shared/Banner/Banners.jsx";
+ 
+Test
+ 
+group
+ 
+roup-hover:scale-105 g
+ 
+block
+ 
+block
+ 
+ w-full h-full
+ 
+roup-hover:scale-125
+ 
+pacing={3}
+ 
+overflow-hidden
+ 
+overflow-hidden 
+ 
+bject-cover 
+ 
+mb-6
+ 
+h-96 w-full 
+ 
+transform 
+ 
+w-full h-full
+ 
+ spacing={3}
+ 
+item xs={12} sm={6} md={4} lg={3} xl={2.4}
+ 
+overflow-hidden
+ 
+w-auto 
+ 
+relative
+ 
+6
+ 
+ull
+ 
+group-hover:
+ 
+ull  o
+ 
+h-auto
+ 
+  </a>
+ 
+     <a href="single-product.html"  ">
+ 
+lassName=" w-max
+ 
+-pl-6
+ 
+lock
+ 
+className=""
+ 
+   </a>
+ 
+    <a
+          href="single-product.html"
+          className="block w-full h-full overflow-hidden"
+        >
+ 
+    </a>
+ 
+  <a
+          href="single-product.html"
+          className="block w-full h-full overflow-hidden"
+        >
+ 
+overflow-hidden
+ 
+className=""
+ 
+ overflow-hidden
+ 
+roductImage
+ 
+const ProductImage = styled("img")({
+  transition: "transform 0.3s ease-in-out, filter 0.3s ease-in-out",
+  "&:hover": {
+    transform: "scale(1.05)",
+    filter: "blur(2px)",
+  },
+});
+ 
+    <script src="node_modules/@material-tailwind/html@latest/scripts/ripple.js"></script>
+
+    <script src="node_modules/@material-tailwind/html@latest/scripts/dialog.js"></script>
+ 
+ //
+ 
+        <ItemCard key={product.id} />
+ 
+import { Grid } from "@mui/material";
+
+import { styled } from "@mui/material/styles";
+
+ 
+import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import ZoomInIcon from "@mui/icons-material/ZoomIn";
+
+const ProductImage = styled("img")({
+  transition: "transform 0.3s ease-in-out, filter 0.3s ease-in-out",
+  "&:hover": {
+    transform: "scale(1.05)",
+    filter: "blur(2px)",
+  },
+});
+ 
+product={product}
+ 
+product={product}
+ 
+</div>
+ 
+const ItemCard = ({ imageSrc, productName, productPrice, productOldPrice }) => {
+  <Grid item xs={12} sm={6} md={4} lg={3} xl={2.4} className="group">
+    <div className="relative mb-6 h-96 overflow-hidden">
+      <a href="single-product.html" className="block w-full h-full">
+        <ProductImage
+          src={imageSrc}
+          alt=""
+          className="w-full h-full object-cover group-hover:scale-105 group-hover:blur-sm transition-transform duration-300 ease-in-out"
+        />
+      </a>
+      <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out group-hover:opacity-100">
+        <div className="absolute top-0 pt-4 flex justify-between items-center w-full px-4 transition-all duration-500 ease-in-out group-hover:translate-y-0 transform -translate-y-full">
+          <button className="bg-white p-2 rounded-full">
+            <ZoomInIcon />
+          </button>
+          <button className="bg-white p-2 rounded-full">
+            <FavoriteBorderOutlinedIcon />
+          </button>
+        </div>
+        <button className="border-black text-white bg-black transition-all duration-500 ease-in-out outline-none border-2 px-6 py-2 uppercase text-sm absolute bottom-0 transform translate-y-full group-hover:translate-y-0 w-full">
+          Agregar al carrito
+        </button>
+      </div>
+    </div>
+    <div className="text-center pb-16">
+      <p className="text-lg font-semibold mb-1">{productName}</p>
+      <p className="text-base">
+        {productOldPrice && (
+          <span className="line-through text-gray-500">{productOldPrice}</span>
+        )}
+        <span className="text-gray-800">{productPrice}</span>
+      </p>
+    </div>
+  </Grid>;
+};
+ 
+import ItemCard from "../Card/ItemCard";
+ 
+ <ItemList></ItemList>
+ 
+key={product.id} 
+ 
+export 
+ 
+import Container from "@mui/material/Container";
+ 
+import React from "react";
+ 
+   sx={{
+          marginBottom: "50px",
+        }}
+ 
+
+import { Divider } from "@mui/material";
+ 
+   <Divider
+        sx={{
+          marginBottom: "50px",
+        }}
+      />
+ 
+div className=" bg-white mb-28"
+ 
+ </div>
+ 
+  <div className=" bg-white mb-28">
+ 
+y-20
+ 
+    </Container>
+ 
+    <Container maxWidth="xxl">
+ 
+ml-20
+ 
+<ProductSection />
+ 
+import { ProductSection } from "../../components/Test/Test.jsx";
+ 
+import ItemCarousel from "../../components/shared/Carousel/ItemCarousel";
+ 
+import React from "react";
+ 
+import Box from "@mui/material/Box";
+import { styled } from "@mui/material/styles";
+import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import ZoomInIcon from "@mui/icons-material/ZoomIn";
+ 
+import React from "react";
+ 
+);
+ 
+w-full 
+ 
+import Container from "@mui/material/Container";
+import Box from "@mui/material/Box";
+ 
+import Grid from "@mui/material/Grid";
+ 
+import React from "react";
+ 
+   </a>
+      <ProductPopUp open={open} handleClose={handleOpen}></ProductPopUp>
+ 
+className=""
+ 
+flex-col gap-4
+ 
+lassName=""
+ 
+lex-col
+ 
+ gap-4 
+ 
+ mx-auto
+ 
+</div>
+ 
+  <div className="w-screen relatve ">
+ 
+top-0 left-1/2
+ 
+top-0
+ 
+style={{
+            color: "grey",
+          }}
+ 
+  className="text-start "
+        style={{
+          paddingTop: "2rem",
+        }}
+ 
+  </div>
+ 
+ <div
+ 
+</div>
+ 
+  <div>
+ 
+     </div>
+ 
+   <div>
+ 
+   </div>
+ 
+ style={{
+          paddingTop: "0px",
+        }}
+ 
+lassName="text-start"
+ 
+className="text-start "
+ 
+  </div>
+ 
+    <div className="relative">
+ 
+div className="relative"
+ 
+ </div>
+ 
+ <div className="relative">
+ 
+  zIndex: -1,
+        }}
+ 
+className=""
+        style={{
+ 
+height: "auto",
+ 
+  </div>
+ 
+    <div className="">
+ 
+top-1/2
+ 
+nset-0
+ 
+ w-full h-full
+ 
+nset-0 container absolute w text-center pb-60 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-8/12 lg:w-6/12 xl:w-4/12 2xl:w-3/12 bg-transparent p-4 rounded-xl 2xl:px-40 xl:px-40 lg:px-32 md:px-24 sm:px-12
+ 
+top-1/2 left-1/2
+ 
+  </div>
+ 
+    <div className="container mx-auto relative w-full">
+ 
+item
+ 
+  item
+ 
+item
+ 
+relative"
+ 
+        direction="column"
+ 
+       justifyContent="center"
+ 
+      container
+ 
+  spacing={1}
+ 
+const StyledButton = styled(Button)({
+  backgroundColor: "black",
+  color: "white",
+  fontSize: "12px",
+  "&:hover": {
+    transition: "0.5s",
+    backgroundColor: "white",
+    color: "black",
+    outline: "1px solid black",
+  },
+});
+
+ 
+w-full
+ 
+/* Hace que el desplazamiento sea suave */
+ 
+  overflow: hidden;
+ 
+ scrollbar-gutter: stable;
+ 
+ull
+ 
+right
+ 
+    <MenuIcon className="text-3xl cursor-pointer"  />
+ 
+  <SearchOutlinedIcon
+            sx={{
+              fontSize: 22,
+
+              opacity: 0.9,
+              cursor: "pointer",
+            }}
+          />
+ 
+  const [openSearch, setOpenSearch] = React.useState(false);
+ 
+  <div onClick={openSearchHandler}>
+     
+        </div>
+ 
+ <Drawer
+        open={openSearch}
+        onClose={closeSearchHandler}
+        className="p-2 "
+        placement="top"
+        size={200}
+      >
+        <div className="mt-2">
+          <Input label="Buscar" icon={<SearchOutlinedIcon />} size="lg" />
+        </div>
+      </Drawer>
+ 
+
+  const openSearchHandler = () => setOpenSearch(true);
+  const closeSearchHandler = () => setOpenSearch(false);
+ 
+  </button>
+ 
+ <button className="p-4 z-30">
+ 
+/*  return (
+    <>
+      <div className="cursor-pointer">
+        <MenuIcon></MenuIcon>
+      </div>
+      <div className="absolute">hola</div>
+    </>
+  ); 
+}*/
+ 
+/*  return (
+    <>
+      <div className="cursor-pointer">
+        <MenuIcon></MenuIcon>
+      </div>
+      <div className="absolute">hola</div>
+    </>
+  ); 
+}*/
+ 
+className="relative"
+ 
+  <div
+        className={`${
+          isOpen ? "blur-md" : ""
+        } transition-all duration-300 ease-in-out flex-1 h-screen w-screen`}
+        onClick={() => isOpen && toggleSidebar()}
+      ></div>
+ 
+   <div
+        className={`${
+          isOpen ? "blur-md" : ""
+        } transition-all duration-300 ease-in-out flex-1`}
+        onClick={() => isOpen && toggleSidebar()}
+      ></div>
+ 
+{/* Contenido principal */}
+ 
+    {/* Contenido de la sidebar */}
+ 
+  <SideBar />
+ 
+overflow-scroll
+ 
+    {/* Sidebar */}
+ 
+import { styled } from "@mui/material/styles";
+ 
+import Divider from "@mui/material/Divider";
+import Paper from "@mui/material/Paper";
+ 
+*/}
+ 
+ {/* 
+ 
+   Aquí va el contenido principal de tu página.
+ 
+import { SiderBar } from "../../components/layouts/SiderBar/SideBar";
+ 
+import { SiderBar } from "../SiderBar/SideBar";
+ 
+
+import { SiderBar } from "../../SiderBar/SideBar.jsx";
+ 
+import { SiderBar } from "../../SiderBar/SideBar.jsx";
+ 
+  <Sidebar></Sidebar>
+ 
 React.Fragment
  
      </div>
