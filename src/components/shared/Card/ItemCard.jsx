@@ -61,14 +61,14 @@ const ItemCard = ({ product }) => {
         </div>
       </div>
       <div className="text-center pb-16">
-        <p className="text-lg font-semibold mb-1">{product.productName}</p>
+        <p className="text-lg mb-1 font-octarineBold">{product.productName}</p>
         <p className="text-base">
           {product.productOldPrice && (
-            <span className="line-through text-gray-500">
+            <span className="line-through text-gray-500 font-octarineBold">
               {product.productOldPrice}
             </span>
           )}
-          <span className="text-gray-800 ml-3">{product.productPrice}</span>
+          <span className="text-gray-800 ml-3 font-octarineBold">{product.productPrice}</span>
         </p>
       </div>
     </Grid >
