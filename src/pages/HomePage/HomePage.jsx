@@ -13,6 +13,7 @@ import { Divider } from "@mui/material";
 
 import ItemList from "../../components/shared/ItemList/ItemList.jsx";
 import { Banner } from "../../components/shared/Banner/Banners.jsx";
+import Footer from "../../components/layouts/Footer/Footer.jsx";
 
 const HomePage = () => {
   return (
@@ -23,11 +24,10 @@ const HomePage = () => {
       <Section content={<Categories />}></Section>
       <Divider />
       <Section
-
         title={"Hogar"}
         subtitle={"Nuevos productos"}
         large
-        content={<ItemList ></ItemList>}
+        content={<ItemList></ItemList>}
       ></Section>
 
       <Banner />
@@ -39,6 +39,7 @@ const HomePage = () => {
       <Section content={<SubCategories />}></Section>
       <Wholesale />
       <Section content={<MoreInfo />}></Section>
+      <Footer />
     </>
   );
 };

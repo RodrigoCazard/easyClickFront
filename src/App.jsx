@@ -24,7 +24,6 @@ function App() {
 
       <HashRouter>
         <AppRoutes />
-        <Footer />
       </HashRouter>
     </UserProvider>
   );

@@ -10,6 +10,7 @@ import React from "react";
 import ProfileSection from "./ProfileSection";
 
 import TestDeleteAddress from "../../components/layouts/LoginRegister/TestShowAddress.jsx";
+import Footer from "../../components/layouts/Footer/Footer.jsx";
 
 const Profile = () => {
   return (
@@ -43,6 +44,7 @@ const Profile = () => {
           <ProfileSection title={"Test"} content={<TestDeleteAddress />} />
         </Grid>
       </Grid>
+      <Footer />
     </div>
   );
 };

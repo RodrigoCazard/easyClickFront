@@ -1,3 +1,671 @@
+xl:w-1/2
+ 
+public/assets/img
+ 
+public/assets/imgs/LoginRegister/acta.plus-6.jpg
+ 
+md
+ 
+md:w-1/2 xl:w-1/3
+ 
+ flex
+ 
+  <div
+        className={`${
+          showRegister ? "translate-x-0" : "translate-x-full"
+        } absolute right-0 transition duration-500 bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+        flex items-center justify-center`}
+      >
+ 
+ </div>
+ 
+bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+        flex items-center justify-center
+ 
+auto
+ 
+g:max-w-screen
+ 
+w-full 
+ 
+lg:
+ 
+  autoFocus
+ 
+autoComplete
+ 
+ autoFocus
+                autoComplete
+ 
+ <input
+                type="email"
+                name=""
+                id=""
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+                autoFocus
+                autoComplete
+              />
+ 
+placeholder="Ingrese tu/s nombre/s"
+ 
+      <div className="w-full mt-5">
+              <BasicButton
+                title={"Registrarse"}
+                fullWidth
+                type="submit"
+                className=""
+              ></BasicButton>
+            </div>
+ 
+w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none
+ 
+block
+ 
+<div className="w-full mt-5">
+              <BasicButton
+                title={"Registrarse"}
+                fullWidth
+                type="submit"
+                className=""
+              ></BasicButton>
+            </div>
+ 
+    </div>
+ 
+      <div className="mt-4">
+ 
+action="#" method="POST"
+ 
+  </div>
+ 
+  <div className="w-full h-100">
+ 
+S
+ 
+handle
+ 
+   alert("hola");
+ 
+href="#"
+ 
+     href="#"
+ 
+translate-x-full
+ 
+ <
+ 
+  <>
+ 
+/>
+ 
+ w-full
+ 
+lg:block
+ 
+top-0
+ 
+  href="#"
+ 
+     <button
+              type="button"
+              className="w-full block bg-white hover:bg-black hover:text-white transition duration-500 focus:bg-gray-100 text-gray-900 font-semibold  px-4 py-3 border-2 border-gray-300"
+            >
+              <div className="flex items-center justify-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlnsXlink="http://www.w3.org/1999/xlink"
+                  className="w-6 h-6"
+                  viewBox="0 0 48 48"
+                >
+                  <defs>
+                    <path
+                      id="a"
+                      d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"
+                    />
+                  </defs>
+                  <clipPath id="b">
+                    <use xlinkHref="#a" overflow="visible" />
+                  </clipPath>
+                  <path clipPath="url(#b)" fill="#FBBC05" d="M0 37V11l17 13z" />
+                  <path
+                    clipPath="url(#b)"
+                    fill="#EA4335"
+                    d="M0 11l17 13 7-6.1L48 14V0H0z"
+                  />
+                  <path
+                    clipPath="url(#b)"
+                    fill="#34A853"
+                    d="M0 37l30-23 7.9 1L48 0v48H0z"
+                  />
+                  <path
+                    clipPath="url(#b)"
+                    fill="#4285F4"
+                    d="M48 48L17 24l-4-3 35-10z"
+                  />
+                </svg>
+                <span className="ml-4">Iniciar sesión con Google</span>
+              </div>
+            </button>
+ 
+Iniciar sesión
+ 
+  <div className="text-right mt-2">
+                <a
+                  href="#"
+                  className="text-sm font-semibold text-gray-700 hover:text-black focus:text-black"
+                >
+                  ¿Olvidaste tu contraseña?
+                </a>
+              </div>
+ 
+-screen 
+ 
+div className="overflow-hidden w-screen"
+ 
+ h-screen
+ 
+right-[00px]
+ 
+w-full
+ 
+     </div>
+ 
+      <div className="absolute left-0 z-10">
+ 
+l:w-1/3
+ 
+md:w-1/2
+ 
+ <div className="bg-indigo-600 hidden lg:block w-full md:w-1/2 xl:w-2/3 h-screen">
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          </div>
+ 
+   <div className="bg-indigo-600 hidden lg:block w-full md:w-1/2 xl:w-2/3 h-screen">
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          </div>
+ 
+required
+ 
+ required
+ 
+ounded-lg
+ 
+ md:mx-0 
+ 
+blue
+ 
+blue-700
+ 
+w-full block bg-indigo-500 hover:bg-indigo-400 focus:bg-indigo-400 text-white font-semibold rounded-lg
+                  px-4 py-3 mt-6
+ 
+w-full block bg-indigo-500 hover:bg-indigo-400 focus:bg-indigo-400 text-white font-semibold rounded-lg
+                  px-4 py-3 mt-6
+ 
+   <!-- component -->
+ 
+   Don't have an account yet?
+ 
+xmlns:xlink="http://www.w3.org/1999/xlink"
+ 
+xmlns:xlink="http://www.w3.org/1999/xlink">
+ 
+   <!-- Container -->
+ 
+  <!-- Sidebar -->
+ 
+      <!-- Login -->
+ 
+       <!-- Login box -->
+ 
+   <!-- Footer -->
+ 
+<Card className="mx-auto w-full ">
+            <CardBody className="flex flex-col gap-4 ">
+              <Typography
+                variant="h4"
+                color="blue-gray"
+                className="font-octarineBold"
+              >
+                Ingresar
+              </Typography>
+              <Typography
+                className="mb-3 font-normal"
+                variant="paragraph"
+                color="gray"
+              >
+                Ingresa tu correo electrónico y contraseña para iniciar sesión.
+              </Typography>
+
+              <Typography className="-mb-2" variant="h6">
+                Tu Correo Electrónico
+              </Typography>
+              <Input label="Correo Electrónico" size="lg" name="email" />
+              <Typography className="-mb-2" variant="h6">
+                Tu Contraseña
+              </Typography>
+
+              <div className="relative">
+                <Input label="Contraseña" size="lg" name="password" />
+              </div>
+
+              <div className="-ml-2.5 -mt-3  flex align-center sm:justify-between flex-wrap justify-center">
+                <Checkbox label="Recuérdame" />
+                <button className="ml-3"> ¿Olvidaste tu contraseña?</button>
+              </div>
+            </CardBody>
+            <CardFooter className="pt-0">
+              <Button variant="gradient" fullWidth>
+                Iniciar Sesión
+              </Button>
+              <Typography variant="small" className="mt-4 flex text-center">
+                ¿No tienes una cuenta?
+                <Typography
+                  as="a"
+                  href="#signup"
+                  variant="small"
+                  color="blue-gray"
+                  className="ml-1 font-bold text-nowrap"
+                >
+                  Inicia Sesión
+                </Typography>
+              </Typography>
+            </CardFooter>
+          </Card>
+ 
+    value={isLogin ? userToLogin.email : userToRegister.email}
+                onChange={handleOnChange}
+ 
+        onChange={handleOnChange}
+ 
+   value={
+                    isLogin ? userToLogin.password : userToRegister.password
+                  }
+ 
+    type={showPassword ? "text" : "password"}
+ 
+   <button
+         
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                >
+                  {showPassword ? "Ocultar" : "Mostrar"}
+                </button>
+ 
+         onClick={togglePasswordVisibility}
+ 
+ )}
+ 
+    </div>
+              )}
+ 
+          {isLogin && (
+ 
+    onClick={handleLoginAndRegister}
+ 
+            ? "Cargando..."
+              : isLogin
+                ? 
+ 
+                : "Registrarse"
+ 
+            {loading
+ 
+  {!isLogin && (
+            <>
+              <Typography className="-mb-2" variant="h6">
+                Repite tu Contraseña
+              </Typography>
+              <div className="relative">
+                <Input
+                  type={showRepeatPassword ? "text" : "password"}
+                  value={confirm_password}
+                  onChange={handleOnChange}
+                  label="Repetir Contraseña"
+                  size="lg"
+                  name="confirm_password"
+                />
+                <button
+                  onClick={toggleRepeatPasswordVisibility}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                >
+                  {showRepeatPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
+            </>
+          )}
+ 
+   {!isLogin && (
+            <>
+              <Typography className="-mb-2" variant="h6">
+                Nombre
+              </Typography>
+              <Input
+                label="Nombre"
+                size="lg"
+                value={userToRegister.first_name}
+                onChange={handleOnChange}
+                name="first_name"
+              />
+              <Typography className="-mb-2" variant="h6">
+                Apellido
+              </Typography>
+              <Input
+                label="Apellido"
+                size="lg"
+                value={userToRegister.last_name}
+                onChange={handleOnChange}
+                name="last_name"
+              />
+            </>
+          )}
+ 
+{isLogin
+              ? "
+ 
+   : "Crea tu cuenta."}
+ 
+  {isLogin ? "
+ 
+" : "Registrarse"}
+ 
+onClick={(e) => {
+ 
+ e.preventDefault();
+                e.stopPropagation();
+                toggleForm();
+ 
+{isLogin ? "Regístrate" :
+ 
+{isLogin ? 
+ 
+: "¿Ya tienes una cuenta?"}
+ 
+    <div className="">
+            <div className="">{/* aca va la imagen del logo */}</div>
+            <div className="mt-5">
+              <label className="font-semibold text-sm text-gray-600 pb-1 block">
+                E-mail
+              </label>
+              <input
+                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full"
+                type="text"
+                id="login"
+              />
+              <label className="font-semibold text-sm text-gray-600 pb-1 block">
+                Password
+              </label>
+              <input
+                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full"
+                type="password"
+                id="password"
+              />
+            </div>
+            <div className="text-right mb-4">
+              <a
+                className="text-xs font-display font-semibold text-gray-500 hover:text-gray-600 cursor-pointer"
+                href="#"
+              >
+                Forgot Password?
+              </a>
+            </div>
+            {/* logos de google y apple */}
+            <div className="flex justify-center w-full items-center">
+              <div>
+                <button className="flex items-center justify-center py-2 px-20 bg-white hover:bg-gray-200 focus:ring-blue-500 focus:ring-offset-blue-200 text-gray-700 w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg">
+                  <svg
+                    viewBox="0 0 24 24"
+                    height="25"
+                    width="25"
+                    y="0px"
+                    x="0px"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12,5c1.6167603,0,3.1012573,0.5535278,4.2863159,1.4740601l3.637146-3.4699707 C17.8087769,1.1399536,15.0406494,0,12,0C7.392395,0,3.3966675,2.5999146,1.3858032,6.4098511l4.0444336,3.1929321 C6.4099731,6.9193726,8.977478,5,12,5z"
+                      fill="#F44336"
+                    ></path>
+                    <path
+                      d="M23.8960571,13.5018311C23.9585571,13.0101929,24,12.508667,24,12 c0-0.8578491-0.093689-1.6931763-0.2647705-2.5H12v5h6.4862061c-0.5247192,1.3637695-1.4589844,2.5177612-2.6481934,3.319458 l4.0594482,3.204834C22.0493774,19.135437,23.5219727,16.4903564,23.8960571,13.5018311z"
+                      fill="#2196F3"
+                    ></path>
+                    <path
+                      d="M5,12c0-0.8434448,0.1568604-1.6483765,0.4302368-2.3972168L1.3858032,6.4098511 C0.5043335,8.0800171,0,9.9801636,0,12c0,1.9972534,0.4950562,3.8763428,1.3582153,5.532959l4.0495605-3.1970215 C5.1484375,13.6044312,5,12.8204346,5,12z"
+                      fill="#FFC107"
+                    ></path>
+                    <path
+                      d="M12,19c-3.0455322,0-5.6295776-1.9484863-6.5922241-4.6640625L1.3582153,17.532959 C3.3592529,21.3734741,7.369812,24,12,24c3.027771,0,5.7887573-1.1248169,7.8974609-2.975708l-4.0594482-3.204834 C14.7412109,18.5588989,13.4284058,19,12,19z"
+                      fill="#00B060"
+                    ></path>
+                    <path
+                      opacity=".1"
+                      d="M12,23.75c-3.5316772,0-6.7072754-1.4571533-8.9524536-3.7786865C5.2453613,22.4378052,8.4364624,24,12,24 c3.5305786,0,6.6952515-1.5313721,8.8881226-3.9592285C18.6495972,22.324646,15.4981079,23.75,12,23.75z"
+                    ></path>
+                    <polygon
+                      opacity=".1"
+                      points="12,14.25 12,14.5 18.4862061,14.5 18.587492,14.25"
+                    ></polygon>
+                    <path
+                      d="M23.9944458,12.1470337C23.9952393,12.0977783,24,12.0493774,24,12 c0-0.0139771-0.0021973-0.0274658-0.0022583-0.0414429C23.9970703,12.0215454,23.9938965,12.0838013,23.9944458,12.1470337z"
+                      fill="#E6E6E6"
+                    ></path>
+                    <path
+                      opacity=".2"
+                      d="M12,9.5v0.25h11.7855721c-0.0157471-0.0825195-0.0329475-0.1680908-0.0503426-0.25H12z"
+                      fill="#FFF"
+                    ></path>
+                    <linearGradient
+                      gradientUnits="userSpaceOnUse"
+                      y2="12"
+                      y1="12"
+                      x2="24"
+                      x1="0"
+                      id="LxT-gk5MfRc1Gl_4XsNKba_xoyhGXWmHnqX_gr1"
+                    >
+                      <stop stopOpacity=".2" stopColor="#fff" offset="0"></stop>
+                      <stop stopOpacity="0" stopColor="#fff" offset="1"></stop>
+                    </linearGradient>
+                    <path
+                      d="M23.7352295,9.5H12v5h6.4862061C17.4775391,17.121582,14.9771729,19,12,19 c-3.8659668,0-7-3.1340332-7-7c0-3.8660278,3.1340332-7,7-7c1.4018555,0,2.6939087,0.4306641,3.7885132,1.140686 c0.1675415,0.1088867,0.3403931,0.2111206,0.4978027,0.333374l3.637146-3.4699707L19.8414307,2.940979 C17.7369385,1.1170654,15.00354,0,12,0C5.3725586,0,0,5.3725586,0,12c0,6.6273804,5.3725586,12,12,12 c6.1176758,0,11.1554565-4.5812378,11.8960571-10.4981689C23.9585571,13.0101929,24,12.508667,24,12 C24,11.1421509,23.906311,10.3068237,23.7352295,9.5z"
+                      fill="url(#LxT-gk5MfRc1Gl_4XsNKba_xoyhGXWmHnqX_gr1)"
+                    ></path>
+                    <path
+                      opacity=".1"
+                      d="M15.7885132,5.890686C14.6939087,5.1806641,13.4018555,4.75,12,4.75c-3.8659668,0-7,3.1339722-7,7 c0,0.0421753,0.0005674,0.0751343,0.0012999,0.1171875C5.0687437,8.0595093,8.1762085,5,12,5 c1.4018555,0,2.6939087,0.4306641,3.7885132,1.140686c0.1675415,0.1088867,0.3403931,0.2111206,0.4978027,0.333374 l3.637146-3.4699707l-3.637146,3.2199707C16.1289062,6.1018066,15.9560547,5.9995728,15.7885132,5.890686z"
+                    ></path>
+                    <path
+                      opacity=".2"
+                      d="M12,0.25c2.9750366,0,5.6829224,1.0983887,7.7792969,2.8916016l0.144165-0.1375122 l-0.110014-0.0958166C17.7089558,1.0843592,15.00354,0,12,0C5.3725586,0,0,5.3725586,0,12 c0,0.0421753,0.0058594,0.0828857,0.0062866,0.125C0.0740356,5.5558472,5.4147339,0.25,12,0.25z"
+                      fill="#FFF"
+                    ></path>
+                  </svg>
+                  <span className="ml-2">Sign in with Google</span>
+                </button>
+                <button className="flex items-center justify-center py-2 px-20 bg-white hover:bg-gray-200 focus:ring-blue-500 focus:ring-offset-blue-200 text-gray-700 w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg mt-4">
+                  <svg
+                    viewBox="0 0 30 30"
+                    height="30"
+                    width="30"
+                    y="0px"
+                    x="0px"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M25.565,9.785c-0.123,0.077-3.051,1.702-3.051,5.305c0.138,4.109,3.695,5.55,3.756,5.55 c-0.061,0.077-0.537,1.963-1.947,3.94C23.204,26.283,21.962,28,20.076,28c-1.794,0-2.438-1.135-4.508-1.135 c-2.223,0-2.852,1.135-4.554,1.135c-1.886,0-3.22-1.809-4.4-3.496c-1.533-2.208-2.836-5.673-2.882-9 c-0.031-1.763,0.307-3.496,1.165-4.968c1.211-2.055,3.373-3.45,5.734-3.496c1.809-0.061,3.419,1.242,4.523,1.242 c1.058,0,3.036-1.242,5.274-1.242C21.394,7.041,23.97,7.332,25.565,9.785z M15.001,6.688c-0.322-1.61,0.567-3.22,1.395-4.247 c1.058-1.242,2.729-2.085,4.17-2.085c0.092,1.61-0.491,3.189-1.533,4.339C18.098,5.937,16.488,6.872,15.001,6.688z"></path>
+                  </svg>
+                  <span className="ml-2">Sign in with Apple</span>
+                </button>
+              </div>
+            </div>
+            {/*  */}
+            <div className="mt-5">
+              <button
+                className="py-2 px-4 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 focus:ring-offset-blue-200 text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg"
+                type="submit"
+              >
+                Log in
+              </button>
+            </div>
+            <div className="flex items-center justify-between mt-4">
+              <span className="w-1/5 border-b dark:border-gray-600 md:w-1/4"></span>
+              <a
+                className="text-xs text-gray-500 uppercase dark:text-gray-400 hover:underline"
+                href="#"
+              >
+                or sign up
+              </a>
+              <span className="w-1/5 border-b dark:border-gray-400 md:w-1/4"></span>
+            </div>
+          </div>
+ 
+min-w-[500px]
+ 
+"flex items-center space-x-5 justify-center
+ 
+relative px-4 py-10 mx-8 md:mx-0  sm:p-10 
+ 
+relative py-3 sm:max-w-xl sm:mx-auto
+ 
+relative py-3 sm:max-w-xl sm:mx-auto"
+ 
+w-full
+ 
+place-center 
+ 
+ top-1/4
+ 
+mt-2 
+ 
+flex
+ 
+ grid
+ 
+my-20 
+ 
+y-auto
+ 
+-screen
+ 
+    <div className="relative py-3 sm:max-w-xl sm:mx-auto"></div>
+ 
+ <div className="relative px-4 py-10 mx-8 md:mx-0  sm:p-10">
+              <div className="max-w-md mx-auto"></div>
+            </div>
+ 
+    <div className="flex items-center space-x-5 justify-center">
+                  {/* aca va la imagen del logo */}
+                </div>
+ 
+bg-black
+ 
+rounded-3xl 
+ 
+g-white 
+ 
+shadow
+ 
+bg-white
+ 
+rounded-3xl
+ 
+ for="login"
+ 
+  for="password"
+ 
+w-screen z-10
+ 
+w-screen z-10"
+ 
+</LoginRegisterPage>
+ 
+LoginRegisterPage
+ 
+div
+ 
+LoginRegister
+ 
+/div
+ 
+ <Navbar variant={"perfil"} />
+
+      <BreadCrumb links={links}></BreadCrumb>
+ 
+auto
+ 
+justify-center 
+ 
+mx-10
+ 
+py-5
+ 
+rowSpacing={10}
+ 
+  spacing={10}
+ 
+className="mb-10"
+ 
+h-40 
+ 
+transition
+ 
+ position: variant ? "relative" : "fixed",
+ 
+variant 
+ 
+ z-10
+ 
+!variant &&
+ 
+${
+          variant ? "border-b-black/[0.2] " : "border-b-white/[0.6]"
+        }
+ 
+profile && 
+ 
+${profile && 
+ 
+profile && 
+ 
+${
+    
+        }
+ 
+      profile ? "border-b-black/[0.2] " : "border-b-white/[0.6]"
+ 
+ onClick={scrollToProducts}
+ 
+const scrollToProducts = () => {
+ 
+   
+    productsSection.scrollIntoView({ behavior: "smooth" });
+  };
+ 
+const productsSection = document.getElementById("productsSection");
+ 
+   </div>
+ 
+    <div className="cursor-pointer z-50">
+ 
+px-4 
+ 
+py-4
+ 
+      <div className="absolute right-0 top-0">
+ 
+</div>
+ 
+className="relative"
+ 
+text-4xl
+ 
 red-
  
 z-10

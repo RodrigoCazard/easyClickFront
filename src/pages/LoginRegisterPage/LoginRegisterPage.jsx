@@ -1,0 +1,243 @@
+import { CardBody, CardFooter } from "@material-tailwind/react";
+import { Button, Card, Checkbox, Grid, Input, Typography } from "@mui/material";
+import React, { useContext, useState } from "react";
+import BasicButton from "../../components/core/Button/BasicButton";
+import logo from "../../../public/assets/imgs/logoEjemplo_coloreado.png";
+import { UserContext } from "../../context/UserContext/UserContext";
+
+const PaginaInicioSesionRegistro = () => {
+  const { register, login, loading, error, message, currentUser, id, token } =
+    useContext(UserContext);
+
+  const [showRegister, setShowRegister] = useState(false);
+
+  const handleShowRegister = () => {
+    setShowRegister(!showRegister);
+  };
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  const [confirm_password, setConfirm_password] = useState("");
+  const [userToRegister, setUserToRegister] = useState({
+    email: "",
+    password: "",
+    first_name: "",
+    last_name: "",
+  });
+
+  const [userToLogin, setUserToLogin] = useState({
+    email: "",
+    password: "",
+  });
+
+  return (
+    <section className="flex flex-col md:flex-row items-center h-screen relative overflow-hidden">
+      <div className="bg-indigo-600 hidden md:block md:w-1/2 xl:w-2/3 h-full">
+        <img
+          src="https://source.unsplash.com/random"
+          alt=""
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      <div
+        className="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+            flex items-center justify-center"
+      >
+        <div className="w-full h-100">
+          <img src={logo} className="w-3/4 xl:w-2/3 mx-auto"></img>
+          <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">
+            Inicia sesión en tu cuenta
+          </h1>
+
+          <form className="mt-6" action="#" method="POST">
+            <div>
+              <label className="block text-gray-700">
+                Dirección de correo electrónico
+              </label>
+              <input
+                type="email"
+                name=""
+                id=""
+                placeholder="Ingrese la dirección de correo electrónico"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+                autoComplete
+              />
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-gray-700">Contraseña</label>
+              <input
+                type="password"
+                name=""
+                id=""
+                placeholder="Ingrese la contraseña"
+                minLength="6"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black
+                    focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="text-right mt-2">
+              <a
+                href="#"
+                className="text-sm font-semibold text-gray-700 hover:text-black focus:text-black"
+              >
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+            <div className="w-full mt-5">
+              <BasicButton
+                title={" Iniciar sesión"}
+                fullWidth
+                type="submit"
+                className=""
+              ></BasicButton>
+            </div>
+          </form>
+
+          <hr className="my-6 border-gray-300 w-full" />
+
+          <button
+            type="button"
+            className="w-full block bg-white hover:bg-black hover:text-white transition duration-500 focus:bg-gray-100 text-gray-900 font-semibold  px-4 py-3 border-2 border-gray-300"
+          >
+            <div className="flex items-center justify-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                xmlnsXlink="http://www.w3.org/1999/xlink"
+                className="w-6 h-6"
+                viewBox="0 0 48 48"
+              >
+                <defs>
+                  <path
+                    id="a"
+                    d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"
+                  />
+                </defs>
+                <clipPath id="b">
+                  <use xlinkHref="#a" overflow="visible" />
+                </clipPath>
+                <path clipPath="url(#b)" fill="#FBBC05" d="M0 37V11l17 13z" />
+                <path
+                  clipPath="url(#b)"
+                  fill="#EA4335"
+                  d="M0 11l17 13 7-6.1L48 14V0H0z"
+                />
+                <path
+                  clipPath="url(#b)"
+                  fill="#34A853"
+                  d="M0 37l30-23 7.9 1L48 0v48H0z"
+                />
+                <path
+                  clipPath="url(#b)"
+                  fill="#4285F4"
+                  d="M48 48L17 24l-4-3 35-10z"
+                />
+              </svg>
+              <span className="ml-4">Iniciar sesión con Google</span>
+            </div>
+          </button>
+
+          <p className="mt-8">
+            ¿Necesitas una cuenta?{" "}
+            <a
+              onClick={handleShowRegister}
+              className=" cursor-pointer text-blue-600 hover:text-blue-900 font-semibold"
+            >
+              Crea una cuenta
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div
+        className={`${
+          showRegister ? "translate-x-0" : "translate-x-full"
+        } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+        flex items-center justify-center`}
+      >
+        <div className="w-full h-100">
+          <img src={logo} className="w-3/4 xl:w-2/3 mx-auto"></img>
+          <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">
+            Registarse
+          </h1>
+
+          <form className="mt-6">
+            <div className="mt-4">
+              <label className="block text-gray-700">Nombre/s</label>
+              <input
+                type="email"
+                name=""
+                id=""
+                placeholder="Ingrese tu/s nombre/s"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+                autoComplete
+              />
+            </div>
+            <div className="mt-4">
+              <label className="block text-gray-700">Apellido/s</label>
+              <input
+                type="email"
+                name=""
+                id=""
+                placeholder="Ingrese tu/s apellido/s"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+                autoComplete
+              />
+            </div>
+            <div className="mt-4">
+              <label className="block text-gray-700">
+                Dirección de correo electrónico
+              </label>
+              <input
+                type="email"
+                name=""
+                id=""
+                placeholder="Ingrese la dirección de correo electrónico"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+                autoComplete
+              />
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-gray-700">Contraseña</label>
+              <input
+                type="password"
+                name=""
+                id=""
+                placeholder="Ingrese la contraseña"
+                minLength="6"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black
+                   focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="w-full mt-5">
+              <BasicButton
+                title={"Registrarse"}
+                fullWidth
+                type="submit"
+                className=""
+              ></BasicButton>
+            </div>
+          </form>
+
+          <hr className="my-6 border-gray-300 w-full" />
+
+          <p className="mt-8">
+            ¿Ya tienes una cuenta?{" "}
+            <a
+              onClick={handleShowRegister}
+              className="text-blue-600 hover:text-blue-900 font-semibold cursor-pointer"
+            >
+              Ingresar
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PaginaInicioSesionRegistro;

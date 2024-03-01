@@ -6,9 +6,9 @@ import ProfilePage from "../pages/ProfilePage/ProfilePage";
 import ProductPage from "../pages/ProductPage/ProductPage";
 
 import { UserContext } from "../context/UserContext/UserContext.jsx";
+import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx";
 
 export default function AppRoutes() {
-
   const { currentUser, checkSession, message, error } = useContext(UserContext);
   const [isChecking, setIsCheking] = useState(false);
 
@@ -18,16 +18,9 @@ export default function AppRoutes() {
     error && console.log(error) && setIsCheking(false);
 
     currentUser && console.log(currentUser) && setIsCheking(false);
-
-  }, [
-    isChecking,
-    message,
-    error,
-    currentUser,
-  ]);
+  }, [isChecking, message, error, currentUser]);
 
   useEffect(() => {
-
     checkSession()
       .then((response) => {
         console.log(response);
@@ -35,7 +28,6 @@ export default function AppRoutes() {
       .finally(() => {
         setIsCheking(true);
       });
-
   }, [currentUser && currentUser._id]);
 
   return (
@@ -45,6 +37,7 @@ export default function AppRoutes() {
       {/* Ejemplo para agregar más pages */}
       <Route path="/perfil" element={<ProfilePage />} />
       <Route path="/productos" element={<ProductPage />} />
+      <Route path="/acceder" element={<LoginRegisterPage />}></Route>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );
