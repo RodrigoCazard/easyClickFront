@@ -32,7 +32,7 @@ const ItemCard = ({ product }) => {
             className=" w-full h-full object-cover group-hover:scale-105 group-hover:blur-sm transition-transform duration-300 ease-in-out"
           />
         </a>
-        <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100">
+        <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 cursor-pointer">
           <div className="absolute -top-5 pt-5 flex flex-col justify-end items-end w-full px-4 ">
             <button className="bg-white p-2 rounded-full flex mb-2 transition-transform transition-opacity duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg">
               <ZoomInIcon fontSize="small" style={{
