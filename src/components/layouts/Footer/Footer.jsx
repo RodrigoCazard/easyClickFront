@@ -8,19 +8,24 @@ const Footer = () => {
     <div className="bg-[#232323] pt-40 pb-20 relative flex justify-center items-center mt-20">
       <Grid
         container
-        className="text-white absolute rounded-lg -top-20 px-40    container h-40 bg-gradient-to-r to-[#ad5c47] from-[#c2774a] mx-auto flex justify-around items-center"
+        className="text-white absolute rounded-lg -top-20 px-4 md:text-start text-center md:px-20 xl:px-40 mx-2 my-auto lg:gap-0 h-40 gap-5 container bg-gradient-to-r to-[#ad5c47] from-[#c2774a] lg:mx-auto flex  items-center"
       >
-        <Grid item xs={6}>
-          <p className="mr-24 text-3xl">
+        <Grid item xs={12} md={6}>
+          <p className="mr-0 sm:mr-12 xl:mr-24 text-1xl lg:text-3xl">
             {" "}
-            <span className="font-bold text-4xl">
+            <span className="font-bold text-2xl lg:text-4xl">
               {" "}
               Join our newsletter{" "}
             </span>{" "}
             and get 15% sale discount
           </p>
         </Grid>
-        <Grid item xs={6} className="flex items-center border-2 rounded-lg">
+        <Grid
+          item
+          xs={12}
+          md={6}
+          className="flex items-center border-2 rounded-lg"
+        >
           <input
             placeholder="Ingresa tu correo electrónico..."
             className="ml-10 bg-transparent w-full py-4  outline-0 text-white"
@@ -28,25 +33,33 @@ const Footer = () => {
           <MailOutlineIcon className="text-white mr-4" />
         </Grid>
       </Grid>
-      <Grid container columnSpacing={10} className=" container text-[#828282]">
-        <Grid xs={4.5} item>
+      <Grid
+        container
+        columnSpacing={10}
+        className="lg:text-start text-center container text-[#828282]"
+      >
+        <Grid md={4.5} xs={12} item>
           <div className="flex flex-col gap-4">
-            <img src={logo} width={200} alt="logo"></img>
+            <img
+              src={logo}
+              className="lg:w-[200px] w-[400px] mx-auto lg:mx-0"
+              alt="logo"
+            ></img>
             <p>
-              We create digital experiences for brands companies by using
-              creativity.
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+              Asperiores, quos.
             </p>
             <p>© Copyright 2024 Exhibirte</p>
           </div>
         </Grid>
-        <Grid xs={2.5} item>
-          b
+        <Grid md={2.5} xs={12} item>
+          Empresa
         </Grid>
-        <Grid xs={2.5} item>
-          c
+        <Grid md={2.5} xs={12} item>
+          Cliente
         </Grid>
-        <Grid xs={2.5} item>
-          d
+        <Grid md={2.5} xs={12} item>
+          Servicios
         </Grid>
       </Grid>
     </div>
