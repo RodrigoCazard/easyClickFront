@@ -28,9 +28,6 @@ body {
   letter-spacing: 1px;
   scroll-behavior: smooth;
 }
- {
-  scrollbar-gutter: stable;
-}
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -51,4 +48,8 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+.breadCrumbSize {
+  height: 80vh;
 }

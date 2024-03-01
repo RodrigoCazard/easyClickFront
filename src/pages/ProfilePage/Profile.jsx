@@ -14,7 +14,6 @@ import TestDeleteAddress from "../../components/layouts/LoginRegister/TestShowAd
 const Profile = () => {
   return (
     <div className="bg-white">
-      <h2 className="px-12 my-6 text-4xl">Perfil</h2>
       <Grid container className="container mx-auto mt-10 mb-20">
         <Grid item xs={4}>
           <List>

@@ -8,7 +8,7 @@ import CategorysNavWidget from "./CategorysNavWidget";
 import ProfileButtonNavBar from "./ProfileButtonNavBar";
 
 import { useState } from "react";
-const Navbar = ({ variant }) => {
+const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -26,13 +26,10 @@ const Navbar = ({ variant }) => {
 
   return (
     <div
-      className={`${!variant
-          ? `fixed ${scrolled
-            ? "bg-white text-black  shadow-md"
-            : "bg-gradient-to-b from-black to-transparent text-white "
-          } `
-          : "block "
-        } z-50 w-full transition-transform  `}
+      className={`z-50 w-full transition-transform fixed ${scrolled
+        ? "bg-white text-black  shadow-md"
+        : "bg-gradient-to-b from-black to-transparent text-white "
+        }  `}
     >
       {" "}
       <div
@@ -47,7 +44,7 @@ const Navbar = ({ variant }) => {
           <CategorysNavWidget />
         </div>
         <div className="mr-8 xl:block hidden">
-          <SearchWidgetNavBar></SearchWidgetNavBar>
+          <SearchWidgetNavBar ></SearchWidgetNavBar>
         </div>
         <div className=" xl:block hidden">
           <ProfileButtonNavBar scrolled={scrolled} />

@@ -1,52 +1,45 @@
 import React from 'react';
+import { Parallax } from 'react-parallax';
+import pageImg from '../../../../public/assets/imgs/Banners/furniture-home-banner-05.jpg'
 
 const BreadCrumb = () => {
-  const backgroundImageUrl = 'https://via.placeholder.com/1920x1031';
-
   return (
-    <section
-      className="relative flex items-center justify-center h-screen bg-no-repeat bg-cover bg-center"
-      style={{ backgroundImage: `url(${backgroundImageUrl})` }}
+    <Parallax
+      bgImage={pageImg}
+      strength={500}
+      bgImageStyle={{
+        filter: 'brightness(120%)',
+        objectFit: 'cover',
+        objectPosition: 'center center',
+        height: '45vh',
+
+      }}
+      className='w-screen h-[50vh] flex justify-center items-center bg-no-repeat bg-cover bg-center bg-fixed bg-opacity-50 relative z-0'
     >
-      <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50"></div>
-      <div className="container mx-auto px-4 z-10">
-        <div className="flex justify-center">
-          <div className="max-w-xl">
-            <div className="flex flex-col items-center relative">
-              <div className="text-center mt-auto">
-                <span className="text-white opacity-60 block text-base mb-2">
-                  Unlimited power and customization possibilities
-                </span>
-                <h1 className="text-white text-3xl font-semibold mb-4">
-                  Parallax background
-                </h1>
-              </div>
-              <div className="text-center mt-auto">
-                <nav aria-label="breadcrumb">
-                  <ol className="flex justify-center space-x-2">
-                    <li>
-                      <a href="index.html" className="text-gray-300 hover:text-white">
-                        Home
-                      </a>
-                    </li>
-                    <span className="text-gray-500">/</span>
-                    <li>
-                      <a href="#" className="text-gray-300 hover:text-white">
-                        Pages
-                      </a>
-                    </li>
-                    <span className="text-gray-500">/</span>
-                    <li className="text-gray-500" aria-current="page">
-                      Breadcrumbs
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-          </div>
+
+      <section className="flex flex-col w-screen" style={{ height: '29vh', }}>
+
+        <h1 className="text-5xl font-octarineBold text-black flex  justify-center items-center w-screen h-screen" style={{ marginTop: '5vh' }}>
+          Perfíl
+        </h1>
+        <div className="text-base block text-center w-screen" style={{
+          marginBottom: '3vh',
+        }}>
+          <ul className="inline-flex justify-center">
+            <li>
+              <a href="/" className="text-black hover:text-gray-300 mx-3">
+                Inicio
+              </a>
+              •
+            </li>
+            <li className="text-gray-300 mx-3">
+              Perfil
+            </li>
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+
+    </Parallax>
   );
 };
 

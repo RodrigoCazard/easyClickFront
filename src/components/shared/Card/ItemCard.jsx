@@ -2,6 +2,7 @@ import { Grid } from "@mui/material";
 
 import { styled } from "@mui/material/styles";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import { useEffect } from "react";
 
@@ -31,17 +32,31 @@ const ItemCard = ({ product }) => {
             className=" w-full h-full object-cover group-hover:scale-105 group-hover:blur-sm transition-transform duration-300 ease-in-out"
           />
         </a>
-        <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out group-hover:opacity-100">
-          <div className="absolute top-0 pt-4 flex justify-between items-center w-full px-4 transition-all duration-500 ease-in-out group-hover:translate-y-0 transform -translate-y-full">
-            <button className="bg-white p-2 rounded-full">
-              <ZoomInIcon />
-            </button>
-            <button className="bg-white p-2 rounded-full">
-              <FavoriteBorderOutlinedIcon />
+        <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100">
+          <div className="absolute -top-5 pt-5 flex flex-col justify-end items-end w-full px-4">
+            <button className="bg-white p-2 rounded-full flex mb-2 transition-transform transition-opacity duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg">
+              <ZoomInIcon fontSize="small" style={{
+                color: "grey",
+              }} />
             </button>
           </div>
-          <button className="border-black text-white bg-black transition-all duration-500 ease-in-out outline-none border-2 px-6 py-2 uppercase text-sm absolute bottom-0 transform translate-y-full group-hover:translate-y-0 w-full">
-            Agregar al carrito
+          {/* Contenedor del segundo botón */}
+          <div className="absolute -top-5 pt-16 flex flex-col justify-end items-end w-full px-4">
+            <button className="bg-white p-2 rounded-full flex mb-2 transition-transform transition-opacity duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg">
+              <FavoriteBorderOutlinedIcon fontSize="small" style={{
+                color: "grey",
+              }} />
+            </button>
+          </div>
+          <button className="border-black text-white bg-black duration-500 ease-in-out outline-none border-2 px-6 py-3 text-sm absolute bottom-0 transition-all transform translate-y-full group-hover:translate-y-0 w-full font-octarineBold opacity-0 group-hover:opacity-100">
+            <p>
+              <ShoppingCartOutlinedIcon fontSize="small" style={{
+                marginRight: "5px",
+                marginBottom: "2px",
+              }} />
+              Agregar al carrito
+            </p>
+
           </button>
         </div>
       </div>
@@ -56,7 +71,7 @@ const ItemCard = ({ product }) => {
           <span className="text-gray-800 ml-3">{product.productPrice}</span>
         </p>
       </div>
-    </Grid>
+    </Grid >
   );
 };
 

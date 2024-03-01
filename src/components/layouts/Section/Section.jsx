@@ -28,10 +28,10 @@ const Section = ({
           >
             {title && (
               <div className="text-center mb-20">
-                <p className="text-xl uppercase text-brownHover pb-1">
+                <p className="text-xl uppercase text-brownHover pb-1 ">
                   {title}
                 </p>
-                <p className="text-4xl font-bold pb-2">{subtitle}</p>
+                <p className="text-4xl font-bold pb-2 ">{subtitle}</p>
               </div>
             )}
 
