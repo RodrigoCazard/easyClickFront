@@ -49,7 +49,7 @@ const Footer = () => {
               Lorem ipsum dolor, sit amet consectetur adipisicing elit.
               Asperiores, quos.
             </p>
-            <p>© Copyright 2024 Exhibirte</p>
+            <p>Desarrollado por Exhibirte</p>
           </div>
         </Grid>
         <Grid md={2.5} xs={12} item>
