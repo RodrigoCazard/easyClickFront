@@ -31,7 +31,7 @@ const PaginaInicioSesionRegistro = () => {
   });
 
   return (
-    <section className="flex flex-col md:flex-row items-center h-screen relative overflow-hidden">
+    <section className="flex flex-col md:flex-row items-center h-screen relative overflow-hidden ">
       <div className="bg-indigo-600 hidden md:block md:w-1/2 xl:w-2/3 h-full">
         <img
           src="https://source.unsplash.com/random"
@@ -98,7 +98,7 @@ const PaginaInicioSesionRegistro = () => {
 
           <hr className="my-6 border-gray-300 w-full" />
 
-          <button
+          {/* <button
             type="button"
             className="w-full block bg-white hover:bg-black hover:text-white transition duration-500 focus:bg-gray-100 text-gray-900 font-semibold  px-4 py-3 border-2 border-gray-300"
           >
@@ -137,7 +137,7 @@ const PaginaInicioSesionRegistro = () => {
               </svg>
               <span className="ml-4">Iniciar sesión con Google</span>
             </div>
-          </button>
+          </button> */}
 
           <p className="mt-8">
             ¿Necesitas una cuenta?{" "}
@@ -152,9 +152,8 @@ const PaginaInicioSesionRegistro = () => {
       </div>
 
       <div
-        className={`${
-          showRegister ? "translate-x-0" : "translate-x-full"
-        } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+        className={`${showRegister ? "translate-x-0" : "translate-x-full"
+          } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
         flex items-center justify-center`}
       >
         <div className="w-full h-100">
@@ -207,6 +206,19 @@ const PaginaInicioSesionRegistro = () => {
                 name=""
                 id=""
                 placeholder="Ingrese la contraseña"
+                minLength="6"
+                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black
+                   focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-gray-700">Confirmar contraseña</label>
+              <input
+                type="password"
+                name=""
+                id=""
+                placeholder="Confirme su contraseña"
                 minLength="6"
                 className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black
                    focus:bg-white focus:outline-none"
