@@ -30,6 +30,7 @@ const config = {
       accent: "#36872c",
       primaryDark: "#2c1b0f",
       test: "#f3e4db",
+      testBackground: "rgb(250, 240, 230);"
     },
     container: {
       padding: {

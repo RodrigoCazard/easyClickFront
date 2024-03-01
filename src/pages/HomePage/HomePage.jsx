@@ -23,10 +23,11 @@ const HomePage = () => {
       <Section content={<Categories />}></Section>
       <Divider />
       <Section
+
         title={"Hogar"}
         subtitle={"Nuevos productos"}
         large
-        content={<ItemList></ItemList>}
+        content={<ItemList ></ItemList>}
       ></Section>
 
       <Banner />
@@ -35,7 +36,7 @@ const HomePage = () => {
         large
         content={<ItemCarousel />}
       ></Section>{" "} */}
-      <Section backgroundColor={"brown"} content={<SubCategories />}></Section>
+      <Section content={<SubCategories />}></Section>
       <Wholesale />
       <Section content={<MoreInfo />}></Section>
     </>

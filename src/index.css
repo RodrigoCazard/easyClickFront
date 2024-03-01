@@ -23,7 +23,7 @@
 }
 
 body {
-  background-color: white;
+  background-color: rgba(250, 240, 230, 0.2);
   font-family: "PublicPlayRegular";
   letter-spacing: 1px;
   scroll-behavior: smooth;

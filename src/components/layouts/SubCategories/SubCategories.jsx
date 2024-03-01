@@ -6,7 +6,7 @@ import Img4 from "../../../../public/assets/imgs/SubCategories/furniture-modern-
 import BasicButton from "../../core/Button/BasicButton";
 const SubCategories = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 grid-rows-4 gap-3 ">
+    <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 grid-rows-4 gap-3 my-32 ">
       <div className="object-cover relative overflow-hidden cursor-pointer group">
         <img src={Img1} className="object-cover w-full h-full " />
         <p className="top-0 absolute p-5">Subcategoria 1</p>

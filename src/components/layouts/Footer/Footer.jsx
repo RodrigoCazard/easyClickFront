@@ -11,13 +11,13 @@ const Footer = () => {
         className="text-white absolute rounded-lg -top-20 px-4 md:text-start text-center md:px-20 xl:px-40 mx-2 my-auto lg:gap-0 h-40 gap-5 container bg-gradient-to-r to-[#ad5c47] from-[#c2774a] lg:mx-auto flex  items-center"
       >
         <Grid item xs={12} md={6}>
-          <p className="mr-0 sm:mr-12 xl:mr-24 text-1xl lg:text-3xl">
+          <p className="mr-0 sm:mr-12 xl:mr-24 text-1xl lg:text-xl ">
             {" "}
-            <span className="font-bold text-2xl lg:text-4xl">
+            <span className="font-bold text-2xl lg:text-3xl font-octarineBold">
               {" "}
-              Join our newsletter{" "}
+              Suscribete a nuestra newsletter{" "}
             </span>{" "}
-            and get 15% sale discount
+            y recibe las últimas novedades
           </p>
         </Grid>
         <Grid

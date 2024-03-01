@@ -5,7 +5,7 @@ import leftImage from "../../../../public/assets/imgs/Banners/furniture-home-ban
 
 export const Banner = () => {
   return (
-    <div className="flex flex-col md:flex-row w-full h-auto lg:h-[600px]">
+    <div className="flex flex-col md:flex-row w-full h-auto lg:h-[600px] mt-32">
       <div
         className="md:flex-1 flex items-center justify-start p-10"
         style={{

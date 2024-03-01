@@ -89,12 +89,12 @@ const products = [
 
 const ItemList = () => (
   <>
-    <Grid container spacing={3} justifyContent="center">
+    <Grid container spacing={3} justifyContent="center" >
       {products.map((product) => (
         <ItemCard key={product.id} product={product} />
       ))}
     </Grid>
-    <div className="text-center mt-20">
+    <div className={`text-center mt-10`}>
       <BasicButton title={"Más Hogar"}></BasicButton>
     </div>
   </>
