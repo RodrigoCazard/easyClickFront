@@ -33,7 +33,7 @@ export default function AppRoutes() {
       <Route path="/productos" element={<ProductPage />} />
       <Route path="/proximamente" element={<ComingSoonPage />} />
       <Route path="/ingresar" element={<LoginRegisterPage />}></Route>
-      <Route path="" element={<Navigate to="/" />} />
+      <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );
 

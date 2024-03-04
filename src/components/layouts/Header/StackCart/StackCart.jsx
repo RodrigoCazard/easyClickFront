@@ -25,7 +25,7 @@ export default function StackCart() {
   };
 
   const handleLoginRegister = () => {
-    navigate("/acceder");
+    navigate("/ingresar");
   };
 
   return (
