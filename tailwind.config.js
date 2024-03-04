@@ -24,13 +24,14 @@ const config = {
       orange: "#f06023",
       white: "white",
       black: "#080403",
+      blackLetter: "black",
       proRed: "#ee8379",
       greySection: "#f2f4f3",
       secondary: "#446b24",
       accent: "#36872c",
       primaryDark: "#2c1b0f",
       test: "#f3e4db",
-      testBackground: "rgb(250, 240, 230);"
+      testBackground: "rgb(250, 240, 230);",
     },
     container: {
       padding: {

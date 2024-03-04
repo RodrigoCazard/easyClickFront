@@ -5,6 +5,8 @@ import { fetchUser } from "../../hooks/useFetch/useFetch";
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
+  const url = import.meta.env.VITE_APP_API_URL_DEV;
+
   const [currentUser, setCurrentUser] = useState(null);
 
   const [token, setToken] = useState(null);
@@ -31,12 +33,11 @@ export const UserProvider = ({ children }) => {
     };
     try {
       const response = await fetchUser(
-        "https://test-deploy-front-inky.vercel.app/api/users/register",
+        url + "users/register",
         "POST",
         null,
         userToRegister
       );
-      console.log(response);
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         return { message: response.message };
@@ -53,9 +54,10 @@ export const UserProvider = ({ children }) => {
   };
 
   const login = async (userData) => {
+    console.log(url);
     try {
       const response = await fetchUser(
-        "https://test-deploy-front-inky.vercel.app/api/users/login",
+        url + "/users/login",
         "POST",
         null,
         userData
@@ -85,140 +87,106 @@ export const UserProvider = ({ children }) => {
     }
   };
 
-  // const checkSession = async () => {
-  //   const response = await fetchUser(
-  //     "https://test-deploy-front-inky.vercel.app/api/users/checkSession",
-  //     "GET"
-  //   );
+  const checkSession = async () => {
+    const response = await fetchUser(url + "/users/checkSession", "GET");
 
-  //   console.log(response);
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      const payload = response.payload;
 
-  //   if (response.statusCode === 200 || response.statusCode === 201) {
-  //     const payload = response.payload;
+      const user = payload.user;
 
-  //     const user = payload.user;
+      setCurrentUser(user);
 
-  //     setCurrentUser(user);
+      setId(user._id);
 
-  //     setId(user._id);
+      setToken(payload.token);
 
-  //     setToken(payload.token);
+      setShipping_address(user.shipping_addresses);
 
-  //     setShipping_address(user.shipping_addresses);
+      setBilling_address(user.billing_address[0]);
+    }
+  };
 
-  //     setBilling_address(user.billing_address[0]);
+  const addShippingAddress = async (addressData) => {
+    addressData = {
+      ...addressData,
+      type: "shipping",
+    };
 
-  //     setMessage(response.message);
+    const response = await fetchUser(
+      "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/shipping_addresses",
+      "PUT",
+      token,
+      addressData
+    );
 
-  //     setError(null);
-  //   } else {
-  //     setError(response.errors);
+    console.log(response);
 
-  //     setMessage(response.message);
-  //   }
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      const user = response.payload;
 
-  //   setLoading(false);
-  // };
+      const shipping_addresses = user.shipping_addresses;
 
-  // const addShippingAddress = async (addressData) => {
-  //   addressData = {
-  //     ...addressData,
-  //     type: "shipping",
-  //   };
+      setShipping_address(shipping_addresses);
 
-  //   const response = await fetchUser(
-  //     "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/shipping_addresses",
-  //     "PUT",
-  //     token,
-  //     addressData
-  //   );
+      setCurrentUser(user);
+    }
+  };
 
-  //   console.log(response);
+  const addBillingAddress = async (addressData) => {
+    addressData = {
+      ...addressData,
+      type: "billing",
+    };
 
-  //   if (response.statusCode === 200 || response.statusCode === 201) {
-  //     const user = response.payload;
+    const response = await fetchUser(
+      "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/billing_address",
+      "PUT",
+      token,
+      addressData
+    );
 
-  //     const shipping_addresses = user.shipping_addresses;
+    console.log(response);
 
-  //     setShipping_address(shipping_addresses);
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      const user = response.payload;
 
-  //     setCurrentUser(user);
-  //     setMessage(response.message);
-  //     setError(null);
-  //   } else {
-  //     setError(response.errors);
-  //     setMessage(response.message);
-  //   }
-  // };
+      const billing_address = user.billing_address;
 
-  // const addBillingAddress = async (addressData) => {
-  //   addressData = {
-  //     ...addressData,
-  //     type: "billing",
-  //   };
+      setBilling_address(billing_address[0]);
 
-  //   const response = await fetchUser(
-  //     "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/billing_address",
-  //     "PUT",
-  //     token,
-  //     addressData
-  //   );
+      setCurrentUser(user);
+    }
+  };
 
-  //   console.log(response);
+  const deleteAddress = async (addressType, addressId) => {
+    const response = await fetchUser(
+      `https://test-deploy-front-inky.vercel.app/api/users/updateOne/delete/${addressType}/${addressId}`,
+      "PUT",
+      token,
+      null
+    );
 
-  //   if (response.statusCode === 200 || response.statusCode === 201) {
-  //     const user = response.payload;
+    console.log(response);
 
-  //     const billing_address = user.billing_address;
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      const user = response.payload;
 
-  //     setBilling_address(billing_address[0]);
+      if (addressType === "shipping") {
+        const shipping_addresses = user.shipping_addresses;
 
-  //     setCurrentUser(user);
-  //     setMessage(response.message);
-  //     setError(null);
-  //   } else {
-  //     setError(response.errors);
-  //     setMessage(response.message);
-  //   }
-  // };
+        setShipping_address(shipping_addresses);
 
-  // const deleteAddress = async (addressType, addressId) => {
-  //   const response = await fetchUser(
-  //     `https://test-deploy-front-inky.vercel.app/api/users/updateOne/delete/${addressType}/${addressId}`,
-  //     "PUT",
-  //     token,
-  //     null
-  //   );
+        setCurrentUser(user);
+      }
 
-  //   console.log(response);
+      if (addressType === "billing") {
+        setBilling_address(null);
 
-  //   if (response.statusCode === 200 || response.statusCode === 201) {
-  //     const user = response.payload;
-
-  //     if (addressType === "shipping") {
-  //       const shipping_addresses = user.shipping_addresses;
-
-  //       setShipping_address(shipping_addresses);
-
-  //       setCurrentUser(user);
-
-  //       setMessage(response.message);
-
-  //       setError(null);
-  //     }
-
-  //     if (addressType === "billing") {
-  //       setBilling_address(null);
-
-  //       setCurrentUser(user);
-  //       setMessage(response.message);
-  //       setError(null);
-  //     }
-  //   } else {
-  //     setError(response.errors);
-  //     setMessage(response.message);
-  //   }
-  // };
+        setCurrentUser(user);
+      }
+    }
+  };
 
   const logout = async () => {
     setCurrentUser(null);
@@ -236,12 +204,12 @@ export const UserProvider = ({ children }) => {
         id,
         register,
         login,
-        // checkSession,
-        // addShippingAddress,
-        // shipping_addresses,
-        //  addBillingAddress,
-        // billing_address,
-        // deleteAddress,
+        checkSession,
+        addShippingAddress,
+        shipping_addresses,
+        addBillingAddress,
+        billing_address,
+        deleteAddress,
       }}
     >
       {children}

@@ -1,3 +1,291 @@
+import "dotenv/config";
+ 
+https://test-deploy-front-inky.vercel.app/api
+ 
+</button> */}
+ 
+ setCookie("token", "", -1);
+ 
+
+        setCookie("token", payload.token, 7);
+ 
+  const getCookie = (name) => {
+    const cookieName = name + "=";
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const cookieArray = decodedCookie.split(";");
+    for (let i = 0; i < cookieArray.length; i++) {
+      let cookie = cookieArray[i];
+      while (cookie.charAt(0) === " ") {
+        cookie = cookie.substring(1);
+      }
+      if (cookie.indexOf(cookieName) === 0) {
+        return cookie.substring(cookieName.length, cookie.length);
+      }
+    }
+    return null;
+  };
+ 
+  useEffect(() => {
+    const storedToken = getCookie("token");
+    if (storedToken) {
+      setToken(storedToken);
+    }
+  }, []);
+ 
+  const setCookie = (name, value, days) => {
+    const expires = new Date();
+    expires.setTime(expires.getTime() + days * 24 * 60 * 60 * 1000);
+    document.cookie =
+      name +
+      "=" +
+      value +
+      ";expires=" +
+      expires.toUTCString() +
+      ";path=/;Secure;SameSite=None;HttpOnly";
+  };
+
+ 
+-full
+ 
+sm 
+ 
+overflow-x-hidden
+ 
+overflow-y-scroll
+ 
+x
+ 
+ h-screen
+ 
+md:w-1/2 xl:w-2/3
+ 
+h-screen
+ 
+h-full
+ 
+creen
+ 
+h-screen
+ 
+w-full
+ 
+h-screen
+ 
+      </div>
+ 
+     <div className="  ">
+ 
+bg-indigo-600
+ 
+w-full
+ 
+   </div>
+ 
+    <div className="h-screen"> 
+ 
+  Button,
+  Card,
+  Checkbox
+ 
+  Grid,
+  Input,
+  Typography,
+ 
+h-full
+ 
+ h-screen
+ 
+h-full
+ 
+  // Intentar cargar el token desde la cookie al cargar la aplicación
+ 
+// Caduca ahora (eliminación)
+ 
+ // Eliminar el token de la cookie al cerrar sesión
+ 
+
+  const handleOpen = () => setOpen((cur) => !cur);
+ 
+  const [open, setOpen] = useState(false);
+ 
+  const handleProfile = () => {
+    window.location.href = "/#/perfil";
+  };
+
+ 
+  <LoginRegister open={open} handleOpen={handleOpen}></LoginRegister>
+ 
+import LoginRegister from "../../LoginRegister/LoginRegister.jsx";
+ 
+import {  Input } from "@material-tailwind/react";
+ 
+Drawer,
+ 
+import Divider from "@mui/material/Divider";
+ 
+setConfirm_password("");
+ 
+ first_name: "",
+              last_name: "",
+ 
+  handleShowLogin();
+ 
+  setIsLoading(false)
+ 
+   style={{ fontSize: "18px" }}
+ 
+if (
+ 
+else toast.error(res.errors);
+ 
+       });
+            } else toast.error(res.errors);
+ 
+if (
+ 
+stacked
+ 
+   toast.error(res.errors);
+ 
+width: "320px" 
+ 
+stacked
+ 
+  position: "bottom-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "light",
+              transition: Slide,
+ 
+ Wow so easy!
+ 
+🦄
+ 
+mt-2
+ 
+ variant="so
+          ft"
+ 
+   value={30}
+ 
+determinate={false}
+ 
+ onClick={handleClose}
+ 
+ console.log("Todo bien");
+ 
+...userToRegister
+ 
+userData.
+ 
+(
+ 
+ setError(null);
+    setMessage(null);
+ 
+loading,
+        error,
+        message,
+ 
+currentUser, id, token
+ 
+ .finally(() => {
+          setIsRegister(true);
+        });
+ 
+ .finally(() => {
+          setIsRegister(true);
+        });
+ 
+loading, error, message,
+ 
+        error: response.error,
+ 
+res =
+ 
+response.error
+ 
+      setMessage(response.message);
+ 
+    setLoading(true);
+ 
+   setError(null);
+ 
+   setMessage(response.message);
+ 
+      setId(user._id);
+ 
+
+      const user = payload.user;
+      setCurrentUser(user);
+      setId(user._id);
+      setToken(payload.token);
+      setShipping_address(user.shipping_addresses);
+      setBilling_address(user.billing_address[0]);
+      setMessage(response.message);
+      setError(null);
+ 
+
+      const user = payload.user;
+      setCurrentUser(user);
+      setId(user._id);
+      setToken(payload.token);
+      setShipping_address(user.shipping_addresses);
+      setBilling_address(user.billing_address[0]);
+      setMessage(response.message);
+      setError(null);
+ 
+  const [id, setId] = useState(null);
+ 
+const [loading, setLoading] = useState(false);
+ 
+  const [error, setError] = useState(null);
+
+  const [message, setMessage] = useState(null);
+ 
+mt-2 
+ 
+mt-2
+ 
+mt-4
+ 
+mt-4
+ 
+translate-y-1/4 
+ 
+   value={userToLogin.password}
+                onChange={handleOnChange}
+ 
+action="#"
+ 
+!showRegister ? 
+ 
+: userToRegister.email
+ 
+isLogin ? 
+ 
+:
+ 
+                value={userToRegister.password}
+ 
+/*
+ 
+!showRegister ? 
+ 
+e.preventDefault()
+ 
+Repeat
+ 
+Repeat
+ 
+ type="password"
+ 
+  // El nombre y apellido con la primera letra en mayúscula
+ 
 xl:w-1/2
  
 public/assets/img
