@@ -5,7 +5,7 @@ import CartWidgetNavBar from "./CartWidgetNavBar";
 
 import CategorysNavWidget from "./CategorysNavWidget";
 
-import ProfileButtonNavBar from "./ProfileButtonNavBar";
+// import ProfileButtonNavBar from "./ProfileButtonNavBar";
 
 import { useState } from "react";
 const Navbar = () => {
@@ -26,15 +26,17 @@ const Navbar = () => {
 
   return (
     <div
-      className={`z-50 w-full transition-transform fixed ${scrolled
-        ? "bg-white text-black  shadow-md"
-        : "bg-gradient-to-b from-black to-transparent text-white "
-        }  `}
+      className={`z-50 w-full transition-transform fixed ${
+        scrolled
+          ? "bg-white text-black  shadow-md"
+          : "bg-gradient-to-b from-black to-transparent text-white "
+      }  `}
     >
       {" "}
       <div
-        className={` ${scrolled ? "py-3 " : "py-6"
-          } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
+        className={` ${
+          scrolled ? "py-3 " : "py-6"
+        } sm:px-12 px-6 flex items-center  justify-between transition-all duration-500`}
       >
         <div className=" xl:block w-max">
           <ImgNavBar />
@@ -44,7 +46,7 @@ const Navbar = () => {
           <CategorysNavWidget />
         </div>
         <div className="mr-8 xl:block hidden">
-          <SearchWidgetNavBar ></SearchWidgetNavBar>
+          <SearchWidgetNavBar></SearchWidgetNavBar>
         </div>
         <div className=" xl:block hidden">
           <ProfileButtonNavBar scrolled={scrolled} />

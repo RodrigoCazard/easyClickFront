@@ -1,14 +1,15 @@
 import { CardBody, CardFooter } from "@material-tailwind/react";
-import { Button, Card, Checkbox, Grid, Input, Typography } from "@mui/material";
+import { Backdrop, CircularProgress } from "@mui/material";
 import React, { useContext, useState } from "react";
 import BasicButton from "../../components/core/Button/BasicButton";
 import logo from "../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import { UserContext } from "../../context/UserContext/UserContext";
+import { Slide, toast } from "react-toastify";
 
 const PaginaInicioSesionRegistro = () => {
-  const { register, login, loading, error, message, currentUser, id, token } =
-    useContext(UserContext);
+  const { register, login } = useContext(UserContext);
 
+  const [isLoading, setIsLoading] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
 
   const handleShowRegister = () => {
@@ -21,6 +22,7 @@ const PaginaInicioSesionRegistro = () => {
   const [userToRegister, setUserToRegister] = useState({
     email: "",
     password: "",
+
     first_name: "",
     last_name: "",
   });
@@ -30,13 +32,116 @@ const PaginaInicioSesionRegistro = () => {
     password: "",
   });
 
+  const handleLoginAndRegister = async (e) => {
+    setIsLoading(true);
+    e.preventDefault();
+    if (!showRegister) {
+      setUserToLogin({
+        email: userToLogin.email.toLowerCase(),
+        password: userToLogin.password,
+      });
+
+      login(userToLogin)
+        .then((res) => {
+          console.log(res);
+          if (!res.errors) {
+            toast.success(res.message);
+
+            setUserToLogin({
+              email: "",
+              password: "",
+            });
+          } else {
+            if (Array.isArray(res.errors)) {
+              res.errors.map((error) => {
+                toast.error(error);
+              });
+            } else toast.error(res.errors);
+          }
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
+    } else {
+      register(userToRegister, confirm_password)
+        .then((res) => {
+          console.log(res);
+          if (!res.errors) {
+            toast.success(res.message);
+            handleShowRegister();
+            setUserToRegister({
+              email: "",
+              password: "",
+              first_name: "",
+              last_name: "",
+            });
+            setConfirm_password("");
+          } else {
+            if (Array.isArray(res.errors)) {
+              res.errors.map((error) => {
+                toast.error(error);
+              });
+            } else toast.error(res.errors);
+          }
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
+    }
+  };
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prevShowPassword) => !prevShowPassword);
+  };
+
+  const toggleRepeatPasswordVisibility = () => {
+    setShowRepeatPassword((prevShowRepeatPassword) => !prevShowRepeatPassword);
+  };
+
+  const handleOnChange = (e) => {
+    if (!showRegister) {
+      setUserToLogin({ ...userToLogin, [e.target.name]: e.target.value });
+    } else {
+      if (e.target.name === "confirm_password") {
+        setConfirm_password(e.target.value);
+      } else if (e.target.name === "email") {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]: e.target.value.toLowerCase(),
+        });
+      } else if (
+        e.target.name === "first_name" ||
+        e.target.name === "last_name"
+      ) {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]:
+            e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1),
+        });
+      } else {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]: e.target.value,
+        });
+      }
+    }
+  };
+
   return (
-    <section className="flex flex-col md:flex-row items-center h-screen relative overflow-hidden">
-      <div className="bg-indigo-600 hidden md:block md:w-1/2 xl:w-2/3 h-full">
+    <section className="flex flex-col md:flex-row  h-screen relative overflow-x-hidden overflow-y-scroll">
+      {isLoading && (
+        <Backdrop
+          sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+          open={open}
+        >
+          <CircularProgress color="warning" size={60} thickness={3} />
+        </Backdrop>
+      )}
+      <div className="bg-indigo-600 hidden md:block md:w-1/2 xl:w-2/3 h-screen">
         <img
           src="https://source.unsplash.com/random"
           alt=""
-          className="w-full h-full object-cover"
+          className="w-full h-full  object-cover"
         />
       </div>
 
@@ -57,25 +162,40 @@ const PaginaInicioSesionRegistro = () => {
               </label>
               <input
                 type="email"
-                name=""
+                name="email"
                 id=""
+                value={userToLogin.email}
+                onChange={handleOnChange}
                 placeholder="Ingrese la dirección de correo electrónico"
                 className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
                 autoComplete
               />
             </div>
 
-            <div className="mt-4">
-              <label className="block text-gray-700">Contraseña</label>
-              <input
-                type="password"
-                name=""
-                id=""
-                placeholder="Ingrese la contraseña"
-                minLength="6"
-                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black
+            <div className="mt-4 relative">
+              <label className="block text-gray-700 mb-2">Contraseña</label>
+              <div className="relative">
+                {" "}
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={userToLogin.password}
+                  onChange={handleOnChange}
+                  name="password"
+                  id=""
+                  placeholder="Ingrese la contraseña"
+                  minLength="6"
+                  className="w-full px-4 py-3 rounded-lg bg-gray-200  border-2 focus:border-black
                     focus:bg-white focus:outline-none"
-              />
+                />
+                <button
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                  type="button"
+                >
+                  {showPassword ? "Ocultar" : "Mostrar"}
+                </button>{" "}
+              </div>
             </div>
 
             <div className="text-right mt-2">
@@ -86,7 +206,7 @@ const PaginaInicioSesionRegistro = () => {
                 ¿Olvidaste tu contraseña?
               </a>
             </div>
-            <div className="w-full mt-5">
+            <div onClick={handleLoginAndRegister} className="w-full mt-5 ">
               <BasicButton
                 title={" Iniciar sesión"}
                 fullWidth
@@ -98,7 +218,7 @@ const PaginaInicioSesionRegistro = () => {
 
           <hr className="my-6 border-gray-300 w-full" />
 
-          <button
+          {/* <button
             type="button"
             className="w-full block bg-white hover:bg-black hover:text-white transition duration-500 focus:bg-gray-100 text-gray-900 font-semibold  px-4 py-3 border-2 border-gray-300"
           >
@@ -137,7 +257,7 @@ const PaginaInicioSesionRegistro = () => {
               </svg>
               <span className="ml-4">Iniciar sesión con Google</span>
             </div>
-          </button>
+          </button> */}
 
           <p className="mt-8">
             ¿Necesitas una cuenta?{" "}
@@ -151,6 +271,7 @@ const PaginaInicioSesionRegistro = () => {
         </div>
       </div>
 
+      {/*  -------------------------------- Registro --------------------------------  */}
       <div
         className={`${
           showRegister ? "translate-x-0" : "translate-x-full"
@@ -167,8 +288,10 @@ const PaginaInicioSesionRegistro = () => {
             <div className="mt-4">
               <label className="block text-gray-700">Nombre/s</label>
               <input
-                type="email"
-                name=""
+                type="text"
+                value={userToRegister.first_name}
+                onChange={handleOnChange}
+                name="first_name"
                 id=""
                 placeholder="Ingrese tu/s nombre/s"
                 className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
@@ -178,8 +301,10 @@ const PaginaInicioSesionRegistro = () => {
             <div className="mt-4">
               <label className="block text-gray-700">Apellido/s</label>
               <input
-                type="email"
-                name=""
+                type="text"
+                name="last_name"
+                value={userToRegister.last_name}
+                onChange={handleOnChange}
                 id=""
                 placeholder="Ingrese tu/s apellido/s"
                 className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
@@ -192,7 +317,9 @@ const PaginaInicioSesionRegistro = () => {
               </label>
               <input
                 type="email"
-                name=""
+                name="email"
+                value={userToRegister.email}
+                onChange={handleOnChange}
                 id=""
                 placeholder="Ingrese la dirección de correo electrónico"
                 className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
@@ -200,20 +327,58 @@ const PaginaInicioSesionRegistro = () => {
               />
             </div>
 
-            <div className="mt-4">
-              <label className="block text-gray-700">Contraseña</label>
-              <input
-                type="password"
-                name=""
-                id=""
-                placeholder="Ingrese la contraseña"
-                minLength="6"
-                className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black
+            <div className="mt-4 relative">
+              <label className="block text-gray-700 mb-2">Contraseña</label>
+              <div className="relative">
+                <input
+                  value={userToRegister.password}
+                  onChange={handleOnChange}
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  id=""
+                  placeholder="Ingrese la contraseña"
+                  minLength="6"
+                  className="w-full px-4 py-3 rounded-lg bg-gray-200 border-2 focus:border-black
                    focus:bg-white focus:outline-none"
-              />
+                />
+                <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                >
+                  {showPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
             </div>
 
-            <div className="w-full mt-5">
+            <div className="mt-4 ">
+              <label className="block text-gray-700 mb-2">
+                Repetir Contraseña
+              </label>
+              <div className="relative">
+                <input
+                  type={showRepeatPassword ? "text" : "password"}
+                  name="confirm_password"
+                  value={confirm_password}
+                  onChange={handleOnChange}
+                  id=""
+                  placeholder="Ingrese la contraseña"
+                  minLength="6"
+                  className="w-full px-4 py-3 rounded-lg bg-gray-200  border-2 focus:border-black
+                   focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={toggleRepeatPasswordVisibility}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                >
+                  {showRepeatPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
+            </div>
+            <div onClick={handleLoginAndRegister} className="w-full mt-5">
               <BasicButton
                 title={"Registrarse"}
                 fullWidth
