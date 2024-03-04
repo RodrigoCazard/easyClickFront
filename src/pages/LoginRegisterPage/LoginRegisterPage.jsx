@@ -219,6 +219,7 @@ const PaginaInicioSesionRegistro = () => {
           <hr className="my-6 border-gray-300 w-full" />
 
           {/* <button
+          {/* <button
             type="button"
             className="w-full block bg-white hover:bg-black hover:text-white transition duration-500 focus:bg-gray-100 text-gray-900 font-semibold  px-4 py-3 border-2 border-gray-300"
           >
@@ -325,6 +326,31 @@ const PaginaInicioSesionRegistro = () => {
                 className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
                 autoComplete
               />
+            </div>
+
+            <div className="mt-4 relative">
+              <label className="block text-gray-700 mb-2">Contraseña</label>
+              <div className="relative">
+                <input
+                  value={userToRegister.password}
+                  onChange={handleOnChange}
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  id=""
+                  placeholder="Ingrese la contraseña"
+                  minLength="6"
+                  className="w-full px-4 py-3 rounded-lg bg-gray-200 border-2 focus:border-black
+                   focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                >
+                  {showPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
             </div>
 
             <div className="mt-4 relative">
