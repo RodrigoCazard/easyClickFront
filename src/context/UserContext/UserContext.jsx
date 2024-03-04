@@ -5,7 +5,7 @@ import { fetchUser } from "../../hooks/useFetch/useFetch";
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const url = import.meta.env.VITE_APP_API_URL_DEV;
+  const url = import.meta.env.VITE_APP_API_URL_PROD;
 
   const [currentUser, setCurrentUser] = useState(null);
 
