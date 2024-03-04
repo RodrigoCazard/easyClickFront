@@ -20,14 +20,14 @@ function App() {
     <UserProvider>
       {/* <button onClick={logout} className="p-4 border-black border-2">
         lOGOUT
-      </button> */}
+      </button> /}
 
-      {/* <Login/> */}
+      {/ <Login/> */}
 
       <HashRouter>
         <AppRoutes />
         <ToastContainer
-          className={"w-fit text-base md:text-xl"}
+          className={"w-fit text-base md:text-base"}
           position="bottom-left"
           autoClose={5000}
           hideProgressBar={false}
