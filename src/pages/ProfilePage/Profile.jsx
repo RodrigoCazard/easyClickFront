@@ -46,12 +46,12 @@ const ProfileList = ({ handleChangePage, pageState }) => {
   ];
 
   return (
-    <List className="bg-black/[0.05]">
+    <List className="bg-black/[0.03]">
       {pages.map((page) => (
         <>
           <ListItem
             key={page.index}
-            className={`${
+            className={`my-1  ${
               pageState === page.index ? "text-brown" : "text-black"
             }`}
           >
@@ -64,7 +64,7 @@ const ProfileList = ({ handleChangePage, pageState }) => {
               <ListItemText primary={page.title} />
             </ListItemButton>
           </ListItem>
-          <Divider variant="middle"></Divider>
+          <Divider variant="middle" className="opacity-50"></Divider>
         </>
       ))}
       <ListItem>
