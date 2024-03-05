@@ -8,6 +8,7 @@ import ProductPage from "../pages/ProductPage/ProductPage";
 import { UserContext } from "../context/UserContext/UserContext.jsx";
 import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx";
 import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
+import { Test } from "../components/Test/Test.jsx";
 
 export default function AppRoutes() {
   const { currentUser, checkSession, message, error, token } =
@@ -28,6 +29,7 @@ export default function AppRoutes() {
       <Route path="/perfil" element={<ProfilePage />} />
       <Route path="/productos" element={<ProductPage />} />
       <Route path="/proximamente" element={<ComingSoonPage />} />
+      <Route path="/test" element={<Test />} />
       <Route path="/ingresar" element={<LoginRegisterPage />}></Route>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>

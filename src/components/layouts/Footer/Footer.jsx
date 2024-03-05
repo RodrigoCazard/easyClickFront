@@ -1,9 +1,15 @@
 import { Grid } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import logo from "../../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 
+import { suscribeNoRegisted } from "../../../utilities/Newsletter/Newsletter";
+
 const Footer = () => {
+  const [emailToSuscribe, setEmailToSuscribe] = useState({
+    email: "",
+  });
+
   return (
     <div className="bg-[#232323] pt-40 pb-20 relative flex justify-center items-center mt-20">
       <Grid
@@ -27,10 +33,18 @@ const Footer = () => {
           className="flex items-center border-2 rounded-lg"
         >
           <input
+            name="email"
+            type="email"
             placeholder="Ingresa tu correo electrónico..."
             className="ml-10 bg-transparent w-full py-4  outline-0 text-white"
+            onChange={(e) =>
+              setEmailToSuscribe({ ...emailToSuscribe, email: e.target.value })
+            }
           ></input>
-          <MailOutlineIcon className="text-white mr-4" />
+          <MailOutlineIcon
+            onClick={() => suscribeNoRegisted(emailToSuscribe)}
+            className="text-white mr-4 cursor-pointer"
+          />
         </Grid>
       </Grid>
       <Grid
