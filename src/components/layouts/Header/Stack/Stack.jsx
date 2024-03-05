@@ -3,6 +3,7 @@ import * as React from "react";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
+import { Link } from "react-router-dom";
 
 // Estilizando el componente Paper para incluir los enlaces
 const Item = styled(Paper)(({ theme }) => ({
@@ -39,56 +40,62 @@ export default function DividerStack() {
   return (
     <div className="lg:block  hidden">
       <Stack direction="row" spacing={6}>
-        <Item
-          sx={{
-            borderRadius: "0px",
-            outline: "none",
-            boxShadow: "none",
-            backgroundColor: "transparent",
-          }}
-        >
-          <p className="font-octarineBold">
-            <a href="" className="link">
-              Hogar
-            </a>
-          </p>
-        </Item>
-        <Item
-          sx={{
-            borderRadius: "0px",
-            outline: "none",
-            boxShadow: "none",
-            backgroundColor: "transparent",
-          }}
-        >
-          <p className="font-octarineBold">
-            <a href="">Mascotas</a>
-          </p>
-        </Item>
-        <Item
-          sx={{
-            borderRadius: "0px",
-            outline: "none",
-            boxShadow: "none",
-            backgroundColor: "transparent",
-          }}
-        >
-          <p className="font-octarineBold">
-            <a href="">Exhibidores</a>
-          </p>
-        </Item>
-        <Item
-          sx={{
-            borderRadius: "0px",
-            outline: "none",
-            boxShadow: "none",
-            backgroundColor: "transparent",
-          }}
-        >
-          <p className="font-octarineBold">
-            <a href="">Ventas por mayor</a>
-          </p>
-        </Item>
+        <Link to={"/proximamente"}>
+          <Item
+            sx={{
+              borderRadius: "0px",
+              outline: "none",
+              boxShadow: "none",
+              backgroundColor: "transparent",
+            }}
+          >
+            <p className="font-octarineBold">
+              <a className="link">Hogar</a>
+            </p>
+          </Item>
+        </Link>
+        <Link to={"/proximamente"}>
+          <Item
+            sx={{
+              borderRadius: "0px",
+              outline: "none",
+              boxShadow: "none",
+              backgroundColor: "transparent",
+            }}
+          >
+            <p className="font-octarineBold">
+              <a>Mascotas</a>
+            </p>
+          </Item>
+        </Link>
+        <Link to={"/proximamente"}>
+          <Item
+            sx={{
+              borderRadius: "0px",
+              outline: "none",
+              boxShadow: "none",
+              backgroundColor: "transparent",
+            }}
+          >
+            <p className="font-octarineBold">
+              <a>Exhibidores</a>
+            </p>
+          </Item>
+        </Link>
+        <Link to={"/proximamente"}>
+          <Item
+            sx={{
+              borderRadius: "0px",
+              outline: "none",
+              boxShadow: "none",
+              backgroundColor: "transparent",
+            }}
+          >
+            <p className="font-octarineBold">
+              <a>Ventas por mayor</a>
+            </p>
+          </Item>
+        </Link>
       </Stack>
     </div>
   );

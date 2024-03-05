@@ -6,8 +6,10 @@ import {
   ListItemButton,
   ListItemText,
 } from "@mui/material";
-import React, { useState } from "react";
-import ProfileSection from "./ProfileSection";
+import React, { useEffect, useState } from "react";
+import ProfileSection from "./ProfileSection.jsx";
+
+import { motion } from "framer-motion"; // Importar motion de Framer Motion
 
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
@@ -16,9 +18,16 @@ import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlin
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import PowerSettingsNewOutlinedIcon from "@mui/icons-material/PowerSettingsNewOutlined";
 
+import "aos/dist/aos.css";
+
 // import TestDeleteAddress from "../../components/layouts/LoginRegister/TestShowAddress.jsx";
 import Footer from "../../components/layouts/Footer/Footer.jsx";
 import { ListItemPrefix } from "@material-tailwind/react";
+import { AddressSection } from "./Sections/AddressSection.jsx";
+import { DashboardSection } from "./Sections/DashboardSection.jsx";
+import { OrderSection } from "./Sections/OrderSection.jsx";
+import { FavoriteSection } from "./Sections/FavoriteSection.jsx";
+import { PersonalInfoSection } from "./Sections/PersonalInfoSection.jsx";
 
 const ProfileList = ({ handleChangePage, pageState }) => {
   const pages = [
@@ -79,14 +88,30 @@ const ProfileList = ({ handleChangePage, pageState }) => {
   );
 };
 export const Profile = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 900); // Cambia el valor 768 según lo que consideres "móvil"
+    };
+
+    handleResize(); // Para detectar el tipo de dispositivo al cargar la página
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   const [page, setPage] = useState(1);
 
   const pages = {
-    1: <ProfileSection content={<div>a</div>} />,
-    2: <ProfileSection content={<>b</>} />,
-    3: <ProfileSection content={<>c</>} />,
-    4: <ProfileSection content={<>d</>} />,
-    5: <ProfileSection content={<>e</>} />,
+    1: <ProfileSection content={<DashboardSection></DashboardSection>} />,
+    2: <ProfileSection content={<OrderSection></OrderSection>} />,
+    3: <ProfileSection content={<AddressSection></AddressSection>} />,
+    4: <ProfileSection content={<PersonalInfoSection></PersonalInfoSection>} />,
+    5: <ProfileSection content={<FavoriteSection></FavoriteSection>} />,
   };
 
   const handleChangePage = (page) => {
@@ -94,12 +119,20 @@ export const Profile = () => {
   };
 
   return (
-    <Grid container className="container mx-auto " columnSpacing={10}>
-      <Grid item xs={3.5}>
+    <Grid container className="mx-auto" rowSpacing={10}>
+      <Grid item xs={12} md={3}>
         <ProfileList handleChangePage={handleChangePage} pageState={page} />
       </Grid>
-      <Grid item xs={7.5} className="rounded ">
-        {pages[page]}
+      <Grid item xs={12} md={8} className="rounded " sx={{ ml: "auto" }}>
+        <motion.div
+          key={page}
+          initial={isMobile ? { y: 100, opacity: 0 } : { x: 100, opacity: 0 }}
+          animate={{ x: 0, y: 0, opacity: 1 }}
+          exit={isMobile ? { y: -100, opacity: 0 } : { x: 100, opacity: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          {pages[page]}
+        </motion.div>
       </Grid>
     </Grid>
   );

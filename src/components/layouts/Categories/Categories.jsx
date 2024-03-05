@@ -8,6 +8,7 @@ import "aos/dist/aos.css";
 import Category1Img from "../../../../public/assets/imgs/Categories/home-shop-classic-01.png";
 import Category2Img from "../../../../public/assets/imgs/Categories/home-shop-classic-02.png";
 import Category3Img from "../../../../public/assets/imgs/Categories/home-shop-classic-03.png";
+import { Link } from "react-router-dom";
 
 const Categories = () => {
   useEffect(() => {
@@ -36,9 +37,11 @@ const Categories = () => {
             className="cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
           />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
-            <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
-              <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
-            </div>
+            <Link to={"/proximamente"}>
+              <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
+                <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
+              </div>
+            </Link>
           </div>
         </div>
         <div className=" -ml-6 flex-col my-auto z-10">
@@ -61,9 +64,11 @@ const Categories = () => {
             className="cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
           />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
-            <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
-              <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
-            </div>
+            <Link to={"/proximamente"}>
+              <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
+                <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
+              </div>
+            </Link>
           </div>
         </div>
         <div className=" -ml-6 flex-col my-auto z-10">
@@ -86,9 +91,11 @@ const Categories = () => {
             className="cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
           />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
-            <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
-              <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
-            </div>
+            <Link to={"/proximamente"}>
+              <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
+                <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
+              </div>
+            </Link>
           </div>
         </div>
         <div className=" -ml-6 flex-col my-auto z-10">

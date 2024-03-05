@@ -14,6 +14,7 @@ import { Divider } from "@mui/material";
 import ItemList from "../../components/shared/ItemList/ItemList.jsx";
 import { Banner } from "../../components/shared/Banner/Banners.jsx";
 import Footer from "../../components/layouts/Footer/Footer.jsx";
+import { InfinityLogo } from "../../components/shared/InfinityLogo/InfinityLogo.jsx";
 
 const HomePage = () => {
   return (
@@ -38,6 +39,7 @@ const HomePage = () => {
       ></Section>{" "} */}
       <Section content={<SubCategories />}></Section>
       <Wholesale />
+      <InfinityLogo></InfinityLogo>
       <Section content={<MoreInfo />}></Section>
       <Footer />
     </>

@@ -1,3 +1,181 @@
+ center
+ 
+export
+ 
+export default Profile;
+ 
+  // 1-principal
+  // 2-ordenes
+  // 3-direcciones
+  // 4-Detalles de cuenta
+  // 5-Favoritos
+ 
+console.log(pageState);
+ 
+page, title,
+ 
+ page={page}
+ 
+  title="Panel principal"
+ 
+Panel principal"
+ 
+"
+ 
+erson2OutlinedIcon
+ 
+     className={}
+ 
+`${page.index === 1 ? "text-brown" : "text-black"}`
+ 
+page
+ 
+{pages.map(page => 
+       
+    }
+ 
+ return 'a'
+ 
+ icon
+ 
+</ListItem>
+ 
+ <Divider variant="middle"></Divider>
+     
+      <Divider variant="middle"></Divider>
+ 
+<ListItem>
+        <ListItemButton
+          onClick={() => {
+            handleChangePage(5);
+          }}
+        >
+          <ListItemPrefix>
+            <FavoriteBorderOutlinedIcon></FavoriteBorderOutlinedIcon>{" "}
+          </ListItemPrefix>
+          <ListItemText primary="Favoritos" />
+        </ListItemButton>
+      </ListItem>
+      <Divider variant="middle"></Divider>
+      <ListItem>
+ 
+ <ListItem>
+        <ListItemButton
+          onClick={() => {
+            handleChangePage(2);
+          }}
+        >
+          <ListItemPrefix>
+            <ReceiptLongOutlinedIcon></ReceiptLongOutlinedIcon>{" "}
+          </ListItemPrefix>
+          <ListItemText primary="Ordenes" />
+        </ListItemButton>
+      </ListItem>
+      <Divider variant="middle"></Divider>
+      <ListItem>
+        <ListItemButton
+          onClick={() => {
+            handleChangePage(3);
+          }}
+        >
+          <ListItemPrefix>
+            <LocalShippingOutlinedIcon></LocalShippingOutlinedIcon>{" "}
+          </ListItemPrefix>
+          <ListItemText primary="Direcciones" />
+        </ListItemButton>
+      </ListItem>
+      <Divider variant="middle"></Divider>
+      <ListItem>
+        <ListItemButton
+          onClick={() => {
+            handleChangePage(4);
+          }}
+        >
+          <ListItemPrefix>
+            <ManageAccountsOutlinedIcon></ManageAccountsOutlinedIcon>{" "}
+          </ListItemPrefix>
+          <ListItemText primary="Detalles de cuenta" />
+        </ListItemButton>
+      </ListItem>
+ 
+  { page: page, title: title]
+ 
+<h2 className="mx-4 my-2">{title}</h2>
+ 
+title,
+ 
+title="Favoritos"
+ 
+title="Detalles de cuenta"
+ 
+title="Detalles de cuenta
+ 
+title="Direcciones de envío" 
+ 
+title="Ordenes"
+ 
+title="Datos personales" 
+ 
+    console.log(page);
+ 
+className={`${page === 2 ? "text-brown" : "text-black"}
+ 
+     className={`${page == 1 ? "text-brown" : "text-black"}`}
+ 
+className={`${page === 1 ? "text-brown" : "text-black"}`}
+ 
+className="border-b-2 border-color-proRed"
+ 
+className="w-[80%] mx-auto"
+ 
+FavoriteBorderOutlinedIcon     
+ 
+import Footer from "../../components/layouts/Footer/Footer.jsx";
+ 
+Mis d
+ 
+is datos
+ 
+     </div>
+ 
+        <div className="outline w-full h-full">
+ 
+w-full h-full
+ 
+border-2 border-color-black 
+ 
+utline
+ 
+0
+ 
+sx={{ marginLeft: 10 }}
+ 
+ bg-black 
+ 
+z-20
+ 
+   </div>
+ 
+    <div className="bg-black ">
+ 
+ mt-10 mb-20
+ 
+columnSpacing={1}
+ 
+import Footer from "../../components/layouts/Footer/Footer.jsx";
+ 
+className="bg-black/[0.1]"
+ 
+spacing
+ 
+</Divider>
+ 
+mt-10 mb-20
+ 
+overflow-x-hidden
+ 
+sx={{ marginLeft: "auto" }}
+ 
      className="overflow-hidden"
  
 overflow-hidden

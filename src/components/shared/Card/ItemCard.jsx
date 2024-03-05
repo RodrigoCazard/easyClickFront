@@ -4,59 +4,68 @@ import { styled } from "@mui/material/styles";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
 const ItemCard = ({ product }) => {
   return (
-    <Grid
-      item
-      xs={12}
-      sm={6}
-      md={4}
-      lg={3}
-      xl={2.4}
+    <div
       data-aos="fade-zoom-in"
       data-aos-delay={product.id * 100}
       data-aos-offset="400"
+      className="group"
     >
-      <div className="  relative mb-6 h-96 overflow-hidden group">
+      <div className="  relative mb-6 h-96 overflow-hidden group ml-5">
         <a
           href="single-product.html"
           className=" w-full h-full overflow-hidden"
         >
           <img
-            src={product.imageSrc}
+            src={product.thumbnails[0]}
             alt=""
-            className=" w-full h-full object-cover group-hover:scale-105 group-hover:blur-sm transition-transform duration-300 ease-in-out"
+            className=" w-full h-full object-cover group-hover:scale-105  transition-transform duration-500 ease-in-out"
+          />
+          <img
+            src={product.thumbnails[1]}
+            alt=""
+            className={` w-full h-full object-cover absolute top-0 left-0  opacity-0 transition duration-500 
+              group-hover:opacity-100
+            `}
           />
         </a>
         <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 cursor-pointer">
           <div className="absolute -top-5 pt-5 flex flex-col justify-end items-end w-full px-4 ">
             <button className="bg-white p-2 rounded-full flex mb-2 transition-transform transition-opacity duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg">
-              <ZoomInIcon fontSize="small" style={{
-                color: "grey",
-
-              }} />
+              <ZoomInIcon
+                fontSize="small"
+                style={{
+                  color: "grey",
+                }}
+              />
             </button>
           </div>
           <div className="absolute -top-5 pt-16 flex flex-col justify-end items-end w-full px-4 ">
             <button className="bg-white p-2 rounded-full flex mb-2 transition-transform transition-opacity duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg">
-              <FavoriteBorderOutlinedIcon fontSize="small" style={{
-                color: "grey",
-              }} />
+              <FavoriteBorderOutlinedIcon
+                fontSize="small"
+                style={{
+                  color: "grey",
+                }}
+              />
             </button>
           </div>
           <button className="border-black text-white bg-black duration-500 ease-in-out outline-none border-2 px-6 py-3 text-sm absolute bottom-0 transition-all transform translate-y-full group-hover:translate-y-0 w-full font-octarineBold opacity-0 group-hover:opacity-100">
             <p>
-              <ShoppingCartOutlinedIcon fontSize="small" style={{
-                marginRight: "5px",
-                marginBottom: "2px",
-              }} />
+              <ShoppingCartOutlinedIcon
+                fontSize="small"
+                style={{
+                  marginRight: "5px",
+                  marginBottom: "2px",
+                }}
+              />
               Agregar al carrito
             </p>
-
           </button>
         </div>
       </div>
@@ -68,10 +77,12 @@ const ItemCard = ({ product }) => {
               {product.productOldPrice}
             </span>
           )}
-          <span className="text-gray-800 ml-3 font-octarineBold">{product.productPrice}</span>
+          <span className="text-gray-800 ml-3 font-octarineBold">
+            {product.productPrice}
+          </span>
         </p>
       </div>
-    </Grid >
+    </div>
   );
 };
 

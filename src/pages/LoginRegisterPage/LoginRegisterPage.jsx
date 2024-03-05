@@ -53,7 +53,7 @@ const PaginaInicioSesionRegistro = () => {
           console.log(res);
           if (!res.errors) {
             toast.success(res.message);
-
+            navigate("/");
             setUserToLogin({
               email: "",
               password: "",
@@ -68,7 +68,6 @@ const PaginaInicioSesionRegistro = () => {
         })
         .finally(() => {
           setIsLoading(false);
-          navigate("/");
         });
     } else {
       register(userToRegister, confirm_password)
