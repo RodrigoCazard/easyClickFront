@@ -33,7 +33,7 @@ export const UserProvider = ({ children }) => {
     };
     try {
       const response = await fetchUser(
-        url + "users/register",
+        url + "/users/register",
         "POST",
         null,
         userToRegister
