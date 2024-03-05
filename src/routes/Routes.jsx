@@ -15,13 +15,9 @@ export default function AppRoutes() {
   const [isChecking, setIsCheking] = useState(false);
 
   useEffect(() => {
-    checkSession()
-      .then((response) => {
-        console.log(response);
-      })
-      .finally(() => {
-        setIsCheking(true);
-      });
+    checkSession().finally(() => {
+      setIsCheking(true);
+    });
   }, [currentUser && currentUser._id]);
 
   return (
@@ -36,5 +32,4 @@ export default function AppRoutes() {
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );
-
 }

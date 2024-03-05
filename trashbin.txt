@@ -1,3 +1,167 @@
+  ListItemIcon,
+ 
+
+import { UserContext } from "./context/UserContext/UserContext.jsx";
+import { useContext } from "react";
+import Login from "./components/layouts/LoginRegister/TestLogin.jsx";
+import { SideBar } from "./components/layouts/SiderBar/SideBar.jsx";
+ 
+.env
+ 
+Unstable_
+ 
+import { Grid } from "@mui/material";
+ 
+import Grid from "@mui/material/Unstable_Grid2";
+ 
+Redes sociales(cuando tenga ganas)
+ 
+Redes sociales
+ 
+g:w-2/4
+ 
+m
+ 
+ComingSoonImg
+ 
+w-full h-full
+ 
+xl:text-6xl
+ 
+lectronico
+ 
+ont-bold
+ 
+hi
+ 
+black/[1]
+ 
+m
+ 
+text-center
+ 
+mx-auto
+ 
+mx-auto
+ 
+mx-auto
+ 
+md:mx-0
+ 
+m
+ 
+mx-auto
+ 
+<p className="text-xl">
+              Pronto estaremos de vuelta con nuestra nueva página.
+            </p>
+ 
+oming Soon!
+ 
+items-center
+ 
+text-center
+ 
+lassName={}
+ 
+     <div className="mt-4 relative">
+              <label className="block text-gray-700 mb-2">Contraseña</label>
+              <div className="relative">
+                <input
+                  value={userToRegister.password}
+                  onChange={handleOnChange}
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  id=""
+                  placeholder="Ingrese la contraseña"
+                  minLength="6"
+                  className="w-full px-4 py-3 rounded-lg bg-gray-200 border-2 focus:border-black
+                   focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                >
+                  {showPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
+            </div>
+ 
+ md={6}
+ 
+md={6}
+ 
+ lg={12} xl={12}
+ 
+lg={12} xl={12}
+ 
+</Grid>
+ 
+></Grid>
+ 
+ComingSoonPage
+ 
+else {
+      
+    }
+ 
+else {
+      setError(response.errors);
+      setMessage(response.message);
+    }
+ 
+  setMessage(response.message);
+        setError(null);
+ 
+     setMessage(response.message);
+
+        setError(null);
+ 
+setError(response.errors);
+      setMessage(response.message);
+ 
+setMessage(response.message);
+      setError(null);
+ 
+else {
+      setError(response.errors);
+      setMessage(response.message);
+    }
+ 
+  setMessage(response.message);
+      setError(null);
+ 
+ //
+ 
+   "https://test-deploy-front-inky.vercel.app/api",
+ 
+    console.log(response);
+ 
+  useEffect(() => {
+    token && console.log(token) && setIsCheking(false);
+
+    currentUser && console.log(currentUser) && setIsCheking(false);
+  }, [isChecking, message, error, currentUser]);
+ 
+ message, error,
+ 
+
+    error && console.log(error) && setIsCheking(false);
+ 
+ setLoading(false);
+ 
+else {
+      setError(response.errors);
+
+      setMessage(response.message);
+    }
+ 
+   setMessage(response.message);
+
+      setError(null);
+ 
 import "dotenv/config";
  
 https://test-deploy-front-inky.vercel.app/api

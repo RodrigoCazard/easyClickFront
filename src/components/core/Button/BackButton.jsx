@@ -1,27 +1,23 @@
-import React from 'react'
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+const BackButton = ({ where = "top-right" }) => {
+  const navigate = useNavigate();
 
-const BackButton = ({ where = 'top-right' }) => {
+  const handleBack = () => {
+    navigate(-1);
+  };
 
-      const handleBack = () => {
+  return (
+    <div
+      onClick={handleBack}
+      className="absolute sm:top-14 sm:left-14  top-6 left-6  text-white bg-black/[0.5] hover:bg-black cursor-pointer  rounded-full p-3"
+    >
+      <button className="">
+        <ArrowBackOutlinedIcon />
+      </button>
+    </div>
+  );
+};
 
-            window.history.back();
-
-      }
-
-      const containerStyle = {
-            position: 'relative',
-            [where]: 0
-      }
-
-      return (
-            <div style={containerStyle}>
-
-                  <button onClick={handleBack} className="bg-black text-white px-4 py-2 rounded-md">Volver</button>
-
-            </div>
-
-      )
-
-}
-
-export default BackButton
+export default BackButton;

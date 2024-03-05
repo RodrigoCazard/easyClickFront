@@ -1,18 +1,23 @@
-import { CardBody, CardFooter } from "@material-tailwind/react";
 import { Backdrop, CircularProgress } from "@mui/material";
 import React, { useContext, useState } from "react";
 import BasicButton from "../../components/core/Button/BasicButton";
 import logo from "../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import { UserContext } from "../../context/UserContext/UserContext";
 import { Slide, toast } from "react-toastify";
-
+import { Navigate, useNavigate } from "react-router-dom";
 import BackButton from "../../components/core/Button/BackButton.jsx";
+import { useLocation } from "react-router-dom";
 
 const PaginaInicioSesionRegistro = () => {
+  const navigate = useNavigate();
+
+  const location = useLocation();
+  const isRegistering = location.state || false;
+
   const { register, login } = useContext(UserContext);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [showRegister, setShowRegister] = useState(false);
+  const [showRegister, setShowRegister] = useState(isRegistering || false);
 
   const handleShowRegister = () => {
     setShowRegister(!showRegister);
@@ -63,6 +68,7 @@ const PaginaInicioSesionRegistro = () => {
         })
         .finally(() => {
           setIsLoading(false);
+          navigate("/");
         });
     } else {
       register(userToRegister, confirm_password)
@@ -147,17 +153,11 @@ const PaginaInicioSesionRegistro = () => {
         />
       </div>
 
-
-
       <div
         className="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
             flex items-center justify-center"
       >
-
-
-
         <div className="w-full h-100">
-
           <BackButton where="top-right" />
 
           <img src={logo} className="w-3/4 xl:w-2/3 mx-auto"></img>
@@ -284,8 +284,9 @@ const PaginaInicioSesionRegistro = () => {
 
       {/*  -------------------------------- Registro --------------------------------  */}
       <div
-        className={`${showRegister ? "translate-x-0" : "translate-x-full"
-          } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+        className={`${
+          showRegister ? "translate-x-0" : "translate-x-full"
+        } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
         flex items-center justify-center`}
       >
         <div className="w-full h-100">
