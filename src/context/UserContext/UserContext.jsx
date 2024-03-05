@@ -114,7 +114,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await fetchUser(
-      "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/shipping_addresses",
+      `${url}/users/updateOne/add/shipping_address`,
       "PUT",
       token,
       addressData
@@ -140,7 +140,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await fetchUser(
-      "https://test-deploy-front-inky.vercel.app/api/users/updateOne/add/billing_address",
+      `${url}/users/updateOne/add/billing_address`,
       "PUT",
       token,
       addressData
@@ -161,7 +161,7 @@ export const UserProvider = ({ children }) => {
 
   const deleteAddress = async (addressType, addressId) => {
     const response = await fetchUser(
-      `https://test-deploy-front-inky.vercel.app/api/users/updateOne/delete/${addressType}/${addressId}`,
+      `${url}/users/updateOne/delete/${addressType}/${addressId}`,
       "PUT",
       token,
       null
