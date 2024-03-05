@@ -6,6 +6,8 @@ import logo from "../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import { UserContext } from "../../context/UserContext/UserContext";
 import { Slide, toast } from "react-toastify";
 
+import BackButton from "../../components/core/Button/BackButton.jsx";
+
 const PaginaInicioSesionRegistro = () => {
   const { register, login } = useContext(UserContext);
 
@@ -145,11 +147,19 @@ const PaginaInicioSesionRegistro = () => {
         />
       </div>
 
+
+
       <div
         className="bg-white w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
             flex items-center justify-center"
       >
+
+
+
         <div className="w-full h-100">
+
+          <BackButton where="top-right" />
+
           <img src={logo} className="w-3/4 xl:w-2/3 mx-auto"></img>
           <h1 className="text-xl md:text-2xl font-bold leading-tight mt-12">
             Inicia sesión en tu cuenta
@@ -274,9 +284,8 @@ const PaginaInicioSesionRegistro = () => {
 
       {/*  -------------------------------- Registro --------------------------------  */}
       <div
-        className={`${
-          showRegister ? "translate-x-0" : "translate-x-full"
-        } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
+        className={`${showRegister ? "translate-x-0" : "translate-x-full"
+          } absolute right-0 transition duration-500 bg-white sm  w-full md:max-w-md lg:max-w-full md:mx-auto md:w-1/2 xl:w-1/3 h-full px-6 lg:px-16 xl:px-12
         flex items-center justify-center`}
       >
         <div className="w-full h-100">
