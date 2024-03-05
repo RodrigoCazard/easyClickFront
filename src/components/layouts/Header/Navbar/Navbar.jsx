@@ -19,7 +19,6 @@ const Navbar = ({ variant }) => {
       setPrevScrollPos(currentScrollPos);
       setVisible(visible);
       setFondoNegro(isScrolled);
-      console.log(visible);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -32,9 +31,11 @@ const Navbar = ({ variant }) => {
   return (
     <>
       <div
-        className={` flex w-screen justify-between z-50  border-b-2 px-4 md:px-12  py-4 ${!variant ? "transition" : "transition-none"
-          } duration-300 ease-in  ${fondoNegro ? "shadow-md" : ""} ${!visible ? "-translate-y-full" : "translate-y-0"
-          } `}
+        className={` flex w-screen justify-between z-50  border-b-2 px-4 md:px-12  py-4 ${
+          !variant ? "transition" : "transition-none"
+        } duration-300 ease-in  ${fondoNegro ? "shadow-md" : ""} ${
+          !visible ? "-translate-y-full" : "translate-y-0"
+        } `}
         style={{
           position: variant ? "relative" : "fixed",
 
@@ -43,7 +44,7 @@ const Navbar = ({ variant }) => {
       >
         <div>
           <Link to="/">
-            <img src={logo} alt="Logo" className="w-52" />
+            <img src={logo} alt="Logo" className="w-32 sm:w-52 " />
           </Link>
         </div>
 
