@@ -67,7 +67,7 @@ const ProfileList = ({ handleChangePage, pageState }) => {
           <Divider variant="middle" className="opacity-50"></Divider>
         </>
       ))}
-      <ListItem>
+      <ListItem key={6}>
         <ListItemButton>
           <ListItemPrefix>
             <PowerSettingsNewOutlinedIcon></PowerSettingsNewOutlinedIcon>{" "}

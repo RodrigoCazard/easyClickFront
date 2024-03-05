@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "../../components/layouts/Header/Navbar/Navbar.jsx";
-import Profile from "./Profile";
+import { Profile } from "./Profile";
 import Section from "../../components/layouts/Section/Section";
 import BreadCrumb from "../../components/shared/BreadCrumb/BreadCrumb";
 import Footer from "../../components/layouts/Footer/Footer.jsx";

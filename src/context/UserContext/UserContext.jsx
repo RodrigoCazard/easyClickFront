@@ -1,11 +1,12 @@
 import { createContext, useEffect, useState } from "react";
 
 import { fetchUser } from "../../hooks/useFetch/useFetch";
+import { toast } from "react-toastify";
 
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const url = import.meta.env.VITE_APP_API_URL_DEV;
+  const url = import.meta.env.VITE_APP_API_URL_PROD;
 
   const [currentUser, setCurrentUser] = useState(null);
 
@@ -192,7 +193,7 @@ export const UserProvider = ({ children }) => {
     const response = await fetchUser(`${url}/users/logout`, "GET");
 
     console.log(response);
-
+    toast.success("Sesión cerrada correctamente");
     setCurrentUser(null);
     setToken(null);
     setId(null);
