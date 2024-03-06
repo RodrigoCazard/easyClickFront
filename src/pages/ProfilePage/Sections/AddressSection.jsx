@@ -6,6 +6,7 @@ import BasicButton from "../../../components/core/Button/BasicButton";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import { motion } from "framer-motion";
 import { Option, Select, input } from "@material-tailwind/react";
+import { TextAreaField } from "../../../components/core/Input/TextAreaField";
 export const AddressSection = () => {
   const {
     shipping_addresses,
@@ -48,6 +49,7 @@ export const AddressSection = () => {
       <>
         <div className="w-72 mb-4">
           <Select
+            className="flex"
             label="Direcciones"
             value={shipping_addresses[selectedAddress]?.address}
           >
@@ -126,52 +128,67 @@ export const AddressSection = () => {
     });
     return (
       <form onSubmit={sendFormShippingAddress}>
-        <TextField
-          label="Departamento"
-          placeholder="Tu departamento"
-          name="state"
-          onChange={handleChange}
-          value={address.state}
-        ></TextField>
+        <Grid container columnSpacing={5}>
+          <Grid item xs={12} lg={6}>
+            <TextField
+              label="Teléfono de contacto"
+              placeholder="Tu telefono"
+              name="phone"
+              onChange={handleChange}
+              value={address.phone}
+            ></TextField>
+          </Grid>
+          <Grid item xs={12} lg={6}>
+            {" "}
+            <TextField
+              label="Nombre de contacto"
+              placeholder="Tu nombre completo"
+              name="name"
+              onChange={handleChange}
+              value={address.name}
+            ></TextField>
+          </Grid>
+          <Grid item xs={12} lg={6}>
+            {" "}
+            <TextField
+              label="Departamento"
+              placeholder="Tu departamento"
+              name="state"
+              onChange={handleChange}
+              value={address.state}
+            ></TextField>
+          </Grid>
+          <Grid item xs={12} lg={6}>
+            <TextField
+              label="Localidad"
+              placeholder="Tu localidad"
+              name="location"
+              onChange={handleChange}
+              value={address.location}
+            ></TextField>
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              label="Dirección"
+              placeholder="Tu dirección"
+              name="address"
+              onChange={handleChange}
+              value={address.address}
+            ></TextField>
+          </Grid>
 
-        <TextField
-          label="Localidad"
-          placeholder="Tu localidad"
-          name="location"
-          onChange={handleChange}
-          value={address.location}
-        ></TextField>
+          <Grid item xs={12}>
+            {" "}
+            <TextAreaField
+              label="Comentario"
+              placeholder="Deja tu comentario"
+              name="commentary"
+              onChange={handleChange}
+              value={address.commentary}
+            ></TextAreaField>
+          </Grid>
+        </Grid>
 
-        <TextField
-          label="Dirección"
-          placeholder="Tu dirección"
-          name="address"
-          onChange={handleChange}
-          value={address.address}
-        ></TextField>
-
-        <TextField
-          label="Teléfono de contacto"
-          placeholder="Tu telefono"
-          name="phone"
-          onChange={handleChange}
-          value={address.phone}
-        ></TextField>
-
-        <TextField
-          label="Nombre de contacto"
-          placeholder="Tu nombre completo"
-          name="name"
-          onChange={handleChange}
-          value={address.name}
-        ></TextField>
-        <TextField
-          label="Comentario"
-          placeholder="Deja tu comentario"
-          name="commentary"
-          onChange={handleChange}
-          value={address.commentary}
-        ></TextField>
         <div className="mt-10">
           <BasicButton title={"Agregar direccion"} full />
         </div>
@@ -186,8 +203,8 @@ export const AddressSection = () => {
         Las siguientes direcciones seran usadas a en el checkout de tus compras.
       </p>
       {!sendFormShow ? (
-        <Grid container columnSpacing={5}>
-          <Grid item xs={6}>
+        <Grid container columnSpacing={5} rowSpacing={5}>
+          <Grid item xs={12} lg={6}>
             <motion.div
               className="px-7 py-4 border "
               initial={{ x: 100, opacity: 0 }}
@@ -214,7 +231,7 @@ export const AddressSection = () => {
               )}
             </motion.div>
           </Grid>
-          <Grid item xs={6}>
+          <Grid item xs={12} lg={6}>
             <motion.div
               className="px-7 py-4 border "
               initial={{ x: 100, opacity: 0 }}

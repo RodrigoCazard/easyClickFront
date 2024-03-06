@@ -11,7 +11,7 @@ const BackButton = ({ where = "top-right" }) => {
   return (
     <div
       onClick={handleBack}
-      className="absolute sm:top-14 sm:left-14  top-6 left-6  text-white bg-black/[0.5] hover:bg-black cursor-pointer  rounded-full p-3"
+      className="absolute text-sm sm:top-14 sm:left-14  top-6 left-6  text-white bg-black/[0.5] hover:bg-black cursor-pointer  rounded-full p-3"
     >
       <button className="">
         <ArrowBackOutlinedIcon />
