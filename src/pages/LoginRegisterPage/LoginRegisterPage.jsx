@@ -217,6 +217,7 @@ const PaginaInicioSesionRegistro = () => {
             </div>
             <div onClick={handleLoginAndRegister} className="w-full mt-5 ">
               <BasicButton
+                full
                 title={" Iniciar sesión"}
                 fullWidth
                 type="submit"
@@ -390,6 +391,7 @@ const PaginaInicioSesionRegistro = () => {
             </div>
             <div onClick={handleLoginAndRegister} className="w-full mt-5">
               <BasicButton
+                full
                 title={"Registrarse"}
                 fullWidth
                 type="submit"

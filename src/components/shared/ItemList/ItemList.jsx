@@ -98,6 +98,37 @@ var settings = {
   slidesToShow: 5,
   slidesToScroll: 1,
   arrows: true,
+  responsive: [
+    {
+      breakpoint: 1450,
+      settings: {
+        slidesToShow: 4,
+        infinite: true,
+      },
+    },
+    {
+      breakpoint: 1200,
+      settings: {
+        slidesToShow: 3,
+        infinite: true,
+      },
+    },
+
+    {
+      breakpoint: 900,
+      settings: {
+        slidesToShow: 2,
+        infinite: true,
+      },
+    },
+
+    {
+      breakpoint: 600,
+      settings: {
+        slidesToShow: 1,
+      },
+    },
+  ],
 };
 
 const ItemList = () => (

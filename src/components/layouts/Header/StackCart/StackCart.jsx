@@ -39,7 +39,7 @@ export default function StackCart() {
       <Stack direction="row" spacing={2}>
         <SearchDrawer></SearchDrawer>
 
-        <div className="hidden lg:block">
+        <div className="hidden lg:block ">
           {/* ----------------------------- Menu de perfil ----------------------------- */}
 
           <Menu allowHover>
@@ -206,27 +206,40 @@ export default function StackCart() {
             }}
           />
         </div>
-        <div>
-          <Badge
-            badgeContent={4}
-            sx={{
-              ".MuiBadge-badge": {
-                zIndex: 0,
-                backgroundColor: "black",
-                color: "white",
-              },
-            }}
-          >
-            <ShoppingCartOutlinedIcon
-              sx={{
-                fontSize: 22,
 
-                opacity: 0.9,
-                cursor: "pointer",
-              }}
-            />
-          </Badge>
+        <div className="hidden lg:block ">
+          {/* ----------------------------- Menu de Carrito ----------------------------- */}
+
+          <Menu allowHover>
+            <MenuHandler>
+              <div>
+                <Badge
+                  badgeContent={4}
+                  sx={{
+                    ".MuiBadge-badge": {
+                      zIndex: 0,
+                      backgroundColor: "black",
+                      color: "white",
+                    },
+                  }}
+                >
+                  <ShoppingCartOutlinedIcon
+                    sx={{
+                      fontSize: 22,
+
+                      opacity: 0.9,
+                      cursor: "pointer",
+                    }}
+                  />
+                </Badge>
+              </div>
+            </MenuHandler>
+            <MenuList>
+              <div>hola</div>
+            </MenuList>
+          </Menu>
         </div>
+
         <div className="lg:hidden block">
           <SideBar></SideBar>
         </div>
