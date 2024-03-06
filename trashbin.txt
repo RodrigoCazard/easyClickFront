@@ -1,3 +1,194 @@
+a
+ 
+border-b  
+ 
+pb-5
+ 
+  <div>a</div>
+ 
+border-b
+ 
+2
+ 
+ </div>
+ 
+   <div>
+ 
+ The following addresses will be used on the checkout page by default.
+ 
+      <motion.div
+    
+      ></motion.div>
+ 
+scale: 0.5
+ 
+scale: 1 
+ 
+    <>
+ 
+ </>
+ 
+      <motion.div
+ <motion.div
+
+/>
+      ></motion.div>
+ 
+  <motion.div
+        className="fixed left-0 top-0 w-full h-screen origin-bottom bg-black z-20"
+        initial={{ scaleY: 0 }}
+        animate={{ scaleY: 0 }}
+        exit={{ scaleY: 1 }}
+        transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+      ></motion.div>
+ 
+      <motion.div
+        className="fixed left-0 top-0 w-full h-screen origin-bottom bg-black"
+        initial={{ scaleY: 1 }}
+        animate={{ scaleY: 0 }}
+        exit={{ scaleY: 0 }}
+        transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+      ></motion.div>
+ 
+ <motion.div
+        className="fixed left-0 top-0 w-full h-screen origin-bottom bg-black"
+        initial={{ scaleY: 1 }}
+        animate={{ scaleY: 0 }}
+        exit={{ scaleY: 0 }}
+        transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+      ></motion.div>
+ 
+   <motion.div
+        className="fixed left-0 top-0 w-full h-screen origin-bottom bg-black"
+        initial={{ scaleY: 1 }}
+        animate={{ scaleY: 0 }}
+        exit={{ scaleY: 0 }}
+        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+      ></motion.div>
+ 
+export 
+ 
+PageTransition(
+ 
+import PageTransition from "../../components/PageTransition/PageTransition.jsx";
+ 
+import PageTransition from "../../components/PageTransition/PageTransition.jsx";
+ 
+import PageTransition from "../../components/PageTransition/PageTransition.jsx";
+ 
+  </AnimatePresence>
+ 
+     <AnimatePresence mode="wait">
+ 
+WithTransition
+ 
+  <PageTransition>
+ 
+ </motion.div>
+ 
+{children}
+ 
+import { motion } from "framer-motion";
+ 
+otion.div
+ 
+/ Importa motion de Framer Motion
+ 
+hover:
+ 
+md
+ 
+ if(keypress)
+ 
+  // Función para prevenir el scroll cuando la sidebar está abierta
+ 
+relative
+ 
+mb-5
+ 
+  <a href="a"></a>
+ 
+</div>
+ 
+   <div>
+ 
+ w-screen
+ 
+</diov>
+ 
+absolute
+ 
+ Shipping and taxes calculated at checkout.
+ 
+className="sr-only"
+ 
+ className="sr-only"
+ 
+={}
+ 
+import { Grid } from "@mui/material";
+ 
+import Cart from "../StackCart/Cart.jsx";
+ 
+<Cart></Cart>
+ 
+  Avatar,
+ 
+ SideBar }
+ 
+ideBar
+ 
+ onClick={
+ 
+{/* <div>
+            <Badge
+              badgeContent={4}
+              sx={{
+                ".MuiBadge-badge": {
+                  zIndex: 0,
+                  backgroundColor: "black",
+                  color: "white",
+                },
+              }}
+            >
+              <ShoppingCartOutlinedIcon
+                sx={{
+                  fontSize: 22,
+
+                  opacity: 0.9,
+                  cursor: "pointer",
+                }}
+              />
+            </Badge>
+          </div> */}
+ 
+  // Función para prevenir el scroll cuando la sidebar está abierta
+ 
+import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
+ 
+{/* ----------------------------- Menu de Carrito ----------------------------- */}
+ 
+    </Menu>
+ 
+ <div>hola</div>
+            </MenuList>
+ 
+   <Menu allowHover>
+            <MenuHandler>
+ 
+    </MenuHandler>
+            <MenuList>
+ 
+import { XMarkIcon } from "@heroicons/react/24/outline";
+ 
+    </Link>
+ 
+  <Link to={"/proximamente"}>
+ 
+   </Link>
+ 
+ <Link to={"/proximamente"}>
+ 
    console.log("hola");
  
 ""

@@ -51,6 +51,8 @@ const config = {
       },
     },
   },
+
+  fontSize: {},
   plugins: [],
 };
 

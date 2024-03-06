@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
 
-export function SideBar() {
+export function MenuDrawer() {
   const [isOpen, setIsOpen] = useState(false);
 
   // Función para prevenir el scroll cuando la sidebar está abierta

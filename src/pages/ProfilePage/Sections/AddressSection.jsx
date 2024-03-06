@@ -1,9 +1,266 @@
-import React from "react";
-
+import { Divider, Grid } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
+import { UserContext } from "../../../context/UserContext/UserContext";
+import { TextField } from "../../../components/core/Input/TextField";
+import BasicButton from "../../../components/core/Button/BasicButton";
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+import { motion } from "framer-motion";
+import { Option, Select, input } from "@material-tailwind/react";
 export const AddressSection = () => {
+  const {
+    shipping_addresses,
+    billing_address,
+    addShippingAddress,
+    deleteAddress,
+  } = useContext(UserContext);
+
+  const [sendFormShow, setSendFormShow] = useState(false);
+
+  const [selectedAddress, setSelectedAddress] = useState(null);
+
+  const handleSelectedAddress = (address) => {
+    setSelectedAddress(String(address));
+  };
+
+  const deleteShippingAddress = (id) => {
+    deleteAddress("shipping", id).then((res) => {
+      console.log(res);
+    });
+  };
+
+  const deleteBillingAddress = (id) => {
+    deleteAddress("billing_address", id);
+  };
+  const sendFormBillingAddress = (e) => {
+    e.preventDefault();
+
+    addShippingAddress(address).then((res) => {
+      console.log(res);
+    });
+  };
+
+  const handleSetSendFormShow = () => {
+    setSendFormShow(!sendFormShow);
+  };
+
+  const ShippingAddress = () => {
+    return (
+      <>
+        <div className="w-72 mb-4">
+          <Select
+            label="Direcciones"
+            value={shipping_addresses[selectedAddress]?.address}
+          >
+            {shipping_addresses &&
+              shipping_addresses.map((each, index) => (
+                <Option
+                  value={each.address}
+                  onClick={() => handleSelectedAddress(index)}
+                  key={index}
+                >
+                  {each.address}
+                </Option>
+              ))}
+          </Select>
+        </div>
+        {selectedAddress && (
+          <div className="text-greyLetter mb-12">
+            <p className="mb-2">{shipping_addresses[selectedAddress].state}</p>
+            <p className="mb-2">
+              {shipping_addresses[selectedAddress].location}
+            </p>
+            <p className="mb-2">
+              {shipping_addresses[selectedAddress].address}
+            </p>
+            <p className="mb-2">{shipping_addresses[selectedAddress].phone}</p>
+            <p className="mb-2">{shipping_addresses[selectedAddress].name}</p>
+            <p className="mb-2">
+              {shipping_addresses[selectedAddress].commentary}
+            </p>
+          </div>
+        )}
+        {selectedAddress && (
+          <div
+            onClick={() => {
+              deleteShippingAddress(shipping_addresses[selectedAddress]._id);
+            }}
+          >
+            <BasicButton full title={"Eliminar"} fullWidth></BasicButton>
+          </div>
+        )}
+      </>
+    );
+  };
+
+  const ShippingAddressForm = () => {
+    const sendFormShippingAddress = (e) => {
+      e.preventDefault();
+
+      addShippingAddress(address).then((res) => {
+        console.log(res);
+        if (res.statusCode === 200) {
+          handleSetSendFormShow();
+        }
+      });
+    };
+
+    const handleChange = (e) => {
+      const { name, value } = e.target;
+
+      setAddress((prevAddress) => ({
+        ...prevAddress,
+        [name]:
+          name === "phone"
+            ? value
+            : value.charAt(0).toUpperCase() + value.slice(1),
+      }));
+    };
+
+    const [address, setAddress] = useState({
+      state: "",
+      location: "",
+      address: "",
+      phone: "",
+      name: "",
+      commentary: "",
+    });
+    return (
+      <form onSubmit={sendFormShippingAddress}>
+        <TextField
+          label="Departamento"
+          placeholder="Tu departamento"
+          name="state"
+          onChange={handleChange}
+          value={address.state}
+        ></TextField>
+
+        <TextField
+          label="Localidad"
+          placeholder="Tu localidad"
+          name="location"
+          onChange={handleChange}
+          value={address.location}
+        ></TextField>
+
+        <TextField
+          label="Dirección"
+          placeholder="Tu dirección"
+          name="address"
+          onChange={handleChange}
+          value={address.address}
+        ></TextField>
+
+        <TextField
+          label="Teléfono de contacto"
+          placeholder="Tu telefono"
+          name="phone"
+          onChange={handleChange}
+          value={address.phone}
+        ></TextField>
+
+        <TextField
+          label="Nombre de contacto"
+          placeholder="Tu nombre completo"
+          name="name"
+          onChange={handleChange}
+          value={address.name}
+        ></TextField>
+        <TextField
+          label="Comentario"
+          placeholder="Deja tu comentario"
+          name="commentary"
+          onChange={handleChange}
+          value={address.commentary}
+        ></TextField>
+        <div className="mt-10">
+          <BasicButton title={"Agregar direccion"} full />
+        </div>
+      </form>
+    );
+  };
+
   return (
     <div>
-      La siguientes direcciónes se utilizarán por defecto en la página de pago.
+      <p className="pb-10">
+        {" "}
+        Las siguientes direcciones seran usadas a en el checkout de tus compras.
+      </p>
+      {!sendFormShow ? (
+        <Grid container columnSpacing={5}>
+          <Grid item xs={6}>
+            <motion.div
+              className="px-7 py-4 border "
+              initial={{ x: 100, opacity: 0 }}
+              animate={{ x: 0, y: 0, opacity: 1 }}
+              exit={{ x: -100, opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex justify-between ">
+                <p>Direcciones de envio</p>
+                <a
+                  onClick={handleSetSendFormShow}
+                  className="cursor-pointer underline"
+                >
+                  Agregar
+                </a>
+              </div>
+              <hr className="my-5"></hr>
+              {shipping_addresses?.length === 0 ? (
+                <p className="text-greyLetter">
+                  No tienes ninguna direccion agregada.
+                </p>
+              ) : (
+                <ShippingAddress></ShippingAddress>
+              )}
+            </motion.div>
+          </Grid>
+          <Grid item xs={6}>
+            <motion.div
+              className="px-7 py-4 border "
+              initial={{ x: 100, opacity: 0 }}
+              animate={{ x: 0, y: 0, opacity: 1 }}
+              exit={{ x: -100, opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex justify-between ">
+                <p>Direccion de facturación</p>
+                <a
+                  onClick={handleSetSendFormShow}
+                  className="cursor-pointer underline"
+                >
+                  Agregar
+                </a>
+              </div>
+              <hr className="my-5"></hr>
+
+              {!billing_address ? (
+                <p className="text-greyLetter">
+                  No tienes ninguna direccion agregada.
+                </p>
+              ) : (
+                <ShippingAddress></ShippingAddress>
+              )}
+            </motion.div>
+          </Grid>
+        </Grid>
+      ) : (
+        <motion.div
+          initial={{ x: 100, opacity: 0 }}
+          animate={{ x: 0, y: 0, opacity: 1 }}
+          exit={{ x: -100, opacity: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <p
+            className="cursor-pointer mb-5 flex items-center"
+            onClick={handleSetSendFormShow}
+          >
+            {" "}
+            <ArrowBackOutlinedIcon fontSize="small"></ArrowBackOutlinedIcon>
+            Volver
+          </p>
+          <ShippingAddressForm></ShippingAddressForm>
+        </motion.div>
+      )}
     </div>
   );
 };
