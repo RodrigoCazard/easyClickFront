@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 // Estilizando el componente Paper para incluir los enlaces
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
-  fontSize: "0.84rem",
+
   color: "#080403",
   padding: theme.spacing(1),
   opacity: 0.85,

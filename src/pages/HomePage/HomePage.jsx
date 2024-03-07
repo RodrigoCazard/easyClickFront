@@ -10,7 +10,7 @@ import Header from "../../components/layouts/Header/Header";
 import Categories from "../../components/layouts/Categories/Categories";
 
 import { Divider } from "@mui/material";
-
+import { motion } from "framer-motion";
 import ItemList from "../../components/shared/ItemList/ItemList.jsx";
 import { Banner } from "../../components/shared/Banner/Banners.jsx";
 import Footer from "../../components/layouts/Footer/Footer.jsx";
@@ -18,7 +18,11 @@ import { InfinityLogo } from "../../components/shared/InfinityLogo/InfinityLogo.
 
 const HomePage = () => {
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
       {/* <Navbar />
       <Hero /> */}
       <Header></Header>
@@ -42,7 +46,7 @@ const HomePage = () => {
       <InfinityLogo></InfinityLogo>
       <Section content={<MoreInfo />}></Section>
       <Footer />
-    </>
+    </motion.div>
   );
 };
 

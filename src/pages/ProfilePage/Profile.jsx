@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useState } from "react";
 import ProfileSection from "./ProfileSection.jsx";
 
-import { motion } from "framer-motion"; // Importar motion de Framer Motion
+import { motion } from "framer-motion";
 
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
@@ -106,16 +106,24 @@ export const Profile = () => {
 
   const [page, setPage] = useState(1);
 
+  const handleChangePage = (page) => {
+    setPage(page);
+  };
+
   const pages = {
-    1: <ProfileSection content={<DashboardSection></DashboardSection>} />,
+    1: (
+      <ProfileSection
+        content={
+          <DashboardSection
+            handleChangePage={handleChangePage}
+          ></DashboardSection>
+        }
+      />
+    ),
     2: <ProfileSection content={<OrderSection></OrderSection>} />,
     3: <ProfileSection content={<AddressSection></AddressSection>} />,
     4: <ProfileSection content={<PersonalInfoSection></PersonalInfoSection>} />,
     5: <ProfileSection content={<FavoriteSection></FavoriteSection>} />,
-  };
-
-  const handleChangePage = (page) => {
-    setPage(page);
   };
 
   return (

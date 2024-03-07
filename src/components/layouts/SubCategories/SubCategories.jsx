@@ -20,7 +20,7 @@ const SubCategories = () => {
           <img src={Img2} className="object-cover w-full h-full " />
         </div>
         <p className="top-0 absolute p-5">Subcategoria 1</p>
-        <div className="pl-10 group-hover:translate-x-3 -translate-x-44 -translate-y-20 transition duration-500">
+        <div className="pl-10 group-hover:translate-x-3 -translate-x-48 -translate-y-20 transition duration-500">
           {" "}
           <BasicButton title={"Explorar"}></BasicButton>
         </div>
@@ -35,7 +35,7 @@ const SubCategories = () => {
           <img src={Img1} className="object-cover w-full h-full " />
         </div>
         <p className="top-0 absolute p-5">Subcategoria 2</p>
-        <div className="pl-10 group-hover:translate-x-3 -translate-x-44 -translate-y-20 transition duration-500">
+        <div className="pl-10 group-hover:translate-x-3 -translate-x-48 -translate-y-20 transition duration-500">
           {" "}
           <BasicButton title={"Explorar"}></BasicButton>
         </div>

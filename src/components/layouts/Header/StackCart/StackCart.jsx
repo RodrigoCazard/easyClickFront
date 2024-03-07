@@ -5,7 +5,6 @@ import {
   MenuHandler,
   MenuList,
   MenuItem,
-  Avatar,
   Typography,
 } from "@material-tailwind/react";
 
@@ -15,15 +14,14 @@ import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined
 
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-
 import { Badge, Divider } from "@mui/material";
 
 import { UserContext } from "../../../../context/UserContext/UserContext.jsx";
 
-import { SideBar } from "../../SiderBar/SideBar.jsx";
+import { MenuDrawer } from "./MenuDrawer.jsx";
 import SearchDrawer from "./SearchDrawer.jsx";
 import { Link, useNavigate } from "react-router-dom";
+import CartDrawer from "./CartDrawer.jsx";
 
 export default function StackCart() {
   const navigate = useNavigate();
@@ -46,7 +44,7 @@ export default function StackCart() {
             <MenuHandler>
               <PersonOutlineOutlinedIcon
                 sx={{
-                  fontSize: 22,
+                  fontSize: 28,
 
                   opacity: 0.9,
                   cursor: "pointer",
@@ -199,8 +197,6 @@ export default function StackCart() {
           {" "}
           <FavoriteBorderOutlinedIcon
             sx={{
-              fontSize: 22,
-
               opacity: 0.9,
               cursor: "pointer",
             }}
@@ -208,40 +204,11 @@ export default function StackCart() {
         </div>
 
         <div className="hidden lg:block ">
-          {/* ----------------------------- Menu de Carrito ----------------------------- */}
-
-          <Menu allowHover>
-            <MenuHandler>
-              <div>
-                <Badge
-                  badgeContent={4}
-                  sx={{
-                    ".MuiBadge-badge": {
-                      zIndex: 0,
-                      backgroundColor: "black",
-                      color: "white",
-                    },
-                  }}
-                >
-                  <ShoppingCartOutlinedIcon
-                    sx={{
-                      fontSize: 22,
-
-                      opacity: 0.9,
-                      cursor: "pointer",
-                    }}
-                  />
-                </Badge>
-              </div>
-            </MenuHandler>
-            <MenuList>
-              <div>hola</div>
-            </MenuList>
-          </Menu>
+          <CartDrawer></CartDrawer>
         </div>
 
         <div className="lg:hidden block">
-          <SideBar></SideBar>
+          <MenuDrawer></MenuDrawer>
         </div>
       </Stack>
     </div>

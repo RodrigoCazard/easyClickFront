@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { Grid } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-import AOS from "aos";
 import "aos/dist/aos.css";
 
 import Category1Img from "../../../../public/assets/imgs/Categories/home-shop-classic-01.png";
@@ -11,10 +10,6 @@ import Category3Img from "../../../../public/assets/imgs/Categories/home-shop-cl
 import { Link } from "react-router-dom";
 
 const Categories = () => {
-  useEffect(() => {
-    AOS.init({ once: true, duration: 1000, offset: 0 });
-  }, []);
-
   return (
     <Grid
       container

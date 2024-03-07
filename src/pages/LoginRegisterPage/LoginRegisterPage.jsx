@@ -7,7 +7,7 @@ import { Slide, toast } from "react-toastify";
 import { Navigate, useNavigate } from "react-router-dom";
 import BackButton from "../../components/core/Button/BackButton.jsx";
 import { useLocation } from "react-router-dom";
-
+import { motion } from "framer-motion";
 const PaginaInicioSesionRegistro = () => {
   const navigate = useNavigate();
 
@@ -135,7 +135,12 @@ const PaginaInicioSesionRegistro = () => {
   };
 
   return (
-    <section className="flex flex-col md:flex-row  h-screen relative overflow-x-hidden overflow-y-scroll">
+    <motion.section
+      className="flex flex-col md:flex-row  h-screen relative overflow-x-hidden overflow-y-scroll"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
       {isLoading && (
         <Backdrop
           sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
@@ -413,7 +418,7 @@ const PaginaInicioSesionRegistro = () => {
           </p>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

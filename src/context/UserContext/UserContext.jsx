@@ -14,7 +14,7 @@ export const UserProvider = ({ children }) => {
 
   const [id, setId] = useState(null);
 
-  const [shipping_addresses, setShipping_address] = useState(null);
+  const [shipping_addresses, setShipping_addresses] = useState(null);
 
   const [billing_address, setBilling_address] = useState(null);
 
@@ -72,7 +72,7 @@ export const UserProvider = ({ children }) => {
         setId(user._id);
         setToken(payload.token);
 
-        setShipping_address(user.shipping_addresses);
+        setShipping_addresses(user.shipping_addresses);
         setBilling_address(user.billing_address[0]);
         return { message: response.message };
       } else {
@@ -102,7 +102,7 @@ export const UserProvider = ({ children }) => {
 
       setToken(payload.token);
 
-      setShipping_address(user.shipping_addresses);
+      setShipping_addresses(user.shipping_addresses);
 
       setBilling_address(user.billing_address[0]);
     }
@@ -115,23 +115,23 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await fetchUser(
-      `${url}/users/updateOne/add/shipping_address`,
+      `${url}/users/updateOne/add/shipping_addresses`,
       "PUT",
       token,
       addressData
     );
-
-    console.log(response);
 
     if (response.statusCode === 200 || response.statusCode === 201) {
       const user = response.payload;
 
       const shipping_addresses = user.shipping_addresses;
 
-      setShipping_address(shipping_addresses);
+      setShipping_addresses(shipping_addresses);
 
       setCurrentUser(user);
     }
+
+    return response;
   };
 
   const addBillingAddress = async (addressData) => {
@@ -176,7 +176,7 @@ export const UserProvider = ({ children }) => {
       if (addressType === "shipping") {
         const shipping_addresses = user.shipping_addresses;
 
-        setShipping_address(shipping_addresses);
+        setShipping_addresses(shipping_addresses);
 
         setCurrentUser(user);
       }

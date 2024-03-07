@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import logo from "../../../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import DividerStack from "../Stack/Stack.jsx";
 import StackCart from "../StackCart/StackCart.jsx";
-import { Grid } from "@mui/material";
+
 import { Link } from "react-router-dom";
 
 const Navbar = ({ variant }) => {

@@ -9,8 +9,10 @@ import { UserContext } from "../context/UserContext/UserContext.jsx";
 import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx";
 import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
 import { Test } from "../components/Test/Test.jsx";
-
+import { useLocation } from "react-router-dom";
 export default function AppRoutes() {
+  const location = useLocation();
+
   const { currentUser, checkSession, message, error, token } =
     useContext(UserContext);
   const [isChecking, setIsCheking] = useState(false);
@@ -22,7 +24,7 @@ export default function AppRoutes() {
   }, [currentUser && currentUser._id]);
 
   return (
-    <Routes>
+    <Routes location={location} key={location.pathname}>
       <Route path="/" element={<HomePage />} />
 
       {/* Ejemplo para agregar más pages */}
