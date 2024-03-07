@@ -13,17 +13,14 @@ const BreadCrumb = () => {
         objectPosition: "center center",
       }}
     >
-      <section className="flex flex-col h-[40vh] min-h-[200px] justify-center items-center ">
-        <div className="">
-          <h1 className="text-5xl font-octarineBold text-black mb-5">Perfíl</h1>
-
-          <Breadcrumbs separator=">">
-            <a href="#" className="opacity-60 text-base">
-              Inicio
-            </a>
-            <a className="text-base font-bold">Perfil</a>
-          </Breadcrumbs>
-        </div>
+      <section className="container mx-auto flex items-center justify-between px-0  h-[70px] ">
+        <h1 className="text-3xl font-octarineBold text-black ">Perfíl</h1>
+        <Breadcrumbs separator=">">
+          <a href="#" className="opacity-60 ">
+            Inicio
+          </a>
+          <a className=" font-bold">Perfil</a>
+        </Breadcrumbs>
       </section>
     </Parallax>
   );

@@ -4,11 +4,25 @@ import logo from "../../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 
 import { suscribeNoRegisted } from "../../../utilities/Newsletter/Newsletter";
+import { toast } from "react-toastify";
+import { isEmailValid } from "../../../utilities/Validation/inputValidation";
 
 const Footer = () => {
   const [emailToSuscribe, setEmailToSuscribe] = useState({
     email: "",
   });
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  const sendEmail = () => {
+    if (!isEmailValid(emailToSuscribe.email)) {
+      toast.error("El correo electrónico no es válido");
+    } else {
+      suscribeNoRegisted(emailToSuscribe).then((res) => {
+        setEmailToSuscribe({ email: "" });
+      });
+    }
+  };
 
   return (
     <div className="bg-[#232323] pt-40 pb-20 relative flex justify-center items-center mt-20">
@@ -34,7 +48,9 @@ const Footer = () => {
         >
           <input
             name="email"
-            type="email"
+            type="text"
+            autoFocus
+            value={emailToSuscribe.email}
             placeholder="Ingresa tu correo electrónico..."
             className="ml-10 bg-transparent w-full py-4  outline-0 text-white"
             onChange={(e) =>
@@ -42,7 +58,7 @@ const Footer = () => {
             }
           ></input>
           <MailOutlineIcon
-            onClick={() => suscribeNoRegisted(emailToSuscribe)}
+            onClick={sendEmail}
             className="text-white mr-4 cursor-pointer"
           />
         </Grid>

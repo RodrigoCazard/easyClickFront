@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 
-import { fetchUser } from "../../hooks/useFetch/useFetch";
+import { globalFetch } from "../../hooks/useFetch/useFetch";
 import { toast } from "react-toastify";
 
 export const UserContext = createContext();
@@ -18,14 +18,7 @@ export const UserProvider = ({ children }) => {
 
   const [billing_address, setBilling_address] = useState(null);
 
-  const register = async (userData, confirm_password) => {
-    if (userData.password !== confirm_password) {
-      return {
-        message: "Validation error",
-        errors: "Las contraseñas no coinciden",
-      };
-    }
-
+  const register = async (userData) => {
     const userToRegister = {
       email: userData.email,
       password: userData.password,
@@ -33,7 +26,7 @@ export const UserProvider = ({ children }) => {
       last_name: userData.last_name,
     };
     try {
-      const response = await fetchUser(
+      const response = await globalFetch(
         url + "/users/register",
         "POST",
         null,
@@ -57,7 +50,7 @@ export const UserProvider = ({ children }) => {
   const login = async (userData) => {
     console.log(url);
     try {
-      const response = await fetchUser(
+      const response = await globalFetch(
         url + "/users/login",
         "POST",
         null,
@@ -89,7 +82,7 @@ export const UserProvider = ({ children }) => {
   };
 
   const checkSession = async () => {
-    const response = await fetchUser(url + "/users/checkSession", "GET");
+    const response = await globalFetch(url + "/users/checkSession", "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
       const payload = response.payload;
@@ -114,7 +107,7 @@ export const UserProvider = ({ children }) => {
       type: "shipping",
     };
 
-    const response = await fetchUser(
+    const response = await globalFetch(
       `${url}/users/updateOne/add/shipping_addresses`,
       "PUT",
       token,
@@ -140,7 +133,7 @@ export const UserProvider = ({ children }) => {
       type: "billing",
     };
 
-    const response = await fetchUser(
+    const response = await globalFetch(
       `${url}/users/updateOne/add/billing_address`,
       "PUT",
       token,
@@ -161,7 +154,7 @@ export const UserProvider = ({ children }) => {
   };
 
   const deleteAddress = async (addressType, addressId) => {
-    const response = await fetchUser(
+    const response = await globalFetch(
       `${url}/users/updateOne/delete/${addressType}/${addressId}`,
       "PUT",
       token,
@@ -190,7 +183,7 @@ export const UserProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    const response = await fetchUser(`${url}/users/logout`, "GET");
+    const response = await globalFetch(`${url}/users/logout`, "GET");
 
     console.log(response);
     toast.success("Sesión cerrada correctamente");

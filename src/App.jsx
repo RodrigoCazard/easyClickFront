@@ -1,7 +1,7 @@
 import "./App.css";
 import Footer from "./components/layouts/Footer/Footer";
 import { UserProvider } from "./context/UserContext/UserContext.jsx";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import { AnimatePresence } from "framer-motion";
 import "react-toastify/dist/ReactToastify.css";
 import AppRoutes from "./routes/Routes.jsx";
@@ -9,7 +9,6 @@ import AppRoutes from "./routes/Routes.jsx";
 import { HashRouter } from "react-router-dom";
 import AOS from "aos";
 import { useEffect } from "react";
-import PageTransition from "./components/PageTransition/PageTransition.jsx";
 
 function App() {
   useEffect(() => {

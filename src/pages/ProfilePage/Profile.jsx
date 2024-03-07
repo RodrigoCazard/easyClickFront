@@ -21,7 +21,7 @@ import PowerSettingsNewOutlinedIcon from "@mui/icons-material/PowerSettingsNewOu
 import "aos/dist/aos.css";
 
 // import TestDeleteAddress from "../../components/layouts/LoginRegister/TestShowAddress.jsx";
-import Footer from "../../components/layouts/Footer/Footer.jsx";
+
 import { ListItemPrefix } from "@material-tailwind/react";
 import { AddressSection } from "./Sections/AddressSection.jsx";
 import { DashboardSection } from "./Sections/DashboardSection.jsx";
@@ -127,21 +127,88 @@ export const Profile = () => {
   };
 
   return (
-    <Grid container className="mx-auto" rowSpacing={10}>
-      <Grid item xs={12} md={3}>
-        <ProfileList handleChangePage={handleChangePage} pageState={page} />
+    <div>
+      <div className="mb-24 flex justify-between items-center">
+        <div>
+          <h2 className="text-5xl">Bienvenido,</h2>
+          <p className="text-greyLetter text-base mt-1">Gestiona tu perfil</p>
+        </div>
+        <button className="flex items-center">
+          <PowerSettingsNewOutlinedIcon></PowerSettingsNewOutlinedIcon>
+          <p className="ml-3">Cerrar sesión</p>
+        </button>
+      </div>
+
+      <Grid container className="mxauto" columnSpacing={5}>
+        <Grid item xs={12} md={3}>
+          <button
+            onClick={() => handleChangePage(2)}
+            className="bg-white border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg "
+          >
+            <div className="h-[300px]">
+              <h2 className="text-4xl mb-12">Órdenes</h2>
+              <p>
+                Revista tu historial de compras y gestiona tus devoluciones.
+              </p>
+            </div>
+          </button>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <button
+            onClick={() => handleChangePage(3)}
+            className="  border-2 border-black  text-start hover:-translate-y-2 transition shadow-lg"
+          >
+            <div className="h-[460px]">
+              <h2 className="text-4xl mb-12 flex justify-center items-center bg-proRed h-[300px]">
+                Direcciones
+              </h2>
+              <p className="flex justify-center items-center mx-5 text-center">
+                Administra tus direcciones de envio y facturación.
+              </p>
+            </div>
+          </button>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <button
+            onClick={() => handleChangePage(4)}
+            className="bg-white  border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg"
+          >
+            <div className="h-[300px]">
+              <h2 className="text-4xl mb-12">Datos Personales</h2>
+              <p>Actualiza tu información personal y cambia tu contraseña.</p>
+            </div>
+          </button>
+        </Grid>
+        <Grid item xs={12} md={3}>
+          <button
+            onClick={() => handleChangePage(5)}
+            className=" bg-white  border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg"
+          >
+            <div className="h-[300px]">
+              <h2 className="text-4xl mb-12">Favoritos</h2>
+              <p>
+                Revisa tu lista de deseos y productos marcados como favoritos.
+              </p>
+            </div>
+          </button>
+        </Grid>
       </Grid>
-      <Grid item xs={12} md={8} className="rounded " sx={{ ml: "auto" }}>
-        <motion.div
-          key={page}
-          initial={isMobile ? { y: 100, opacity: 0 } : { x: 100, opacity: 0 }}
-          animate={{ x: 0, y: 0, opacity: 1 }}
-          exit={isMobile ? { y: -100, opacity: 0 } : { x: 100, opacity: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          {pages[page]}
-        </motion.div>
-      </Grid>
-    </Grid>
+      {/* <Grid container className="mx-auto" rowSpacing={10}>
+        <Grid item xs={12} md={3}>
+          <ProfileList handleChangePage={handleChangePage} pageState={page} />
+        </Grid>
+        <Grid item xs={12} md={8} className="rounded " sx={{ ml: "auto" }}>
+          <motion.div
+            key={page}
+            initial={isMobile ? { y: 100, opacity: 0 } : { x: 100, opacity: 0 }}
+            animate={{ x: 0, y: 0, opacity: 1 }}
+            exit={isMobile ? { y: -100, opacity: 0 } : { x: 100, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {pages[page]}
+          </motion.div>
+        </Grid>
+      </Grid> */}
+    </div>
   );
 };

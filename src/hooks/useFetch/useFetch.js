@@ -34,32 +34,29 @@
 
 }; */
 
-export const fetchUser = async (URL, METHOD, TOKEN, BODY) => {
+export const globalFetch = async (URL, METHOD, TOKEN, BODY) => {
+  try {
+    const options = {
+      method: METHOD,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${TOKEN}`,
+      },
+      credentials: "include",
+    };
 
-      try {
+    if (METHOD.toUpperCase() !== "GET" && BODY) {
+      options.body = JSON.stringify(BODY);
+    }
 
-            const options = {
-                  method: METHOD,
-                  headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": `Bearer ${TOKEN}`,
-                  },
-                  credentials: "include",
-            };
+    const response = await fetch(URL, options);
 
+    const data = await response.json();
 
-            if (METHOD.toUpperCase() !== 'GET' && BODY) {
-                  options.body = JSON.stringify(BODY);
-            }
+    return data;
+  } catch (error) {
+    console.error(error);
 
-            const response = await fetch(URL, options);
-
-            const data = await response.json();
-
-            return data;
-      } catch (error) {
-            console.error(error);
-
-            throw error;
-      }
+    throw error;
+  }
 };

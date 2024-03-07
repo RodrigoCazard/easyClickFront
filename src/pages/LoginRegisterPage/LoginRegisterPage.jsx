@@ -8,6 +8,10 @@ import { Navigate, useNavigate } from "react-router-dom";
 import BackButton from "../../components/core/Button/BackButton.jsx";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
+import {
+  validateUserLogin,
+  validateUserRegistration,
+} from "../../utilities/Validation/inputValidation.js";
 const PaginaInicioSesionRegistro = () => {
   const navigate = useNavigate();
 
@@ -43,57 +47,72 @@ const PaginaInicioSesionRegistro = () => {
     setIsLoading(true);
     e.preventDefault();
     if (!showRegister) {
-      setUserToLogin({
-        email: userToLogin.email.toLowerCase(),
-        password: userToLogin.password,
-      });
+      const errorMessage = validateUserLogin(userToLogin);
+      if (errorMessage) {
+        toast.error(errorMessage);
+        setIsLoading(false);
+      } else {
+        setUserToLogin({
+          email: userToLogin.email.toLowerCase(),
+          password: userToLogin.password,
+        });
 
-      login(userToLogin)
-        .then((res) => {
-          console.log(res);
-          if (!res.errors) {
-            toast.success(res.message);
-            navigate("/");
-            setUserToLogin({
-              email: "",
-              password: "",
-            });
-          } else {
-            if (Array.isArray(res.errors)) {
-              res.errors.map((error) => {
-                toast.error(error);
+        login(userToLogin)
+          .then((res) => {
+            console.log(res);
+            if (!res.errors) {
+              toast.success(res.message);
+              navigate("/");
+              setUserToLogin({
+                email: "",
+                password: "",
               });
-            } else toast.error(res.errors);
-          }
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
+            } else {
+              if (Array.isArray(res.errors)) {
+                res.errors.map((error) => {
+                  toast.error(error);
+                });
+              } else toast.error(res.errors);
+            }
+          })
+          .finally(() => {
+            setIsLoading(false);
+          });
+      }
     } else {
-      register(userToRegister, confirm_password)
-        .then((res) => {
-          console.log(res);
-          if (!res.errors) {
-            toast.success(res.message);
-            handleShowRegister();
-            setUserToRegister({
-              email: "",
-              password: "",
-              first_name: "",
-              last_name: "",
-            });
-            setConfirm_password("");
-          } else {
-            if (Array.isArray(res.errors)) {
-              res.errors.map((error) => {
-                toast.error(error);
+      const errorMessage = validateUserRegistration(
+        userToRegister,
+        confirm_password
+      );
+      if (errorMessage) {
+        toast.error(errorMessage);
+        setIsLoading(false);
+      } else {
+        register(userToRegister)
+          .then((res) => {
+            console.log(res);
+            if (!res.errors) {
+              toast.success(res.message);
+              handleShowRegister();
+              setUserToRegister({
+                email: "",
+                password: "",
+                first_name: "",
+                last_name: "",
               });
-            } else toast.error(res.errors);
-          }
-        })
-        .finally(() => {
-          setIsLoading(false);
-        });
+              setConfirm_password("");
+            } else {
+              if (Array.isArray(res.errors)) {
+                res.errors.map((error) => {
+                  toast.error(error);
+                });
+              } else toast.error(res.errors);
+            }
+          })
+          .finally(() => {
+            setIsLoading(false);
+          });
+      }
     }
   };
 

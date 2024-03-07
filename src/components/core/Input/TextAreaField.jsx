@@ -6,6 +6,7 @@ export const TextAreaField = ({
   placeholder,
   value,
   onChange,
+  height,
 }) => {
   const handleOnchange = (e) => {
     onChange(e);
@@ -21,7 +22,9 @@ export const TextAreaField = ({
         value={value}
         onChange={handleOnchange}
         placeholder={placeholder}
-        className="w-full h-40 px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+        className={`w-full ${
+          height ? `h-[${height}]` : "h-40"
+        }  px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none`}
         autoComplete
       />
     </div>
