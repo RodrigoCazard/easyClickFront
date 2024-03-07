@@ -12,11 +12,15 @@ import { useNavigate } from "react-router-dom";
 export const DashboardSection = ({ handleChangePage }) => {
   const navigate = useNavigate();
 
+  const styledItems = {
+    className: "border border-black h-full py-8 flex-col text-center text-primaryDark cursor-pointer hover:bg-brownHover transition hover:text-white hover:border-white group"
+  }
+
   const { currentUser, logout } = useContext(UserContext);
   console.log(currentUser);
   return (
     <div className="w-full h-full">
-      <p className="mb-5">
+      <p className="mb-5 text-sm">
         {" "}
         Hola {currentUser?.first_name} {currentUser?.last_name} (¿no eres{" "}
         {currentUser?.first_name} {currentUser?.last_name}? Cerrar sesión)
@@ -35,18 +39,19 @@ export const DashboardSection = ({ handleChangePage }) => {
         <Grid item xs={6} sm={4}>
           <div
             onClick={() => handleChangePage(2)}
-            className="outline h-full py-14 flex-col text-center cursor-pointer hover:bg-black transition hover:text-white group"
+            className={`${styledItems.className}`}
           >
-            <div>
-              <ReceiptLongOutlinedIcon fontSize="large"></ReceiptLongOutlinedIcon>
-              <p> Ordenes</p>
+            <div >
+              <ReceiptLongOutlinedIcon fontSize="large" ></ReceiptLongOutlinedIcon>
+              <p >
+                Ordenes</p>
             </div>
           </div>
         </Grid>
         <Grid item xs={6} sm={4}>
           <div
             onClick={() => handleChangePage(3)}
-            className="outline h-full py-14 flex-col text-center cursor-pointer hover:bg-black transition hover:text-white "
+            className={`${styledItems.className}`}
           >
             <LocalShippingOutlinedIcon fontSize="large"></LocalShippingOutlinedIcon>
             <p> Direcciones</p>
@@ -55,7 +60,7 @@ export const DashboardSection = ({ handleChangePage }) => {
         <Grid item xs={6} sm={4}>
           <div
             onClick={() => handleChangePage(4)}
-            className="outline h-full py-14 flex-col text-center cursor-pointer hover:bg-black transition hover:text-white"
+            className={`${styledItems.className}`}
           >
             <ManageAccountsOutlinedIcon fontSize="large"></ManageAccountsOutlinedIcon>
             <p> Datos Personales</p>
@@ -64,7 +69,7 @@ export const DashboardSection = ({ handleChangePage }) => {
         <Grid item xs={6} sm={4}>
           <div
             onClick={() => handleChangePage(5)}
-            className="outline h-full py-14 flex-col text-center cursor-pointer hover:bg-black transition hover:text-white"
+            className={`${styledItems.className}`}
           >
             <FavoriteBorderOutlinedIcon fontSize="large"></FavoriteBorderOutlinedIcon>
             <p>Favoritos</p>
@@ -76,7 +81,7 @@ export const DashboardSection = ({ handleChangePage }) => {
               logout();
               navigate("/");
             }}
-            className="outline h-full py-14 flex-col text-center  cursor-pointer hover:bg-black transition hover:text-white"
+            className={`${styledItems.className}`}
           >
             <PowerSettingsNewOutlinedIcon fontSize="large"></PowerSettingsNewOutlinedIcon>
             <p> Cerrar sesión</p>
