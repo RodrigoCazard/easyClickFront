@@ -28,10 +28,10 @@ const Footer = () => {
     <div className="bg-[#232323] pt-40 pb-20 relative flex justify-center items-center mt-20">
       <Grid
         container
-        className="text-white absolute rounded-lg -top-20 px-4 md:text-start text-center md:px-20 xl:px-40 mx-2 my-auto lg:gap-0 h-40 gap-5 container bg-gradient-to-r to-[#ad5c47] from-[#c2774a] lg:mx-auto flex  items-center"
+        className="text-white absolute rounded-none sm:rounded-lg -top-20 px-4  md:text-start text-center md:px-20 xl:px-40 mx-2 py-5  md:py-0 my-auto lg:gap-0 h-56 sm:h-40 gap-0 container bg-gradient-to-r to-[#ad5c47] from-[#c2774a] lg:mx-auto flex   items-center"
       >
         <Grid item xs={12} md={6}>
-          <p className="mr-0 sm:mr-12 xl:mr-24 text-1xl lg:text-xl ">
+          <p className="mr-0 lg:mr-12  xl:mr-24 text-1xl lg:text-xl lg:text-start text-center">
             {" "}
             <span className="font-bold text-2xl lg:text-3xl font-octarineBold">
               {" "}
@@ -52,7 +52,7 @@ const Footer = () => {
             autoFocus
             value={emailToSuscribe.email}
             placeholder="Ingresa tu correo electrónico..."
-            className="ml-10 bg-transparent w-full py-4  outline-0 text-white"
+            className="ml-10 bg-transparent w-full py-3 lg:py-4 outline-0 text-white"
             onChange={(e) =>
               setEmailToSuscribe({ ...emailToSuscribe, email: e.target.value })
             }
@@ -79,7 +79,10 @@ const Footer = () => {
               Lorem ipsum dolor, sit amet consectetur adipisicing elit.
               Asperiores, quos.
             </p>
-            <p>Desarrollado por Exhibirte</p>
+            <p>
+              Desarrollado por{" "}
+              <span className="underline text-white">Exhibirte</span>
+            </p>
           </div>
         </Grid>
         <Grid md={2.5} xs={12} item>

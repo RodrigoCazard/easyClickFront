@@ -10,6 +10,7 @@ import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx"
 import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
 // import { Test } from "../components/Test/Test.jsx";
 import { useLocation } from "react-router-dom";
+import ScrollToTop from "../utilities/ScrollToTop/ScrollToTop.jsx";
 export default function AppRoutes() {
   const location = useLocation();
 
@@ -24,16 +25,19 @@ export default function AppRoutes() {
   }, [currentUser && currentUser._id]);
 
   return (
-    <Routes location={location} key={location.pathname}>
-      <Route path="/" element={<HomePage />} />
+    <>
+      <ScrollToTop />
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<HomePage />} />
 
-      {/* Ejemplo para agregar más pages */}
-      <Route path="/perfil" element={<ProfilePage />} />
-      <Route path="/productos" element={<ProductPage />} />
-      <Route path="/proximamente" element={<ComingSoonPage />} />
-      {/* <Route path="/test" element={<Test />} /> */}
-      <Route path="/ingresar" element={<LoginRegisterPage />}></Route>
-      <Route path="*" element={<Navigate to="/" />} />
-    </Routes>
+        {/* Ejemplo para agregar más pages */}
+        <Route path="/perfil" element={<ProfilePage />} />
+        <Route path="/productos" element={<ProductPage />} />
+        <Route path="/proximamente" element={<ComingSoonPage />} />
+        {/* <Route path="/test" element={<Test />} /> */}
+        <Route path="/ingresar" element={<LoginRegisterPage />}></Route>
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </>
   );
 }

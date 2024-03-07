@@ -31,7 +31,7 @@ const Categories = () => {
             src={Category1Img}
             className="cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
           />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+          <div className="text-sm absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
             <Link to={"/proximamente"}>
               <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
                 <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
@@ -58,7 +58,7 @@ const Categories = () => {
             src={Category2Img}
             className="cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
           />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+          <div className=" text-sm absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
             <Link to={"/proximamente"}>
               <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
                 <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
@@ -83,9 +83,9 @@ const Categories = () => {
         <div className="relative group ">
           <img
             src={Category3Img}
-            className="cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
+            className=" cursor-pointer object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
           />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+          <div className=" text-sm absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
             <Link to={"/proximamente"}>
               <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
                 <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />

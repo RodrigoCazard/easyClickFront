@@ -9,6 +9,7 @@ import AppRoutes from "./routes/Routes.jsx";
 import { HashRouter } from "react-router-dom";
 import AOS from "aos";
 import { useEffect } from "react";
+import ScrollToTop from "./utilities/ScrollToTop/ScrollToTop.jsx";
 
 function App() {
   useEffect(() => {
@@ -18,6 +19,7 @@ function App() {
   return (
     <UserProvider>
       <HashRouter>
+        <ScrollToTop />
         <AnimatePresence mode="wait">
           <AppRoutes />
           <ToastContainer

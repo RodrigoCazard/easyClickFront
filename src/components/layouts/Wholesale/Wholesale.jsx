@@ -71,7 +71,7 @@ const Wholesale = () => {
             <CircularProgress color="warning" size={60} thickness={3} />
           </Backdrop>
         )}
-        <div className="w-[650px] bg-white text-black border-2  py-16 px-24 rounded-sm ">
+        <div className="w-[650px] bg-white text-black border-2   py-16 px-5 sm:px-12 md:px-24 rounded-sm ">
           <h4 className="text-lg  text-brown">REQUEST A CALL BACK</h4>
           <h3 className="mb-8 text-3xl mt-4 ">
             NEED A CONSULTANT FOR YOUR BUSINESS?
