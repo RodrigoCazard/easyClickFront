@@ -55,14 +55,13 @@ const ProfileList = ({ handleChangePage, pageState }) => {
   ];
 
   return (
-    <List className="bg-black/[0.03]">
+    <List className="border border-gray-400 ">
       {pages.map((page) => (
         <>
           <ListItem
             key={page.index}
-            className={`my-1  ${
-              pageState === page.index ? "text-brown" : "text-black"
-            }`}
+            className={`my-1  ${pageState === page.index ? "text-brown" : "text-black"
+              }`}
           >
             <ListItemButton
               onClick={() => {
