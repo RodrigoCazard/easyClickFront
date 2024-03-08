@@ -5,11 +5,12 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
+  Button
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import ProfileSection from "./ProfileSection.jsx";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
@@ -17,6 +18,8 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import PowerSettingsNewOutlinedIcon from "@mui/icons-material/PowerSettingsNewOutlined";
+
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 
 import "aos/dist/aos.css";
 
@@ -28,6 +31,7 @@ import { DashboardSection } from "./Sections/DashboardSection.jsx";
 import { OrderSection } from "./Sections/OrderSection.jsx";
 import { FavoriteSection } from "./Sections/FavoriteSection.jsx";
 import { PersonalInfoSection } from "./Sections/PersonalInfoSection.jsx";
+import { UserContext } from "../../context/UserContext/UserContext.jsx";
 
 const ProfileList = ({ handleChangePage, pageState }) => {
   const pages = [
@@ -86,6 +90,10 @@ const ProfileList = ({ handleChangePage, pageState }) => {
     </List>
   );
 };
+
+
+
+
 export const Profile = () => {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -125,6 +133,47 @@ export const Profile = () => {
     5: <ProfileSection content={<FavoriteSection></FavoriteSection>} />,
   };
 
+  const { logout } = useContext(UserContext);
+
+  const [activeSection, setActiveSection] = useState(null);
+
+  const transition = { duration: 0.5 };
+
+  const gridVariants = {
+    hidden: { scaleY: 0, opacity: 0, transition },
+    visible: { scaleY: 1, opacity: 1, transition },
+    exit: { scaleY: 0, opacity: 0, transition: { ...transition, duration: 0.3 } }
+  };
+
+  const sectionVariants = {
+    hidden: { y: 1000, opacity: 0, transition },
+    visible: { y: 0, opacity: 1, transition },
+    exit: { y: 1000, opacity: 0, transition }
+  };
+
+  const sectionButtonContent = {
+    1: {
+      title: "Órdenes",
+      paragraph: "Revisa el estado de tus órdenes",
+      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/23/15/06/wooden-floor-1853409_1280.jpg')"
+    },
+    2: {
+      title: "Direcciones",
+      paragraph: "Administra tus direcciones de envío y facturación",
+      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/29/01/51/wood-1866654_1280.jpg')"
+    },
+    3: {
+      title: "Datos personales",
+      paragraph: "Edita tu contraseña y detalles de cuenta",
+      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/23/15/04/wood-1853403_1280.jpg')"
+    },
+    4: {
+      title: "Favoritos",
+      paragraph: "Administra tus productos favoritos",
+      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/29/01/54/wood-1866667_1280.jpg')"
+    }
+  }
+
   return (
     <div>
       <div className="mb-24 flex justify-between items-center">
@@ -132,82 +181,76 @@ export const Profile = () => {
           <h2 className="text-5xl">Bienvenido,</h2>
           <p className="text-greyLetter text-base mt-1">Gestiona tu perfil</p>
         </div>
-        <button className="flex items-center">
-          <PowerSettingsNewOutlinedIcon></PowerSettingsNewOutlinedIcon>
+        <button className="flex items-center" onClick={logout}>
+          <PowerSettingsNewOutlinedIcon />
           <p className="ml-3">Cerrar sesión</p>
         </button>
       </div>
 
-      <Grid container className="mxauto" columnSpacing={5}>
-        <Grid item xs={12} md={3}>
-          <button
-            onClick={() => handleChangePage(2)}
-            className="bg-white border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg "
-          >
-            <div className="h-[300px]">
-              <h2 className="text-4xl mb-12">Órdenes</h2>
-              <p>
-                Revista tu historial de compras y gestiona tus devoluciones.
-              </p>
-            </div>
-          </button>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <button
-            onClick={() => handleChangePage(3)}
-            className="  border-2 border-black  text-start hover:-translate-y-2 transition shadow-lg"
-          >
-            <div className="h-[460px]">
-              <h2 className="text-4xl mb-12 flex justify-center items-center bg-proRed h-[300px]">
-                Direcciones
-              </h2>
-              <p className="flex justify-center items-center mx-5 text-center">
-                Administra tus direcciones de envio y facturación.
-              </p>
-            </div>
-          </button>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <button
-            onClick={() => handleChangePage(4)}
-            className="bg-white  border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg"
-          >
-            <div className="h-[300px]">
-              <h2 className="text-4xl mb-12">Datos Personales</h2>
-              <p>Actualiza tu información personal y cambia tu contraseña.</p>
-            </div>
-          </button>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <button
-            onClick={() => handleChangePage(5)}
-            className=" bg-white  border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg"
-          >
-            <div className="h-[300px]">
-              <h2 className="text-4xl mb-12">Favoritos</h2>
-              <p>
-                Revisa tu lista de deseos y productos marcados como favoritos.
-              </p>
-            </div>
-          </button>
-        </Grid>
-      </Grid>
-      {/* <Grid container className="mx-auto" rowSpacing={10}>
-        <Grid item xs={12} md={3}>
-          <ProfileList handleChangePage={handleChangePage} pageState={page} />
-        </Grid>
-        <Grid item xs={12} md={8} className="rounded " sx={{ ml: "auto" }}>
+      <AnimatePresence>
+        {!activeSection ? (
+          <Grid container columnSpacing={5}>
+            {[1, 2, 3, 4].map((sectionIndex) => (
+              <Grid item xs={6} md={3} key={sectionIndex}>
+                <motion.div
+                  variants={gridVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                >
+                  <button
+                    onClick={() => setActiveSection(sectionIndex)}
+                    className={`border-2 border-black text-start hover:-translate-y-2 transition shadow-lg ${activeSection === sectionIndex ? 'bg-red-500' : 'bg-white'
+                      }`}
+                  >
+                    <div className="h-[460px]">
+                      <h2
+                        className="text-4xl mb-6 flex justify-center items-center text-center h-[350px] mx-auto"
+                        style={{
+                          backgroundImage: sectionButtonContent[sectionIndex].backgroundImage,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                        }}
+                      >
+                        {sectionIndex === 3
+                          ? <>
+                            {"Datos"}
+                            <br />
+                            {"Personales"}
+                          </>
+                          : sectionButtonContent[sectionIndex].title}
+                      </h2>
+                      <p className="flex justify-center items-center mx-5 text-center">
+                        {`${sectionButtonContent[sectionIndex].paragraph}`}
+                      </p>
+                    </div>
+                  </button>
+                </motion.div>
+              </Grid>
+            ))}
+          </Grid>
+        ) : (
           <motion.div
-            key={page}
-            initial={isMobile ? { y: 100, opacity: 0 } : { x: 100, opacity: 0 }}
-            animate={{ x: 0, y: 0, opacity: 1 }}
-            exit={isMobile ? { y: -100, opacity: 0 } : { x: 100, opacity: 0 }}
-            transition={{ duration: 0.5 }}
+            key="section"
+            variants={sectionVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
           >
-            {pages[page]}
+            <Button onClick={() => setActiveSection(null)}>
+              <ArrowBackOutlinedIcon />
+              Back
+            </Button>
+            {activeSection === 1 && <OrderSection />}
+            {activeSection === 2 && <AddressSection />}
+            {activeSection === 3 && <PersonalInfoSection />}
+            {activeSection === 4 && <FavoriteSection />}
           </motion.div>
-        </Grid>
-      </Grid> */}
+        )}
+      </AnimatePresence>
     </div>
   );
 };
+
+export default Profile;
+
