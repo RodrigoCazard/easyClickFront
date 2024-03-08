@@ -1,3 +1,829 @@
+  <>
+ 
+</>
+ 
+FristLast
+ 
+pellido
+ 
+    variant={"primary"}
+ 
+    <BasicButton
+            variant={"primary"}
+ 
+    variant={"primary"}
+ 
+justify-between
+ 
+  const user = payload.user;
+ 
+ checkSession();
+ 
+  useEffect(() => {
+ 
+    setUser({
+      first_name: currentUser.first_name,
+      last_name: currentUser.last_name,
+      display_name: currentUser.email,
+    });
+  }, [currentUser]);
+ 
+currentUser
+ 
+useEffect(()=>
+ 
+  
+})
+ 
+    password: currentUser.password,
+ 
+    email: currentUser.email,
+ 
+    {" "}
+ 
+        <div onClick={updateUser}></div>
+ 
+        const payload = response.payload;
+        const user = payload.user;
+ 
+ setCurrentUser(user);
+        setId(user._id);
+        setToken(payload.token);
+
+        setShipping_addresses(user.shipping_addresses);
+        setBilling_address(user.billing_address[0]);
+ 
+.then((res) => {
+            console.log(res);
+            if (!res.errors) {
+              toast.success(res.message);
+              navigate("/");
+              setUserToLogin({
+                email: "",
+                password: "",
+              });
+            } else {
+              if (Array.isArray(res.errors)) {
+                res.errors.map((error) => {
+                  toast.error(error);
+                });
+              } else toast.error(res.errors);
+            }
+ 
+          
+ 
+setUserToLogin({
+            email: "",
+            password: "",
+          });
+ 
+   navigate("/");
+ 
+   if (e.target.name === "confirm_password") {
+      setConfirm_password(e.target.value);
+    } else 
+ 
+ogin
+ 
+
+  const [confirm_password, setConfirm_password] = useState("");
+ 
+Divider,
+ 
+  if (!isNameValid(formData.name)) {
+    return "El nombre debe tener más de 4 caracteres";
+  }
+ 
+primer
+ 
+primer 
+ 
+nombre
+ 
+  if (!isEmailValid(formData.email)) {
+    return "El correo electrónico no es válido";
+  }
+ 
+-mt-14
+ 
+md={6}
+ 
+ <Grid item xs={12}>
+        <TextField
+          label={"Correo electronico"}
+          name={"email"}
+          placeholder={"Tu correo electronico"}
+          value={user.email}
+          onChange={handleOnChange}
+        ></TextField>
+      </Grid>
+ 
+ console.log(url);
+ 
+userToRegister
+ 
+ <TextField
+        label={"Contraseña"}
+        name={"last_name"}
+        placeholder={"Tu correo electronico"}
+        value={{}}
+        onChange={handleOnChange}
+      ></TextField>
+ 
+urrentUser.last_name
+ 
+nombr
+ 
+ else {
+ 
+    if (!showRegister) {
+      setUser({ ...userToLogin, [e.target.name]: e.target.value });
+    }
+ 
+      <TextField label={"Nombre"} name={'name'} placeholder={'Tu nombre'}></TextField>
+ 
+PersonalInfoSection
+ 
+my-5
+ 
+mr-0
+ 
+items-center
+ 
+flex
+ 
+ behavior: "smooth",
+ 
+OnMount
+ 
+  <></>
+ 
+import ScrollToTop from "./utilities/ScrollToTop/ScrollToTop.jsx";
+ 
+OnMount
+ 
+// No necesitas renderizar nada en este componente
+ 
+// Esto se ejecutará solo una vez cuando el componente se monte
+ 
+OnMount
+ 
+OnMount
+ 
+  if()
+ 
+ confirm_password
+ 
+ if (!arePasswordsMatching(formData.password, confirm_password)) {
+    return "Las contraseñas no coinciden";
+  }
+ 
+  if (!isFristLastNameValid(formData.first_name)) {
+    return "El primer nombre debe tener más de 2 caracteres";
+  }
+  if (!isFristLastNameValid(formData.last_name)) {
+    return "El apellido debe tener más de 2 caracteres";
+  }
+
+ 
+  if (
+    typeof password1 !== "string" ||
+    typeof password2 !== "string" ||
+    password1 === "" ||
+    password2 === ""
+  ) {
+    return false;
+  }
+
+ 
+  console.log(formData.password, confirm_password);
+ 
+ console.log(confirm_password, userToRegister.password);
+ 
+ormData.
+ 
+onst navigate = useNavigate();
+ 
+isAllFieldsComplete,
+  isEmailValid,
+  isFirstLstNameValid,
+  isPasswordValid,
+ 
+  if (!isCommentValid(formData.commentary)) {
+    return "El comentario debe tener al menos 10 caracteres";
+  }
+ 
+userData
+ 
+export
+ 
+export
+ 
+export
+ 
+export
+ 
+export
+ 
+export 
+ 
+// Si todas las validaciones pasan, devuelve null (sin errores)
+ 
+
+  // Verifica si las dos contraseñas coinciden
+ 
+  // Verifica si ambas contraseñas son cadenas y no están vacías
+ 
+    if (userData.password !== confirm_password) {
+      return {
+        message: "Validation error",
+        errors: "Las contraseñas no coinciden",
+      };
+    }
+ 
+, confirm_password
+ 
+  // Verifica si el teléfono es una cadena y tiene al menos 8 caracteres
+ 
+/ Verifica si el teléfono contiene solo números
+ 
+const isFristNameValid = (name) => {
+  if (typeof name !== 'string' || name.length < 2) {
+    return false;
+  }
+
+  return true;
+};
+ 
+  // Verifica si el nombre tiene al menos 4 caracteres
+ 
+// Si todos los campos están completos, devuelve true
+ 
+// Si algún campo está vacío, devuelve false
+ 
+      // Verifica si la propiedad existe y no es una cadena vacía
+ 
+ // Itera sobre cada propiedad del objeto data
+ 
+  // Verifica si data es un objeto y no está vacío
+ 
+px-10 py-20
+ 
+            className=" bg-white  border-2 border-black px-10 py-20 text-start hover:-translate-y-2 transition shadow-lg"
+
+ 
+sm
+ 
+className="bg-brown"
+ 
+hover:shadow-none
+ 
+import Footer from "../../components/layouts/Footer/Footer.jsx";
+ 
+className="mb-28"
+ 
+className="mb-28"
+ 
+className="mb-28"
+ 
+className="mb-28"
+ 
+1: (
+      <ProfileSection
+        content={
+          <DashboardSection
+            handleChangePage={handleChangePage}
+          ></DashboardSection>
+        }
+      />
+    ),
+ 
+text-base
+ 
+text-base
+ 
+  </div>
+ 
+        <div className="flex items-center">
+ 
+items-center
+ 
+flex
+ 
+items-center
+ 
+h-[40vh] min-
+ 
+import { Test } from "../components/Test/Test.jsx";
+ 
+ autoComplete=""
+ 
+alidationEmail
+ 
+   else {
+ 
+;
+ 
+  console.log(email)
+ 
+ setEmailToSuscribe({ email: " " });
+ 
+.catch();
+ 
+.catch();
+ 
+() => 
+ 
+   console.log("alo");
+ 
+ (
+ 
+ text-black border-2  py-16 px-24 rounded-sm
+ 
+bg-white text-black border-2  py-16 px-24 rounded-sm 
+ 
+/div>
+ 
+<Backdrop
+          sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+          open={open}
+        >
+ 
+  </Backdrop>
+ 
+ <Backdrop
+ 
+  </Backdrop>
+ 
+ setWholeSaleContact((wholeSaleContact.name = ""));
+    setWholeSaleContact((wholeSaleContact.email = ""));
+    setWholeSaleContact((wholeSaleContact.consult = ""));
+ 
+"
+ 
+.name
+ 
+toast
+ 
+import PageTransition from "./components/PageTransition/PageTransition.jsx";
+ 
+import { globalFetch } from "../../../hooks/useFetch/useFetch";
+ 
+User
+ 
+export const fetch = async (URL, TOKEN) => {
+  try {
+    const options = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${TOKEN}`,
+      },
+      credentials: "include",
+    };
+
+    const response = await fetch(URL, options);
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error(error);
+
+    throw error;
+  }
+};
+
+ 
+, BODY
+ 
+    if (METHOD.toUpperCase() !== 'POST' && BODY) {
+                  options.body = JSON.stringify(BODY);
+            }
+ 
+ETHOD
+ 
+METHOD,
+ 
+orreo electronico
+ 
+buttonClassesStyles[default] 
+ 
+|| default
+ 
+  switch (variant) {
+    case "primary":
+      buttonClasses =
+        "bg-brown text-white hover:border-brown hover:bg-white hover:text-brown font-octarineBold";
+      break;
+    case "secondary":
+      buttonClasses =
+        "border-gray-500 text-gray-500 bg-gray-200 hover:bg-gray-300 hover:text-gray-700 font-octarineBold";
+      break;
+    default:
+      buttonClasses =
+        ;
+      break;
+  }
+ 
+""
+ 
+ switch(variant)
+ 
+brown 
+ 
+ h-[450px]
+ 
+box-shadow-2xl
+ 
+  label={"Nombre"}
+ 
+label={"Nombre"}
+ 
+  phone: "",
+    message: "",
+ 
+0
+ 
+px-16
+ 
+px-2
+ 
+import { TextField } from "@mui/material";
+ 
+container 
+ 
+iv
+ 
+  minLength={900}
+        maxLength={900}
+ 
+    <div ></div>
+ 
+className="w-20
+ 
+import { Textarea } from "@material-tailwind/react";
+ 
+   <div className="w-96">
+        <Textarea label="Message" />
+      </div>
+ 
+.statusCode === 200
+ 
+    console.log(response);
+ 
+    console.log(res);
+ 
+.finally(() => {
+          handleSetSendFormShow();
+        });
+ 
+onClick = {
+ 
+  onClick={handleSetSendFormShow}
+ 
+ad
+ 
+();
+ 
++''
+ 
+ull
+ 
+console.log(address);
+ 
+!isDeleting && (
+ 
+.finally(setIsDeleting(true));
+ 
+  const [isDeleting, setIsDeleting] = useState(false);
+ 
+  useEffect((
+  
+
+  ) => {setIsDeleting(true)}, [isDeleting]);
+ 
+  setI
+ 
+hipping_addresses
+ 
+   console.log(id);
+ 
+  shipping_addresses %%console.log("hola");
+ 
+_address
+ 
+onClick=()
+ 
+  navigate("/");
+ 
+  const navigate = useNavigate();
+ 
+onChange={handleSelectedAddress(selectedAddress)}
+ 
+  value={selected}
+ 
+   value={value}
+ 
+() => 
+ 
+onChange={() => handleSelectedAddress(index)}
+ 
+ onClick={}
+ 
+ console.log(address);
+ 
+=== null
+ 
+  console.log(`${address} selected`);
+ 
+each
+ 
+key={index}
+ 
+         <Option>a</Option>;
+ 
+each.address}
+ 
+   input;
+ 
+Material Tailwind HTM
+ 
+shipping_addresses.map
+ 
+ <Option>Material Tailwind Angular</Option>
+          <Option>Material Tailwind Svelte</Option>
+ 
+ <hr className="my-4"></hr>
+      </>
+ 
+shipping_addresses.map((each, index) => (
+      <>
+ 
+ <span className="text-greyLetter">
+ 
+ </span>
+ 
+</span>
+ 
+<span className="text-greyLetter"> 
+ 
+</span>
+ 
+<span className="text-greyLetter">
+ 
+ className="text-greyLetter">
+ 
+ <span className="text-greyLetter"> 
+ 
+</span>
+ 
+    <span className="text-greyLetter">
+ 
+ Comentario
+          <br /> 
+ 
+ Nombre
+          <br /> 
+ 
+ Telefono
+          <br /> 
+ 
+   Direccion <br />{" "}
+ 
+</span>
+ 
+</span>
+ 
+ Localidad <br />
+          <span
+ 
+   Departamento
+          <br />
+ 
+{" "}
+ 
+br>
+ 
+<br />
+ 
+ <br />
+ 
+span ><
+ 
+r
+ 
+ <spam />
+ 
+<hr></hr>
+ 
+</ht>
+ 
+<br></br>
+ 
+      <></>
+ 
+shipping_addresses
+ 
+?.length === 0 
+ 
+[0]
+ 
+.length === 0 
+ 
+[0]
+ 
+ {console.log(billing_address)}
+ 
+text-base 
+ 
+ text-base
+ 
+text
+ 
+    fontSize: 22,
+ 
+fontSize: 22,
+ 
+ fontSize: 22,
+ 
+ontSize: 22,
+ 
+fontSize: "0.84rem",
+ 
+  base: "7rem",
+ 
+ font-size: 20px;
+ 
+* {
+  font-size: "240px" !important;
+}
+ 
+  },
+ 
+ extend: {
+ 
+lg: "8rem",
+ 
+  xl: "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem",
+      "5xl": "3rem",
+      "6xl": "4rem",
+ 
+  // Aquí puedes especificar los tamaños de letra
+      xs: ".75rem",
+      sm: "20rem",
+ 
+ lg: "1.125rem",
+      xl: "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem",
+      "5xl": "3rem",
+      "6xl": "4rem",
+ 
+ xs: ".75rem",
+      sm: ".875rem",
+ 
+  fontFamily: {
+      // Fuentes
+    },
+ 
+     </motion.div>
+ 
+   <motion.div
+         
+        >
+          {" "}
+ 
+<motion.div>
+ 
+  <motion.div></motion.div>
+ 
+ <Grid container columnSpacing={5}>
+          <motion.div></motion.div>
+ 
+    key={page}
+ 
+isMobile ? 
+ 
+: { x: 100, opacity: 0 }
+ 
+isMobile ? {
+ 
+isMobile ? 
+ 
+: { x: 100, opacity: 0 }
+ 
+// Importar motion de Framer Motion
+ 
+ <input type="hidden" value={"shipping"} name="typeAddress" />
+ 
+   <label htmlFor="name">Nombre de contacto</label>
+        <input
+          type="text"
+          placeholder="Nombre de contacto"
+          name="name"
+          onChange={handleChange}
+          value={address.name}
+        />
+
+        <br />
+ 
+  <label htmlFor="phone">Teléfono de contacto</label>
+        <input
+          type="tel"
+          placeholder="Teléfono de contacto"
+          name="phone"
+          onChange={handleChange}
+          value={address.phone}
+        />
+
+        <br />
+ 
+<TextField label=
+ 
+  <label htmlFor="address">Dirección</label>
+        <input
+          type="text"
+          placeholder="Dirección"
+          name="address"
+          onChange={handleChange}
+          value={address.address}
+        />
+
+        <br />
+ 
+<label htmlFor="location">Localidad</label>
+        <input
+          type="text"
+          placeholder="Localidad"
+          name="location"
+          onChange={handleChange}
+          value={address.location}
+        />
+
+        <br />
+ 
+ <label htmlFor="state">Departamento</label>
+ 
+ <input
+          type="text"
+          placeholder="Departamento"
+          name="state"
+          onChange={handleChange}
+          value={address.state}
+        />
+
+        <br />
+ 
+onChange={handleChange}
+ 
+   console.log(value);
+      setAddress(value)
+ 
+      setAddress(value)
+ 
+ console.log("cambia");
+ 
+console.log(e.target);
+ 
+   const handleChange = (e) => {
+        const { name, value } = e.target;
+  
+        setAddress((prevAddress) => ({
+          ...prevAddress,
+          [name]:
+            name === "phone"
+              ? value
+              : value.charAt(0).toUpperCase() + value.slice(1),
+        }));
+      };
+
+ 
+() => onChange
+ 
+TextField 
+ 
+    console.log(sendFormShow);
+ 
+    console.log(sendFormShow);
+ 
+    console.log(sendFormShow);
+ 
+   console.log("cambio");
+ 
+console.
+ 
+const res = 
+ 
+  .then(() => {})
+      .finally(() => {
+        setIsAdding(true);
+      });
+ 
 a
  
 border-b  

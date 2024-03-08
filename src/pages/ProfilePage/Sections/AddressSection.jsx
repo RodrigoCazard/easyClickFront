@@ -1,4 +1,4 @@
-import { Divider, Grid } from "@mui/material";
+import { Backdrop, CircularProgress, Divider, Grid } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { UserContext } from "../../../context/UserContext/UserContext";
 import { TextField } from "../../../components/core/Input/TextField";
@@ -7,11 +7,18 @@ import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import { motion } from "framer-motion";
 import { Option, Select, input } from "@material-tailwind/react";
 import { TextAreaField } from "../../../components/core/Input/TextAreaField";
+import { toast } from "react-toastify";
+import { validateAddress } from "../../../utilities/Validation/inputValidation";
 export const AddressSection = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [isBillingAddress, setIsBillingAddress] = useState(false);
+
   const {
     shipping_addresses,
     billing_address,
     addShippingAddress,
+    addBillingAddress,
     deleteAddress,
   } = useContext(UserContext);
 
@@ -24,86 +31,173 @@ export const AddressSection = () => {
   };
 
   const deleteShippingAddress = (id) => {
-    deleteAddress("shipping", id).then((res) => {
-      console.log(res);
-    });
+    setIsLoading(true);
+    deleteAddress("shipping", id)
+      .then((res) => {
+        toast.success(res.message);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const deleteBillingAddress = (id) => {
-    deleteAddress("billing_address", id);
-  };
-  const sendFormBillingAddress = (e) => {
-    e.preventDefault();
-
-    addShippingAddress(address).then((res) => {
-      console.log(res);
-    });
+    setIsLoading(true);
+    deleteAddress("billing", id)
+      .then((res) => {
+        console.log(res);
+        toast.success(res.message);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const handleSetSendFormShow = () => {
     setSendFormShow(!sendFormShow);
   };
 
-  const ShippingAddress = () => {
+  const ShippingAddress = ({ billing }) => {
     return (
       <>
-        <div className="w-72 mb-4">
-          <Select
-            className="flex"
-            label="Direcciones"
-            value={shipping_addresses[selectedAddress]?.address}
-          >
-            {shipping_addresses &&
-              shipping_addresses.map((each, index) => (
-                <Option
-                  value={each.address}
-                  onClick={() => handleSelectedAddress(index)}
-                  key={index}
-                >
-                  {each.address}
-                </Option>
-              ))}
-          </Select>
-        </div>
-        {selectedAddress && (
-          <div className="text-greyLetter mb-12">
-            <p className="mb-2">{shipping_addresses[selectedAddress].state}</p>
-            <p className="mb-2">
-              {shipping_addresses[selectedAddress].location}
-            </p>
-            <p className="mb-2">
-              {shipping_addresses[selectedAddress].address}
-            </p>
-            <p className="mb-2">{shipping_addresses[selectedAddress].phone}</p>
-            <p className="mb-2">{shipping_addresses[selectedAddress].name}</p>
-            <p className="mb-2">
-              {shipping_addresses[selectedAddress].commentary}
-            </p>
-          </div>
-        )}
-        {selectedAddress && (
-          <div
-            onClick={() => {
-              deleteShippingAddress(shipping_addresses[selectedAddress]._id);
-            }}
-          >
-            <BasicButton full title={"Eliminar"} fullWidth></BasicButton>
-          </div>
+        {!billing ? (
+          <>
+            {" "}
+            <div className="w-72 mb-4">
+              <Select
+                className="flex"
+                label="Direcciones"
+                value={shipping_addresses[selectedAddress]?.address}
+              >
+                {shipping_addresses &&
+                  shipping_addresses.map((each, index) => (
+                    <Option
+                      value={each.address}
+                      onClick={() => handleSelectedAddress(index)}
+                      key={index}
+                    >
+                      {each.address}
+                    </Option>
+                  ))}
+              </Select>
+            </div>
+            {selectedAddress && (
+              <div className="text-greyLetter mb-12">
+                <p className="mb-2">
+                  {shipping_addresses[selectedAddress].state}
+                </p>
+                <p className="mb-2">
+                  {shipping_addresses[selectedAddress].location}
+                </p>
+                <p className="mb-2">
+                  {shipping_addresses[selectedAddress].address}
+                </p>
+                <p className="mb-2">
+                  {shipping_addresses[selectedAddress].phone}
+                </p>
+                <p className="mb-2">
+                  {shipping_addresses[selectedAddress].name}
+                </p>
+                <p className="mb-2">
+                  {shipping_addresses[selectedAddress].commentary}
+                </p>
+              </div>
+            )}
+            {selectedAddress && (
+              <div
+                onClick={() => {
+                  deleteShippingAddress(
+                    shipping_addresses[selectedAddress]._id
+                  );
+                }}
+              >
+                <BasicButton full title={"Eliminar"} fullWidth></BasicButton>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="text-greyLetter mb-12">
+              <p className="mb-2">{billing_address?.state}</p>
+              <p className="mb-2">{billing_address?.location}</p>
+              <p className="mb-2">{billing_address?.address}</p>
+              <p className="mb-2">{billing_address?.phone}</p>
+              <p className="mb-2">{billing_address?.name}</p>
+              <p className="mb-2">{billing_address?.commentary}</p>
+            </div>
+
+            <div
+              onClick={() => {
+                deleteBillingAddress(billing_address._id);
+              }}
+            >
+              <BasicButton full title={"Eliminar"} fullWidth></BasicButton>
+            </div>
+          </>
         )}
       </>
     );
   };
 
   const ShippingAddressForm = () => {
+    const [address, setAddress] = useState({
+      state: "",
+      location: "",
+      address: "",
+      phone: "",
+      name: "",
+      commentary: "",
+    });
+
     const sendFormShippingAddress = (e) => {
+      setIsLoading(true);
+      const addressToValidate = { ...address };
+      delete addressToValidate.commentary;
+
       e.preventDefault();
 
-      addShippingAddress(address).then((res) => {
-        console.log(res);
-        if (res.statusCode === 200) {
-          handleSetSendFormShow();
-        }
-      });
+      const errorMessage = validateAddress(addressToValidate);
+      if (errorMessage) {
+        toast.error(errorMessage);
+        setIsLoading(false);
+      } else {
+        addShippingAddress(address)
+          .then((res) => {
+            console.log(res);
+            if (res.statusCode === 200) {
+              toast.success(res.message);
+              handleSetSendFormShow();
+            }
+          })
+          .finally(() => {
+            setIsLoading(false);
+          });
+      }
+    };
+
+    const sendFormBillingAddress = (e) => {
+      const addressToValidate = { ...address };
+      delete addressToValidate.commentary;
+
+      e.preventDefault();
+      setIsLoading(true);
+      const errorMessage = validateAddress(addressToValidate);
+      if (errorMessage) {
+        toast.error(errorMessage);
+        setIsLoading(false);
+      } else {
+        addBillingAddress(address)
+          .then((res) => {
+            console.log(res);
+            if (res.statusCode === 200) {
+              toast.success(res.message);
+              handleSetSendFormShow();
+            }
+          })
+          .finally(() => {
+            setIsLoading(false);
+          });
+      }
     };
 
     const handleChange = (e) => {
@@ -118,16 +212,12 @@ export const AddressSection = () => {
       }));
     };
 
-    const [address, setAddress] = useState({
-      state: "",
-      location: "",
-      address: "",
-      phone: "",
-      name: "",
-      commentary: "",
-    });
     return (
-      <form onSubmit={sendFormShippingAddress}>
+      <form
+        onSubmit={
+          isBillingAddress ? sendFormBillingAddress : sendFormShippingAddress
+        }
+      >
         <Grid container columnSpacing={5}>
           <Grid item xs={12} lg={6}>
             <TextField
@@ -198,6 +288,14 @@ export const AddressSection = () => {
 
   return (
     <div>
+      {isLoading && (
+        <Backdrop
+          sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+          open={open}
+        >
+          <CircularProgress color="warning" size={60} thickness={3} />
+        </Backdrop>
+      )}
       <p className="pb-10">
         {" "}
         Las siguientes direcciones seran usadas a en el checkout de tus compras.
@@ -209,13 +307,16 @@ export const AddressSection = () => {
               className="px-7 py-4 border "
               initial={{ x: 100, opacity: 0 }}
               animate={{ x: 0, y: 0, opacity: 1 }}
-              exit={{ x: -100, opacity: 0 }}
+              // exit={{ x: -100, opacity: 0 }}
               transition={{ duration: 0.5 }}
             >
               <div className="flex justify-between ">
                 <p>Direcciones de envio</p>
                 <a
-                  onClick={handleSetSendFormShow}
+                  onClick={() => {
+                    setIsBillingAddress(false);
+                    handleSetSendFormShow();
+                  }}
                   className="cursor-pointer underline"
                 >
                   Agregar
@@ -236,13 +337,16 @@ export const AddressSection = () => {
               className="px-7 py-4 border "
               initial={{ x: 100, opacity: 0 }}
               animate={{ x: 0, y: 0, opacity: 1 }}
-              exit={{ x: -100, opacity: 0 }}
+              // exit={{ x: -100, opacity: 0 }}
               transition={{ duration: 0.5 }}
             >
               <div className="flex justify-between ">
                 <p>Direccion de facturación</p>
                 <a
-                  onClick={handleSetSendFormShow}
+                  onClick={() => {
+                    setIsBillingAddress(true);
+                    handleSetSendFormShow();
+                  }}
                   className="cursor-pointer underline"
                 >
                   Agregar
@@ -255,7 +359,7 @@ export const AddressSection = () => {
                   No tienes ninguna direccion agregada.
                 </p>
               ) : (
-                <ShippingAddress></ShippingAddress>
+                <ShippingAddress billing></ShippingAddress>
               )}
             </motion.div>
           </Grid>

@@ -48,7 +48,6 @@ export const UserProvider = ({ children }) => {
   };
 
   const login = async (userData) => {
-    console.log(url);
     try {
       const response = await globalFetch(
         url + "/users/login",
@@ -67,6 +66,34 @@ export const UserProvider = ({ children }) => {
 
         setShipping_addresses(user.shipping_addresses);
         setBilling_address(user.billing_address[0]);
+        return { message: response.message };
+      } else {
+        return {
+          message: response.message,
+          errors: response.errors,
+        };
+      }
+    } catch {
+      return {
+        errors: "Algo salio mal, intente nuevamente",
+      };
+    }
+  };
+
+  const update = async (userData) => {
+    try {
+      const response = await globalFetch(
+        url + "/users/updateOne/basicInfo",
+        "PUT",
+        token,
+        userData
+      );
+      console.log(response);
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        const payload = response.payload;
+
+        setCurrentUser(payload);
         return { message: response.message };
       } else {
         return {
@@ -140,8 +167,6 @@ export const UserProvider = ({ children }) => {
       addressData
     );
 
-    console.log(response);
-
     if (response.statusCode === 200 || response.statusCode === 201) {
       const user = response.payload;
 
@@ -151,6 +176,8 @@ export const UserProvider = ({ children }) => {
 
       setCurrentUser(user);
     }
+
+    return response;
   };
 
   const deleteAddress = async (addressType, addressId) => {
@@ -160,8 +187,6 @@ export const UserProvider = ({ children }) => {
       token,
       null
     );
-
-    console.log(response);
 
     if (response.statusCode === 200 || response.statusCode === 201) {
       const user = response.payload;
@@ -179,6 +204,8 @@ export const UserProvider = ({ children }) => {
 
         setCurrentUser(user);
       }
+
+      return response;
     }
   };
 
@@ -196,7 +223,7 @@ export const UserProvider = ({ children }) => {
     <UserContext.Provider
       value={{
         currentUser,
-
+        update,
         token,
         logout,
         id,

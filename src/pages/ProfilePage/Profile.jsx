@@ -5,7 +5,7 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
-  Button
+  Button,
 } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import ProfileSection from "./ProfileSection.jsx";
@@ -64,8 +64,9 @@ const ProfileList = ({ handleChangePage, pageState }) => {
         <>
           <ListItem
             key={page.index}
-            className={`my-1  ${pageState === page.index ? "text-brown" : "text-black"
-              }`}
+            className={`my-1  ${
+              pageState === page.index ? "text-brown" : "text-black"
+            }`}
           >
             <ListItemButton
               onClick={() => {
@@ -90,9 +91,6 @@ const ProfileList = ({ handleChangePage, pageState }) => {
     </List>
   );
 };
-
-
-
 
 export const Profile = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -140,39 +138,41 @@ export const Profile = () => {
   const transition = { duration: 0.5 };
 
   const gridVariants = {
-    hidden: { scaleY: 0, opacity: 0, transition },
-    visible: { scaleY: 1, opacity: 1, transition },
-    exit: { scaleY: 0, opacity: 0, transition: { ...transition, duration: 0.3 } }
+    hidden: { opacity: 0, transition },
+    visible: { opacity: 1, transition },
   };
 
   const sectionVariants = {
-    hidden: { y: 1000, opacity: 0, transition },
-    visible: { y: 0, opacity: 1, transition },
-    exit: { y: 1000, opacity: 0, transition }
+    hidden: { opacity: 0, transition },
+    visible: { opacity: 1, transition },
   };
 
   const sectionButtonContent = {
     1: {
       title: "Órdenes",
       paragraph: "Revisa el estado de tus órdenes",
-      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/23/15/06/wooden-floor-1853409_1280.jpg')"
+      backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/23/15/06/wooden-floor-1853409_1280.jpg')",
     },
     2: {
       title: "Direcciones",
       paragraph: "Administra tus direcciones de envío y facturación",
-      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/29/01/51/wood-1866654_1280.jpg')"
+      backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/29/01/51/wood-1866654_1280.jpg')",
     },
     3: {
       title: "Datos personales",
       paragraph: "Edita tu contraseña y detalles de cuenta",
-      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/23/15/04/wood-1853403_1280.jpg')"
+      backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/23/15/04/wood-1853403_1280.jpg')",
     },
     4: {
       title: "Favoritos",
       paragraph: "Administra tus productos favoritos",
-      backgroundImage: "url('https://cdn.pixabay.com/photo/2016/11/29/01/54/wood-1866667_1280.jpg')"
-    }
-  }
+      backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/29/01/54/wood-1866667_1280.jpg')",
+    },
+  };
 
   return (
     <div>
@@ -190,8 +190,8 @@ export const Profile = () => {
       <AnimatePresence>
         {!activeSection ? (
           <Grid container columnSpacing={5}>
-            {[1, 2, 3, 4].map((sectionIndex) => (
-              <Grid item xs={6} md={3} key={sectionIndex}>
+            {[1, 2, 3, 4].map((sectionIndex, index) => (
+              <Grid item xs={6} md={3} key={index}>
                 <motion.div
                   variants={gridVariants}
                   initial="hidden"
@@ -200,25 +200,29 @@ export const Profile = () => {
                 >
                   <button
                     onClick={() => setActiveSection(sectionIndex)}
-                    className={`border-2 border-black text-start hover:-translate-y-2 transition shadow-lg ${activeSection === sectionIndex ? 'bg-red-500' : 'bg-white'
-                      }`}
+                    className={`border-2 border-black text-start hover:-translate-y-2 transition shadow-lg ${
+                      activeSection === sectionIndex ? "bg-red-500" : "bg-white"
+                    }`}
                   >
                     <div className="h-[460px]">
                       <h2
                         className="text-4xl mb-6 flex justify-center items-center text-center h-[350px] mx-auto"
                         style={{
-                          backgroundImage: sectionButtonContent[sectionIndex].backgroundImage,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
+                          backgroundImage:
+                            sectionButtonContent[sectionIndex].backgroundImage,
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
                         }}
                       >
-                        {sectionIndex === 3
-                          ? <>
+                        {sectionIndex === 3 ? (
+                          <>
                             {"Datos"}
                             <br />
                             {"Personales"}
                           </>
-                          : sectionButtonContent[sectionIndex].title}
+                        ) : (
+                          sectionButtonContent[sectionIndex].title
+                        )}
                       </h2>
                       <p className="flex justify-center items-center mx-5 text-center">
                         {`${sectionButtonContent[sectionIndex].paragraph}`}
@@ -253,4 +257,3 @@ export const Profile = () => {
 };
 
 export default Profile;
-

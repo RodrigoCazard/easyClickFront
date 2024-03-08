@@ -18,7 +18,7 @@ const isAllFieldsComplete = (data) => {
 };
 
 const isNameValid = (name) => {
-  if (typeof name !== "string" || name.length < 4) {
+  if (typeof name !== "string" || name.length < 5) {
     return false;
   }
 
@@ -26,7 +26,7 @@ const isNameValid = (name) => {
 };
 
 const isFristLastNameValid = (name) => {
-  if (typeof name !== "string" || name.length < 2) {
+  if (typeof name !== "string" || name.length < 3) {
     return false;
   }
 
@@ -34,7 +34,7 @@ const isFristLastNameValid = (name) => {
 };
 
 const isPasswordValid = (name) => {
-  if (typeof name !== "string" || name.length < 6) {
+  if (typeof name !== "string" || name.length < 8) {
     return false;
   }
 
@@ -42,7 +42,7 @@ const isPasswordValid = (name) => {
 };
 
 const isPhoneValid = (phone) => {
-  if (typeof phone !== "string" || phone.length < 8) {
+  if (typeof phone !== "string" || phone.length < 9) {
     return false;
   }
 
@@ -77,7 +77,7 @@ export const validateUserRegistration = (formData, confirm_password) => {
   }
 
   if (!isFristLastNameValid(formData.first_name)) {
-    return "El primer nombre debe tener más de 2 caracteres";
+    return "El  nombre debe tener más de 2 caracteres";
   }
   if (!isFristLastNameValid(formData.last_name)) {
     return "El apellido debe tener más de 2 caracteres";
@@ -88,7 +88,7 @@ export const validateUserRegistration = (formData, confirm_password) => {
   }
 
   if (!isPasswordValid(formData.password)) {
-    return "La contraseña debe tener más de 8 caracteres";
+    return "La contraseña debe tener 8 o más caracteres";
   }
   if (!arePasswordsMatching(formData.password, confirm_password)) {
     return "Las contraseñas no coinciden";
@@ -105,7 +105,7 @@ export const validateUserLogin = (formData) => {
   }
 
   if (!isPasswordValid(formData.password)) {
-    return "La contraseña debe tener más de 8 caracteres";
+    return "La contraseña debe tener 8 o más caracteres";
   }
 
   return null;
@@ -116,11 +116,55 @@ export const validateContactForm = (formData) => {
   }
 
   if (!isNameValid(formData.name)) {
-    return "El nombre debe tener más de 4 caracteres";
+    return "El nombre completo debe tener más de 4 caracteres";
   }
 
   if (!isEmailValid(formData.email)) {
     return "El correo electrónico no es válido";
+  }
+
+  return null; // Si todas las validaciones pasan, devuelve null (sin errores)
+};
+export const validateUserUpdate = (formData) => {
+  if (!isAllFieldsComplete(formData)) {
+    return "Debe completar todos los campos";
+  }
+
+  if (!isFristLastNameValid(formData.first_name)) {
+    return "El nombre debe tener más de 2 caracteres";
+  }
+  if (!isFristLastNameValid(formData.last_name)) {
+    return "El apellido debe tener más de 2 caracteres";
+  }
+
+  if (!isNameValid(formData.display_name)) {
+    return "El nombre a mostrar debe tener más de 4 caracteres";
+  }
+
+  return null; // Si todas las validaciones pasan, devuelve null (sin errores)
+};
+
+export const validateAddress = (formData) => {
+  if (!isAllFieldsComplete(formData)) {
+    return "Debe completar todos los campos";
+  }
+
+  if (!isPhoneValid(formData.phone)) {
+    return "El telefono no es valido";
+  }
+  if (!isNameValid(formData.name)) {
+    return "El nombre debe tener más de 4 caracteres";
+  }
+
+  if (!isNameValid(formData.state)) {
+    return "El departamento debe tener más de 4 caracteres";
+  }
+
+  if (!isNameValid(formData.location)) {
+    return "La localidad debe tener más de 4 caracteres";
+  }
+  if (!isNameValid(formData.address)) {
+    return "La direccion debe tener más de 4 caracteres";
   }
 
   return null; // Si todas las validaciones pasan, devuelve null (sin errores)
