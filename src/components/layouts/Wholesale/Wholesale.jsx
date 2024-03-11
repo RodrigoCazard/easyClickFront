@@ -77,12 +77,14 @@ const Wholesale = () => {
             NEED A CONSULTANT FOR YOUR BUSINESS?
           </h3>{" "}
           <TextField
+            noRequired
             name={"name"}
             placeholder={"Tu nombre"}
             value={wholeSaleContact.name}
             onChange={handleChange}
           ></TextField>
           <TextField
+            noRequired
             name={"email"}
             placeholder={"Tu correo electronico"}
             value={wholeSaleContact.email}

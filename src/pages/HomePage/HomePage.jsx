@@ -23,8 +23,6 @@ const HomePage = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      {/* <Navbar />
-      <Hero /> */}
       <Header></Header>
       <Section content={<Categories />}></Section>
       <Divider />
@@ -36,11 +34,7 @@ const HomePage = () => {
       ></Section>
 
       <Banner />
-      {/* <Section
-        title="destacados"
-        large
-        content={<ItemCarousel />}
-      ></Section>{" "} */}
+
       <Section content={<SubCategories />}></Section>
       <Wholesale />
       <InfinityLogo></InfinityLogo>

@@ -5,8 +5,8 @@ const BasicButton = ({ title, variant, fullWidth, full }) => {
   let buttonClassesStyles = {
     primary:
       "bg-brown text-white hover:border-brown hover:bg-white hover:text-brown font-octarineBold rounded-md",
-    secondary:
-      "border-gray-500 text-gray-500 bg-gray-200 hover:bg-gray-300 hover:text-gray-700 font-octarineBold",
+    invert:
+      "hover:bg-white hover:text-black border-black bg-black text-white font-octarineBold",
     default:
       "border-black text-black hover:bg-black hover:text-white font-octarineBold",
   };
