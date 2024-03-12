@@ -16,8 +16,8 @@ const ProductCounter = () => {
   };
 
   return (
-    <div className="flex ">
-      <div className="flex mr-7 group">
+    <div className="flex flex-wrap md:flex-nowrap gap-5 md:gap-0">
+      <div className="flex mr-7 group ">
         <input
           type="number"
           className="w-16 text-2xl text-center outline-none group-hover:border-black/[0.5]  transition duration-500  border border-r-0 "

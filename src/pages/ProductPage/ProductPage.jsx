@@ -5,6 +5,7 @@ import ProductDetails from "../../components/layouts/ProductDetails/ProductDetai
 import Footer from "../../components/layouts/Footer/Footer";
 import Navbar from "../../components/layouts/Header/Navbar/Navbar";
 import Section from "../../components/layouts/Section/Section";
+import ItemList from "../../components/shared/ItemList/ItemList";
 const links = [{ label: "Productos", url: "#" }];
 
 const ProductPage = () => {
@@ -14,6 +15,12 @@ const ProductPage = () => {
       <BreadCrumb links={links} />
 
       <Section content={<ProductDetails></ProductDetails>} />
+      <Section
+        title={"Relacionados"}
+        subtitle={"Explora mas productos relacionados"}
+        large
+        content={<ItemList></ItemList>}
+      ></Section>
       <Footer></Footer>
     </div>
   );

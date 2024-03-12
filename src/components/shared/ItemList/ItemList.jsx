@@ -140,7 +140,7 @@ const ItemList = () => (
     </Slider>
 
     <div className={`text-center mt-10`}>
-      <BasicButton title={"Más Hogar"}></BasicButton>
+      <BasicButton title={"Más productos"}></BasicButton>
     </div>
   </>
 );

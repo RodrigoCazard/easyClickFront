@@ -5,6 +5,7 @@ import ProductCounter from "./ProductCounter";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import ProductFullSlider from "./ProductFullSlider";
+import Section from "../Section/Section";
 const ProductDetails = () => {
   const [selectedColor, setSelectedColor] = useState("proRed");
   const [selectedSize, setSelectedSize] = useState("G");
@@ -37,7 +38,7 @@ const ProductDetails = () => {
           <h2 className="text-5xl">Detalles del producto</h2>
         </div>
       </div>
-      <Grid container spacing={10}>
+      <Grid container spacing={{ md: 2, lg: 10 }}>
         <Grid item xs={12} md={7}>
           <ProductFullSlider></ProductFullSlider>
         </Grid>
