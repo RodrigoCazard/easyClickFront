@@ -5,6 +5,7 @@ import Section from "../../components/layouts/Section/Section";
 import BreadCrumb from "../../components/shared/BreadCrumb/BreadCrumb";
 import Footer from "../../components/layouts/Footer/Footer.jsx";
 import { motion } from "framer-motion";
+
 import { UserContext } from "../../context/UserContext/UserContext.jsx";
 const links = [{ label: "Perfil", url: "#" }];
 

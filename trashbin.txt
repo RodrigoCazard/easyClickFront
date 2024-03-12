@@ -1,3 +1,781 @@
+md:h-[400px]
+ 
+md:h-[700px]
+ 
+hover:
+ 
+text-lg
+ 
+       className="overflow-scroll"
+ 
+</DialogFooter>
+ 
+    <DialogFooter>
+          <Button
+            variant="text"
+            color="red"
+            onClick={handleOpen}
+            className="mr-1"
+          >
+            <span>Cancel</span>
+          </Button>
+          <Button variant="gradient" color="green" onClick={handleOpen}>
+            <span>Confirm</span>
+          </Button>
+ 
+    <DialogFooter>
+ 
+ <Button
+            variant="text"
+            color="red"
+            onClick={handleOpen}
+            className="mr-1"
+          >
+            <span>Cancel</span>
+          </Button>
+ 
+`
+ 
+nav1
+ 
+ asNavFor={nav2}
+ 
+item xs={12} sm={8.5}
+ 
+container
+ 
+ <Grid item xs={3.5} className="hidden md:block">
+        <Slider
+          asNavFor={nav1}
+          ref={(slider) => (sliderRef2 = slider)}
+          slidesToShow={3}
+          swipeToSlide={true}
+          focusOnSelect={true}
+          vertical
+          arrows={false}
+        >
+          <img src={Img} alt="" className="h-[233px] object-cover" />
+
+          <img src={Img} alt="" className="h-[233px]   object-cover" />
+
+          <img src={Img} alt="" className=" h-[233px] object-cover" />
+
+          <img src={Img} alt="" className="h-[233px]  object-cover" />
+        </Slider>
+        <div style={{ textAlign: "center" }} className="relative">
+          <button
+            className="button absolute bottom-0 right-0 text-white bg-black/[0.7] hover:bg-black w-[48%] h-10"
+            onClick={previous}
+          >
+            <KeyboardArrowUpIcon fontSize="large" />
+          </button>
+          <button
+            className="button absolute bottom-0 left-0 text-white bg-black/[0.7] hover:bg-black w-[48%] h-10"
+            onClick={next}
+          >
+            <KeyboardArrowDownIcon fontSize="large" />
+          </button>
+        </div>
+      </Grid>
+ 
+{ variant }
+ 
+{variant ?  : } 
+ 
+  )}
+ 
+        {variant && {}}
+ 
+   </Dialog>
+ 
+  <Dialog open={open} handler={handleOpen}>
+        <DialogHeader>Its a simple dialog.</DialogHeader>
+        <DialogBody>
+          The key to more success is to have a lot of pillows. Put it this way,
+          it took me twenty five years to get these plants, twenty five years of
+          blood sweat and tears, and I&apos;m never giving up, I&apos;m just
+          getting started. I&apos;m up to something. Fan luv.
+        </DialogBody>
+ 
+ , 
+ 
+Button
+ 
+Dialog,
+ 
+{"xl"}
+ 
+      </DialogFooter>
+ 
+  <DialogHeader>Its a simple dialog.</DialogHeader>
+        <DialogBody>
+          The key to more success is to have a lot of pillows. Put it this way,
+          it took me twenty five years to get these plants, twenty five years of
+          blood sweat and tears, and I&apos;m never giving up, I&apos;m just
+          getting started. I&apos;m up to something. Fan luv.
+        </DialogBody>
+        <DialogFooter>
+ 
+z-10
+ 
+   href="single-product.html"
+ 
+  <Button variant="gradient" color="green" onClick={handleOpen}>
+            <span>Confirm</span>
+          </Button>
+ 
+    </DialogFooter>
+ 
+  <DialogFooter>
+ 
+ to={"/producto"}
+ 
+hover:bg-black
+ 
+   to={"/producto"}
+ 
+React.
+ 
+/mamut-ymago-4-scaled.jpg
+ 
+  <Link to={"/producto"}></Link>
+ 
+Link
+ 
+   to={"/producto"}
+ 
+ref="single-product.html"
+ 
+    // exit={{ x: -100, opacity: 0 }}
+ 
+initial={{ x: 100, opacity: 0 }}
+animate={{ x: 0, y: 0, opacity: 1 }}
+// exit={{ x: -100, opacity: 0 }}
+transition={{ duration: 0.5 }}
+ 
+lassName="overflow-hidden"
+ 
+className="overflow-hidden"
+initial={{ opacity: 0 }}
+animate={{ opacity: 1 }}
+transition={{ duration: 0.5 }}
+ 
+  // Obtener el componente correspondiente al botón seleccionado
+ 
+ {/* Renderizar el componente seleccionado */}
+ 
+border-b-2
+ 
+lassName="text-greyLetter"
+ 
+className="text-greyLetter
+ 
+w-40
+ 
+w-40
+ 
+w-40
+ 
+0
+ 
+hola
+ 
+className=""
+ 
+ProductInfo
+ 
+<Section content={
+ 
+}></Section>
+ 
+    title={"Relacionados"}
+        subtitle={"Explora mas productos relacionados"}
+        large
+ 
+  const next2 = () => {
+    sliderRef2.slickNext();
+  };
+  const previous2 = () => {
+    sliderRef2.slickPrev();
+  };
+ 
+ infinite={false}
+ 
+infinite={false}
+ 
+ overflow-hidden
+ 
+</ArrowUpwardIcon>>
+ 
+overflow-hidden
+ 
+  let sliderRef = useRef(null);
+ 
+  {...firstSettings}
+ 
+  const firstSettings = {
+    arrows: false,
+    nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />,
+  };
+ 
+  function SampleNextArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <div
+        className={className}
+        style={{
+          position: "absolute",
+          background: "red",
+          bottom: "-50px",
+        }} // Modificar bottom a un valor adecuado
+        onClick={onClick}
+      />
+    );
+  }
+
+  function SamplePrevArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <div
+        className={className}
+        style={{
+          display: "block",
+          background: "black",
+          bottom: "-50px",
+        }} // Modificar bottom a un valor adecuado
+        onClick={onClick}
+      />
+    );
+  }
+
+ 
+enterMode: true,
+ 
+    <Section></Section>
+ 
+  className="relative"
+ 
+ "bg-black"
+ 
+display: "block", background: "red" 
+ 
+import React, { Component } from "react";
+import Slider from "react-slick";
+ 
+  dots: true,
+    infinite: true,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+ 
+prevArrow={<SampleNextArrow />}
+          nextArrow={<SamplePrevArrow />}
+ 
+     nextArrow:,
+          prevArrow: 
+ 
+arrow-down
+ 
+slick-arrow slick-next
+ 
+
+  const firstSettings = {
+  
+    
+   
+   
+  };
+ 
+ speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    vertical: true,
+    verticalSwiping: true,
+    arrows: true,
+ 
+infinite: true,
+ 
+  dots: true,
+ 
+verticalSwiping={true}
+ 
+ arrows={true}
+ 
+33
+ 
+     spacing={{ md: 2, lg: 10 }}
+ 
+   spacing={4}
+ 
+0
+ 
+233
+ 
+className=""
+ 
+.333333333
+ 
+1/3
+ 
+h-26 
+ 
+h-26 
+ 
+h-26
+ 
+h-96 
+ 
+h-26
+ 
+   </div>
+ 
+  </div>
+          <div>
+ 
+   <div>
+ 
+    </div>
+ 
+ <div>
+ 
+   </div>
+          <div>
+ 
+h-1/3 
+ 
+h-1/3
+ 
+h-1/3
+ 
+h-1/3 
+ 
+    </div>
+ 
+  </div>
+          <div>
+ 
+  </div>
+          <div>
+ 
+       <div>
+ 
+      <div>
+ 
+      </div>
+ 
+w-full 
+ 
+w-full
+ 
+w-full
+ 
+w-full
+ 
+   <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+ 
+className=""
+ 
+w-full h-full overflow-hidden
+ 
+   </div>
+ 
+ <div className="w-full h-full  ">
+ 
+h-fit overflow-hidden
+ 
+   <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+          <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+          <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+ 
+       <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+          <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+          <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+ 
+  <div>
+ 
+     <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+          <div>
+            <img
+              src="https://source.unsplash.com/random"
+              alt=""
+              className="w-full h-full  object-cover"
+            />
+          </div>
+ 
+</h3>
+ 
+    <div>
+            <h3>5</h3>
+          </div>
+          <div>
+            <h3>6</h3>
+          </div>
+ 
+ <h4>Second Slider</h4>
+ 
+      <h2>Slider Syncing (AsNavFor)</h2>
+      <h4>First Slider</h4>
+ 
+className=""
+ 
+   {/* <Section
+        title="destacados"
+        large
+        content={<ItemCarousel />}
+      ></Section>{" "} */}
+ 
+transition duration-500
+ 
+' 
+ 
+-4
+ 
+ext-xl
+ 
+text-xl
+ 
+text-3xl
+ 
+ext-xl
+ 
+readOnly
+ 
+  value={quantity}
+ 
+-none
+ 
+lex
+ 
+   onClick={increment}
+ 
+ onClick={decrement}
+ 
+nClick={addToCart}
+ 
+    <div type="number" className="  border  w-fit h-4">
+        +
+      </div>
+      <div type="number" className="  border  w-fit h-4">
+        -
+      </div>
+ 
+px-5 py-2
+ 
+px-5 py-2
+ 
+h-max pr-5 mr-4 text-center inline outline-none border p-2
+ 
+text-center
+ 
+ inline
+ 
+  value={counter}
+ 
+ull
+ 
+inline 
+ 
+w-10
+ 
+P
+ 
+lex 
+ 
+   {" "}
+ 
+ Contador
+ 
+border-gray-500 text-gray-500 bg-gray-200 hover:bg-gray-300 hover:text-gray-700
+ 
+ullWidth
+ 
+Contador
+ 
+${
+                        selectedColor === color.name
+                          ? "border-2 border-black"
+                          : ""
+                      }
+ 
+${
+                        selectedColor === color.name
+                          ? "border-2 border-black"
+                          : ""
+                      }`
+ 
+${
+                        selectedColor === color.name
+                          ? "border-2 border-black"
+                          : ""
+                      }`}
+ 
+    <p>Medidas</p>
+ 
+   <p>Medidas</p>
+ 
+  <div className="mb-2 flex">
+ 
+      </div>
+ 
+  {/* <Navbar />
+      <Hero /> */}
+ 
+className="overlfow-hidden"
+ 
+8
+ 
+import { ColorPicker } from "./ColorPicker";
+
+ 
+import React from "react";
+
+export const ColorPicker = () => {
+  return (
+  
+  );
+};
+
+ 
+  <ColorPicker></ColorPicker>
+ 
+7
+ 
+  <p>Color</p>
+ 
+5
+ 
+1
+ 
+Colores
+ 
+className=""
+ 
+ap-10
+ 
+flex-row flex 
+ 
+justify-between
+ 
+.5
+ 
+<p className="text-greyLetter text-base mt-1">Gestiona tu perfil</p>
+ 
+  <button
+          className="flex items-center  border-black p-2 "
+          onClick={logout}
+        >
+          <PowerSettingsNewOutlinedIcon />
+          <p className="ml-3">Cerrar sesión</p>
+        </button>
+ 
+ProductDetails
+ 
+   <div className="mb-24 flex flex-wrap gap-8 justify-center md:justify-between  items-center">
+        <div>
+          <h2 className="text-5xl">Bienvenido,</h2>
+          <p className="text-greyLetter text-base mt-1">Gestiona tu perfil</p>
+        </div>
+      </div>
+ 
+    <button
+          className="flex items-center  border-black p-2 "
+    
+        >
+          <PowerSettingsNewOutlinedIcon />
+          <p className="ml-3">Cerrar sesión</p>
+        </button>
+ 
+      onClick={logout}
+ 
+<button
+          className="flex items-center  border-black p-2 "
+          onClick={logout}
+        >
+          <PowerSettingsNewOutlinedIcon />
+          <p className="ml-3">Cerrar sesión</p>
+        </button>
+ 
+
+import ProductList from "./ProductList";
+ 
+/:idProd
+ 
+={}
+ 
+ <p className="">
+ 
+</p>
+ 
+ <BackButton
+ 
+{ where = "top-right" }
+ 
+   <ArrowBackOutlinedIcon />
+              Back
+ 
+import { ListItemPrefix } from "@material-tailwind/react";
+ 
+ Divider,
+ 
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Button,
+ 
+<p className="ml-3">Cerrar sesión</p>
+ 
+6
+ 
+d
+ 
+g
+ 
+mx-5
+ 
+ items-center 
+ 
+ustify-center
+ 
+justify-center 
+ 
+text-center
+ 
+ text-center
+ 
+ h-[350px]
+ 
+ backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/23/15/06/wooden-floor-1853409_1280.jpg')",
+ 
+ backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/29/01/51/wood-1866654_1280.jpg')",
+ 
+    backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/29/01/54/wood-1866667_1280.jpg')",
+ 
+  backgroundImage:
+        "url('https://cdn.pixabay.com/photo/2016/11/23/15/04/wood-1853403_1280.jpg')",
+ 
+  exit="exit"
+ 
+    exit: { opacity: 0, transition },
+ 
+ exit: {
+      opacity: 0,
+      transition: { ...transition, duration: 0.3 },
+    },
+ 
+ scaleY: 0,
+ 
+ 0,
+ 
+scaleY:
+ 
+scaleY: 1,
+ 
+y: 1000,
+ 
+ y: 0,
+ 
+y: 1000
+ 
+   hidden: { y: 1000, opacity: 0, transition },
+    visible: { y: 0, opacity: 1, transition },
+    exit: { y: 1000, opacity: 0, transition },
+ 
+     console.log(res);
+ 
+  toast.success("prueba");
+      console.log("prueba 2");
+ 
+      console.log(res);
+ 
+ console.log(response);
+
+ 
+   console.log(response);
+ 
+billing_addresses
+ 
+[selectedAddress]
+ 
+"billing",
+ 
+_address
+ 
+  const deleteBillingAddress = (id) => {
+    deleteAddress("billing_address", id);
+  };
+ 
+billingAdress
+ 
+[selectedAddress]
+ 
+de 8
+ 
+shipping_addresses
+ 
+() => {
+ 
+  state: "",
+  location: "",
+  address: "",
+
+
+  commentary: "",
+ 
+  phone: "",
+ 
+  name: "",
+ 
   <>
  
 </>

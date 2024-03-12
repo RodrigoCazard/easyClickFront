@@ -8,7 +8,23 @@ import { useEffect, useState } from "react";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { Link } from "react-router-dom";
+import {
+  Button,
+  Dialog,
+  DialogHeader,
+  DialogBody,
+  DialogFooter,
+} from "@material-tailwind/react";
+import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 const ItemCard = ({ product }) => {
+  const [open, setOpen] = useState(false);
+
+  const handleOpen = () => {
+    console.log("hola");
+    setOpen(!open);
+  };
+
   return (
     <div
       data-aos="fade-zoom-in"
@@ -16,8 +32,26 @@ const ItemCard = ({ product }) => {
       data-aos-offset="400"
       className="group"
     >
+      <Dialog
+        open={open}
+        size="lg"
+        handler={handleOpen}
+        className="rounded-none"
+      >
+        <DialogBody className="h-[30rem] overflow-y-scroll relative ">
+          <ProductDetails variant={true}></ProductDetails>
+          <div
+            className="absolute top-2 right-2  cursor-pointer text-black text-lg"
+            onClick={handleOpen}
+          >
+            Cerrar
+          </div>
+        </DialogBody>
+      </Dialog>
+
       <div className="  relative mb-6 h-96 overflow-hidden group ml-5">
-        <a
+        <Link
+          to={"/producto"}
           href="single-product.html"
           className=" w-full h-full overflow-hidden"
         >
@@ -33,10 +67,13 @@ const ItemCard = ({ product }) => {
               group-hover:opacity-100
             `}
           />
-        </a>
-        <div className="absolute inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 cursor-pointer">
+        </Link>
+        <div className="absolute  inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 cursor-pointer">
           <div className="absolute -top-5 pt-5 flex flex-col justify-end items-end w-full px-4 ">
-            <button className="bg-white p-2 rounded-full flex mb-2 transition-transform transition-opacity duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg">
+            <button
+              onClick={handleOpen}
+              className="bg-white z-10 p-2 rounded-full flex mb-2 transition-all duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg"
+            >
               <ZoomInIcon
                 fontSize="small"
                 style={{
@@ -55,6 +92,7 @@ const ItemCard = ({ product }) => {
               />
             </button>
           </div>
+
           <button className="border-black text-white bg-black duration-500 ease-in-out outline-none border-2 px-6 py-3 text-sm absolute bottom-0 transition-all transform translate-y-full group-hover:translate-y-0 w-full font-octarineBold opacity-0 group-hover:opacity-100">
             <p>
               <ShoppingCartOutlinedIcon
@@ -67,6 +105,9 @@ const ItemCard = ({ product }) => {
               Agregar al carrito
             </p>
           </button>
+          <Link to={"/producto"} className="h-full w-full">
+            {" "}
+          </Link>
         </div>
       </div>
       <div className="text-center pb-16">

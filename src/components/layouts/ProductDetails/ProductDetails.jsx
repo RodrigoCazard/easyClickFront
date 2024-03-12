@@ -6,7 +6,8 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import ProductFullSlider from "./ProductFullSlider";
 import Section from "../Section/Section";
-const ProductDetails = () => {
+import { Link } from "react-router-dom";
+const ProductDetails = ({ variant }) => {
   const [selectedColor, setSelectedColor] = useState("proRed");
   const [selectedSize, setSelectedSize] = useState("G");
 
@@ -33,31 +34,53 @@ const ProductDetails = () => {
 
   return (
     <div>
-      <div className="mb-24 flex flex-wrap gap-8 justify-center md:justify-between  items-center">
-        <div>
-          <h2 className="text-5xl">Detalles del producto</h2>
+      {!variant && (
+        <div className="mb-24 flex flex-wrap  gap-8 justify-center md:justify-between  items-center ">
+          <div>
+            <h2 className="text-5xl ">Detalles del producto</h2>
+          </div>
         </div>
-      </div>
-      <Grid container spacing={{ md: 2, lg: 10 }}>
-        <Grid item xs={12} md={7}>
-          <ProductFullSlider></ProductFullSlider>
+      )}
+
+      <Grid container spacing={!variant ? { md: 2, lg: 10 } : { md: 2 }}>
+        <Grid item xs={12} md={!variant ? 7 : 5.5}>
+          <ProductFullSlider variant={variant}></ProductFullSlider>
         </Grid>
-        <Grid item xs={12} md={5}>
-          <div className="flex-col flex gap-14 px-5 py-2">
+        <Grid item xs={12} md={!variant ? 5 : 6.5}>
+          <div
+            className={`flex-col flex ${
+              !variant ? "gap-14" : "gap-4"
+            }  px-5 py-2`}
+          >
             <div>
               <div className="flex justify-between mb-2 flex-wrap gap-2">
-                <h2 className="text-2xl">Nombre del producto</h2>
-                <Rating value={4} readonly />
+                <Link
+                  to={"/producto"}
+                  className="text-2xl hover:text-brown  text-black cursor-pointer"
+                >
+                  Nombre del producto
+                </Link>
+                {!variant && <Rating value={4} readonly />}
               </div>
-              <div className="flex justify-between text-greyLetter text-lg">
+              <div
+                className={`flex justify-between text-greyLetter ${
+                  !variant ? "text-lg" : "text-base"
+                } `}
+              >
                 <p className="">$500</p>
-                <p>
-                  {" "}
-                  <span className="text-black mr-1">SKU:</span>123122
-                </p>
+                {!variant && (
+                  <p>
+                    {" "}
+                    <span className="text-black mr-1">SKU:</span>123122
+                  </p>
+                )}
               </div>
             </div>
-            <p className="text-greyLetter text-lg">
+            <p
+              className={`text-greyLetter  ${
+                !variant ? "text-lg" : "text-base"
+              } `}
+            >
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam
               nisi, culpa minus quidem asperiores delectus provident corporis
               autem dolores. Laudantium fuga sint iure.
@@ -115,14 +138,14 @@ const ProductDetails = () => {
                 <ProductCounter></ProductCounter>
               </p>
               <div className="flex gap-5 text-base text-greyLetter">
-                <div className="cursor-pointer transition duration-500 hover:text-black">
+                <div className="cursor-pointer transition duration-500 hover:text-brown">
                   {" "}
                   <div className="inline mr-2">
                     <FavoriteBorderIcon fontSize={"small"}></FavoriteBorderIcon>
                   </div>
                   Agregar a favoritos
                 </div>
-                <div className="cursor-pointer transition duration-500 hover:text-black">
+                <div className="cursor-pointer transition duration-500 hover:text-brown">
                   <div className="inline mr-2">
                     <CompareArrowsIcon fontSize={"small"}></CompareArrowsIcon>{" "}
                   </div>
@@ -131,7 +154,7 @@ const ProductDetails = () => {
               </div>
             </div>
             <p className="text-sm">
-              Categoria: <span className="text-greyLetter">Mascotas</span>{" "}
+              Categoria: <span className="text-brown">Mascotas</span>{" "}
             </p>
           </div>
         </Grid>
