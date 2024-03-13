@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import Section from "../Section/Section";
 import { motion } from "framer-motion";
+
+
 // Componentes a renderizar según el botón seleccionado
 const DescripcionComponent = () => (
   <motion.div
@@ -62,11 +64,10 @@ export const ProductInfo = () => {
         {buttons.map((button) => (
           <button
             key={button.id}
-            className={`h-24 px-10 border-b-[3px] transition duration-500 ${
-              selectedButton === button.id
-                ? " border-black "
-                : "border-transparent "
-            }`}
+            className={`h-24 px-10 border-b-[3px] transition duration-500 ${selectedButton === button.id
+              ? " border-black "
+              : "border-transparent "
+              }`}
             onClick={() => handleButtonClick(button.id)}
           >
             {button.label}

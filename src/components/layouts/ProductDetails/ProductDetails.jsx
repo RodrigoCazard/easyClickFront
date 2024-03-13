@@ -35,11 +35,14 @@ const ProductDetails = ({ variant }) => {
   return (
     <div>
       {!variant && (
-        <div className="mb-24 flex flex-wrap  gap-8 justify-center md:justify-between  items-center ">
-          <div>
-            <h2 className="text-5xl ">Detalles del producto</h2>
+        <>
+          <div className="mb-16 flex flex-wrap  gap-8 justify-center md:justify-between  items-center outline-none py-2 pb-12 pt-12 border-b-2 border-t-2 border-gray-200
+        ">
+            <div>
+              <h2 className="text-5xl ">Detalles del producto</h2>
+            </div>
           </div>
-        </div>
+        </>
       )}
 
       <Grid container spacing={!variant ? { md: 2, lg: 10 } : { md: 2 }}>
@@ -48,9 +51,8 @@ const ProductDetails = ({ variant }) => {
         </Grid>
         <Grid item xs={12} md={!variant ? 5 : 6.5}>
           <div
-            className={`flex-col flex ${
-              !variant ? "gap-14" : "gap-4"
-            }  px-5 py-2`}
+            className={`flex-col flex ${!variant ? "gap-14" : "gap-4"
+              }  px-5 py-2`}
           >
             <div>
               <div className="flex justify-between mb-2 flex-wrap gap-2">
@@ -63,9 +65,8 @@ const ProductDetails = ({ variant }) => {
                 {!variant && <Rating value={4} readonly />}
               </div>
               <div
-                className={`flex justify-between text-greyLetter ${
-                  !variant ? "text-lg" : "text-base"
-                } `}
+                className={`flex justify-between text-greyLetter ${!variant ? "text-lg" : "text-base"
+                  } `}
               >
                 <p className="">$500</p>
                 {!variant && (
@@ -77,9 +78,8 @@ const ProductDetails = ({ variant }) => {
               </div>
             </div>
             <p
-              className={`text-greyLetter  ${
-                !variant ? "text-lg" : "text-base"
-              } `}
+              className={`text-greyLetter  ${!variant ? "text-lg" : "text-base"
+                } `}
             >
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam
               nisi, culpa minus quidem asperiores delectus provident corporis
@@ -120,11 +120,10 @@ const ProductDetails = ({ variant }) => {
                   {sizes.map((size) => (
                     <div
                       key={size.name}
-                      className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${
-                        selectedSize === size.name
-                          ? "border-black/[0.5] text-black"
-                          : "text-greyLetter"
-                      }`}
+                      className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${selectedSize === size.name
+                        ? "border-black/[0.5] text-black"
+                        : "text-greyLetter"
+                        }`}
                       onClick={() => handleSizeClick(size.name)}
                     >
                       {size.name}

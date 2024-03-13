@@ -10,6 +10,8 @@ import { ProductInfo } from "../../components/layouts/ProductDetails/ProductInfo
 const links = [{ label: "Productos", url: "#" }];
 import { motion } from "framer-motion";
 
+import { Divider } from "@mui/material";
+
 const ProductPage = () => {
   return (
     <motion.div
@@ -21,7 +23,18 @@ const ProductPage = () => {
       <Navbar variant={"perfil"} />
       <BreadCrumb links={links} />
 
-      <Section content={<ProductDetails></ProductDetails>} />
+
+      <Section content={
+        <>
+          <ProductDetails>
+
+          </ProductDetails>
+
+        </>
+      } />
+
+
+
       <ProductInfo></ProductInfo>
       <Section
         title={"Relacionados"}

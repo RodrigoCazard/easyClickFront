@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 
+import img1 from '../../../../../public/assets/imgs/mamut-ymago-3-scaled.jpg'
+import img2 from '../../../../../public/assets/imgs/mamut-ymago-2-scaled.jpg'
+
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { Badge } from "@mui/material";
 import BasicButton from "../../../core/Button/BasicButton";
@@ -7,27 +10,27 @@ const CartDrawer = () => {
   const products = [
     {
       id: 1,
-      name: "Throwback Hip Bag",
+      name: "Mueble de ejemplo 1",
       href: "#",
-      color: "Salmon",
-      price: "$90.00",
-      quantity: 1,
+      color: "Madera natural",
+      price: 1590.00,
+      quantity: 2,
       imageSrc:
-        "https://tailwindui.com/img/ecommerce-images/shopping-cart-page-04-product-01.jpg",
+        `${img1}`,
       imageAlt:
-        "Salmon orange fabric pouch with match zipper, gray zipper pull, and adjustable hip belt.",
+        "Mueble de ejemplo 1",
     },
     {
       id: 2,
-      name: "Medium Stuff Satchel",
+      name: "Mueble de ejemplo 2",
       href: "#",
-      color: "Blue",
-      price: "$32.00",
+      color: "Madera natural",
+      price: 1289.99,
       quantity: 1,
       imageSrc:
-        "https://tailwindui.com/img/ecommerce-images/shopping-cart-page-04-product-02.jpg",
+        `${img2}`,
       imageAlt:
-        "Front of satchel with blue canvas body, black straps and handle, drawstring top, and front zipper pouch.",
+        "Mueble de ejemplo 2",
     },
     // More products...
   ];
@@ -75,9 +78,8 @@ const CartDrawer = () => {
         ></div>
       )}
       <div
-        className={`fixed top-0 right-0  lg:w-[30%] md:w-[40%] sm:w-[60%] w-[80%] h-screen  bg-white z-20 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0  lg:w-[30%] md:w-[40%] sm:w-[60%] w-[80%] h-screen  bg-white z-20 transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
           <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
@@ -115,7 +117,8 @@ const CartDrawer = () => {
                             <h3>
                               <a href={product.href}>{product.name}</a>
                             </h3>
-                            <p className="ml-4">{product.price}</p>
+                            <p className="ml-4">{(product.price * product.quantity).toFixed(2)}</p>
+
                           </div>
                           <p className="mt-1 text-sm text-gray-500">
                             {product.color}
@@ -146,10 +149,10 @@ const CartDrawer = () => {
           <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
             <div className="flex justify-between font-medium text-gray-900">
               <p>Subtotal</p>
-              <p>$262.00</p>
+              <p>$4469.99</p>
             </div>
             <p className="mt-0.5 text-sm text-gray-500">
-              Envio y IVA calculado en el checkout.
+              Envio calculado en el checkout.
             </p>
             <div className="mt-6 w-full">
               <BasicButton title={"Checkout"} fullWidth />

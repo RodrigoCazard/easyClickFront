@@ -72,9 +72,9 @@ const Wholesale = () => {
           </Backdrop>
         )}
         <div className="w-[650px] bg-white text-black border-2   py-16 px-5 sm:px-12 md:px-24 rounded-sm ">
-          <h4 className="text-lg  text-brown">REQUEST A CALL BACK</h4>
+          <h4 className="text-lg  text-brown">REALIZA TU CONSULTA</h4>
           <h3 className="mb-8 text-3xl mt-4 ">
-            NEED A CONSULTANT FOR YOUR BUSINESS?
+            ¿NECESITÁS CONSULTAR POR VENTAS AL POR MAYOR?
           </h3>{" "}
           <TextField
             noRequired
@@ -106,8 +106,7 @@ const Wholesale = () => {
             />
           </div>
           <p className="mt-8 text-sm text-greyLetter">
-            We are committed to protecting your privacy. We will never collect
-            information about you without your explicit consent.
+            Nos pondremos en contancto contigo a la brevedad.
           </p>
         </div>
       </div>
