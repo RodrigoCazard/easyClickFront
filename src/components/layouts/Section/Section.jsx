@@ -13,7 +13,7 @@ const Section = ({
   return (
     <>
       {large ? (
-        <section className="py-16 md:py-28 px-7">
+        <section className="py-16 md:py-20 px-28">
           <div className="text-center mb-20 ">
             <p className="text-xl uppercase text-brownHover pb-1">{title}</p>
             <p className="text-4xl font-bold pb-2">{subtitle}</p>
@@ -22,7 +22,7 @@ const Section = ({
         </section>
       ) : (
         <div className={`bg-${backgroundColor}`}>
-          <section className="mx-auto container py-16 md:py-28 lg:px-0 px-5 ">
+          <section className="mx-auto container py-16 md:py-20 lg:px-0 px-5 ">
             {title && (
               <div className="text-center mb-20">
                 <p className="text-xl uppercase text-brownHover pb-1 ">

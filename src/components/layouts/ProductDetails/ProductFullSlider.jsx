@@ -7,7 +7,7 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
-function ProductFullSlider({ variant }) {
+function ProductFullSlider({ variant, imgs }) {
   const [nav1, setNav1] = useState(null);
   const [nav2, setNav2] = useState(null);
   let sliderRef1 = useRef(null);
@@ -28,13 +28,11 @@ function ProductFullSlider({ variant }) {
   return (
     <Grid
       container
-      className={`slider-container h-[400px] ${
-        !variant ? "md:h-[700px]" : "md:h-[400px]"
-      }  mb-10 lg:mb-0`}
+      className={`slider-container   mb-10 lg:mb-0`}
       spacing={{ sm: 2, md: 2, lg: 4 }}
     >
       {!variant && (
-        <Grid item xs={3.5} className="hidden md:block">
+        <Grid item xs={3.5} className="hidden md:block ">
           <Slider
             asNavFor={nav1}
             ref={(slider) => (sliderRef2 = slider)}
@@ -44,13 +42,11 @@ function ProductFullSlider({ variant }) {
             vertical
             arrows={false}
           >
-            <img src={Img} alt="" className="h-[233px] object-cover" />
-
-            <img src={Img} alt="" className="h-[233px]   object-cover" />
-
-            <img src={Img} alt="" className=" h-[233px] object-cover" />
-
-            <img src={Img} alt="" className="h-[233px]  object-cover" />
+            {imgs.map((img) => (
+              <div key={img}>
+                <img src={img} alt="" className="h-[233px] object-cover" />
+              </div>
+            ))}
           </Slider>
           <div style={{ textAlign: "center" }} className="relative">
             <button
@@ -75,36 +71,17 @@ function ProductFullSlider({ variant }) {
           asNavFor={!variant ? nav2 : nav1}
           ref={(slider) => (sliderRef1 = slider)}
         >
-          <img
-            src={Img}
-            alt=""
-            className={`h-[400px]   ${
-              !variant ? "md:h-[700px]" : ""
-            }  object-cover`}
-          />
-
-          <img
-            src={Img}
-            alt=""
-            className={`h-[400px]   ${
-              !variant ? "md:h-[700px]" : ""
-            }  object-cover`}
-          />
-
-          <img
-            src={Img}
-            alt=""
-            className={`h-[400px]   ${
-              !variant ? "md:h-[700px]" : ""
-            }  object-cover`}
-          />
-          <img
-            src={Img}
-            alt=""
-            className={`h-[400px]   ${
-              !variant ? "md:h-[700px]" : ""
-            }  object-cover`}
-          />
+          {imgs.map((img) => (
+            <div key={img}>
+              <img
+                src={img}
+                alt=""
+                className={`h-[450px]   ${
+                  !variant ? "md:h-[725px]" : ""
+                }  object-cover`}
+              />
+            </div>
+          ))}
         </Slider>
         <div style={{ textAlign: "center" }} className="relative">
           <button

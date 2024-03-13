@@ -22,6 +22,7 @@ function App() {
         <ScrollToTop />
         <AnimatePresence mode="wait">
           <AppRoutes />
+
           <ToastContainer
             className={"w-fit text-base md:text-base"}
             position="bottom-left"

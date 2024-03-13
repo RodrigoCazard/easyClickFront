@@ -5,6 +5,7 @@ import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlin
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import { useEffect, useState } from "react";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -38,13 +39,13 @@ const ItemCard = ({ product }) => {
         handler={handleOpen}
         className="rounded-none"
       >
-        <DialogBody className="h-[30rem] overflow-y-scroll relative ">
+        <DialogBody className="h-[482px] overflow-y-scroll relative ">
           <ProductDetails variant={true}></ProductDetails>
           <div
-            className="absolute top-2 right-2  cursor-pointer text-black text-lg"
+            className="absolute top-0 left-0 w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg"
             onClick={handleOpen}
           >
-            Cerrar
+            <CloseRoundedIcon />
           </div>
         </DialogBody>
       </Dialog>
