@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const BasicButton = ({ title, variant, fullWidth, full }) => {
+const BasicButton = ({ title, variant, fullWidth, full, small }) => {
   let buttonClassesStyles = {
     primary:
       "bg-brown text-white hover:border-brown hover:bg-white hover:text-brown font-octarineBold rounded-md",
@@ -15,7 +15,9 @@ const BasicButton = ({ title, variant, fullWidth, full }) => {
     <button
       className={`${fullWidth && "w-full"} ${
         variant ? buttonClassesStyles[variant] : buttonClassesStyles.default
-      } transition duration-300 ease-in-out outline-none border-2 px-6 py-2`}
+      } transition duration-300 ease-in-out outline-none border-2 ${
+        small ? "text-sm px-3 py-1" : "px-6 py-2"
+      } `}
     >
       {title}
     </button>
@@ -26,7 +28,9 @@ const BasicButton = ({ title, variant, fullWidth, full }) => {
           !variant
             ? "border-black text-gray-800 hover:bg-black hover:text-white font-octarineBold"
             : "border-white text-white hover:white hover:bg-white hover:text-black font-octarineBold"
-        } transition duration-300 ease-in-out outline-none border-2 px-6 py-2 `}
+        } transition duration-300 ease-in-out outline-none border-2  ${
+          small ? "text-sm px-3 py-1" : "px-6 py-2"
+        } `}
       >
         {title}
       </button>

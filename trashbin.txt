@@ -1,3 +1,252 @@
+    setSelectedColor();
+ 
+    handleColorClick()
+ 
+current.
+ 
+    console.l
+ 
+ });
+ 
+      imageIndexes.forEach((index) => {
+ 
+    console.log(imageIndexes);
+ 
+ });
+ 
+      imageIndexes.forEach((index) => {
+ 
+    if (imageIndexes.length > 0) {
+ 
+nav1 && 
+ 
+   if (nav1 && imageIndexes.length > 0) {
+ 
+nav1,
+ 
+sliderRef1,
+ 
+hola", 
+ 
+console.log(selectedImages);
+ 
+if (nav1 && imageIndexes.length > 0) {
+      imageIndexes.forEach((index) => {
+        sliderRef1.current.slickGoTo(2);
+      });
+    }
+ 
+      // Mueve el slider a los imageIndexes cuando cambie
+ 
+      // Si utilizas sliderRef1 como referencia del slider principal
+ 
+    // Si utilizas sliderRef2 como referencia del slider de miniaturas
+      // imageIndexes.forEach((index) => sliderRef2.slickGoTo(index));
+ 
+  div
+ 
+availableColors && console.log(availableColors);
+ 
+ console.log(res.payload.sizes[0].variants[0].color);
+ 
+.size.variants
+ 
+[0].color
+ 
+, hex: colorHex }
+ 
+{ name:
+ 
+, colorHex
+ 
+
+  const colors = [
+
+  ];
+ 
+  useEffect(()=>{
+    colors=
+  },[selectedSize])
+ 
+[0]
+ 
+[0]
+ 
+[0]
+ 
+""
+ 
+  // const colors = [
+  //   { name: "proRed", bg: "bg-proRed" },
+  //   { name: "black", bg: "bg-black" },
+  //   { name: "blue", bg: "bg-[#0000FF]" },
+  //   { name: "brown", bg: "bg-brown" },
+  //   { name: "green", bg: "bg-green" },
+  // ];
+ 
+h-[720px]
+ 
+5
+ 
+     console.log(res.payload.sizes);
+ 
+roRed
+ 
+colors: [],
+ 
+colors: res.payload.sizes.variants,
+ 
+  // const sizes = [
+  //   { name: "a", label: "Grande" },
+  //   { name: "M", label: "Mediano" },
+  //   { name: "P", label: "Pequeño" },
+  // ];
+ 
+""
+ 
+lass
+ 
+ize
+ 
+<img
+            src={Img}
+            alt=""
+            className={`h-[450px]   ${
+              !variant ? "md:h-[705px]" : ""
+            }  object-cover`}
+          />
+
+          <img
+            src={Img}
+            alt=""
+            className={`h-[450px]   ${
+              !variant ? "md:h-[705px]" : ""
+            }  object-cover`}
+          />
+
+          <img
+            src={Img}
+            alt=""
+            className={`h-[450px]   ${
+              !variant ? "md:h-[705px]" : ""
+            }  object-cover`}
+          />
+          <img
+            src={Img}
+            alt=""
+            className={`h-[450px]   ${
+              !variant ? "md:h-[705px]" : ""
+            }  object-cover`}
+          />
+ 
+  {img}
+ 
+ <img src={Img} alt="" className="h-[233px] object-cover" />
+
+            <img src={Img} alt="" className="h-[233px]   object-cover" />
+
+            <img src={Img} alt="" className=" h-[233px] object-cover" />
+
+            <img src={Img} alt="" className="h-[233px]  object-cover" />
+ 
+  stock: res.payload.stock,
+ 
+        color: res.payload.color,
+ 
+    colors: [],
+ 
+    stock: 0,
+ 
+roduct 
+ 
+7
+ 
+ text-center
+ 
+5
+ 
+items-center 
+ 
+ustify-center 
+ 
+4
+ 
+4
+ 
+items-center justify-center
+ 
+4
+ 
+Roj
+ 
+Tamaño
+ 
+text-black/[0.8]
+ 
+ojo
+ 
+ Filtro
+ 
+inline
+ 
+{""}
+ 
+   <Grid
+ 
+  </Grid>
+ 
+   <Grid item xs={3}></Grid>
+            <Grid item xs={3}></Grid>
+            <Grid item xs={3}></Grid>
+ 
+Orden por defecto
+ 
+8 
+ 
+0
+ 
+ProductList
+ 
+ProductListPage
+ 
+ <Footer></Footer>
+ 
+import Navbar from "./components/layouts/Header/Navbar/Navbar.jsx";
+ 
+ <Navbar variant></Navbar>
+ 
+age
+ 
+ h-[400px]
+ 
+${
+        !variant ? "md:h-[700px]" : "md:h-[400px]"
+      }
+ 
+className="mt-2"
+ 
+4
+ 
+font-
+ 
+body
+ 
+ext-white
+ 
+bg-black
+ 
+: (
+                  <div className="cursor-pointer"> X</div>
+                )
+ 
+ )}
+ 
+     {!variant && (
+ 
+, lg: 0 
+ 
+y-
+ 
 md:h-[400px]
  
 md:h-[700px]
