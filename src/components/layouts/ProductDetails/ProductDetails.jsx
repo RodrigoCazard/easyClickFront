@@ -85,7 +85,6 @@ const ProductDetails = ({ variant }) => {
         }))
       );
       setSelectedColor(size?.variants[0]?.color);
-      // Actualizar el precio pasando directamente el tamaño seleccionado
       updatePriceForSelection(sizeName);
     }
   };
