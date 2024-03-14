@@ -13,29 +13,10 @@ const ProductDetails = ({ variant }) => {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [availableColors, setAvailableColors] = useState([]);
+  const [originalPrice, setOriginalPrice] = useState(0);
   const [productPrice, setProductPrice] = useState(0);
   const url = import.meta.env.VITE_APP_API_URL_PROD;
   const valentin = "65f1f679566485fe5080ec4b";
-
-  const handleColorClick = (colorName) => {
-    setSelectedColor(colorName);
-
-  };
-
-  const handleSizeClick = (sizeName) => {
-    setSelectedSize(sizeName);
-    const size = product?.sizes.find((i) => i.size === sizeName);
-    if (size) {
-      setAvailableColors(
-        size?.variants?.map((variant) => ({
-          name: variant.color,
-          hex: variant.colorHex,
-        }))
-      );
-    }
-    setSelectedColor(size?.variants[0]?.color);
-    updatePriceForSelection(selectedSize);
-  };
 
   const [product, setProduct] = useState({
     category: "",
@@ -72,19 +53,56 @@ const ProductDetails = ({ variant }) => {
         }))
       );
       setProductPrice(res.payload.sizes[0]?.price)
+      setOriginalPrice(res.payload.sizes[0]?.price)
+
+      const discount = res.payload.discount;
+      if (discount !== 0) {
+
+        const originalPrice = res.payload.sizes[0]?.price;
+        const discountAmount = (originalPrice * discount) / 100;
+        const discountedPrice = originalPrice - discountAmount;
+
+        setProductPrice(discountedPrice);
+
+      }
+
+
     });
   }, []);
 
-  const updatePriceForSelection = (selectedSize) => {
-    const size = product?.sizes.find((i) => i.size === selectedSize);
-    const discount = product.discount;
-    const originalPrice = size.price;
-    const discountAmount = originalPrice * (discount / 100);
-    const discountedPrice = originalPrice - discountAmount;
-
-    setProductPrice(discountedPrice);
+  const handleColorClick = (colorName) => {
+    setSelectedColor(colorName);
   };
 
+  const handleSizeClick = (sizeName) => {
+    setSelectedSize(sizeName);
+    const size = product?.sizes.find((i) => i.size === sizeName);
+    if (size) {
+      setAvailableColors(
+        size?.variants?.map((variant) => ({
+          name: variant.color,
+          hex: variant.colorHex,
+        }))
+      );
+      setSelectedColor(size?.variants[0]?.color);
+      // Actualizar el precio pasando directamente el tamaño seleccionado
+      updatePriceForSelection(sizeName);
+    }
+  };
+
+  const updatePriceForSelection = (sizeName) => {
+    const size = product?.sizes.find((i) => i.size === sizeName);
+    if (size) {
+      const discount = product.discount;
+      const originalPrice = size.price;
+      setOriginalPrice(originalPrice);
+
+      const discountAmount = (originalPrice * discount) / 100;
+      const discountedPrice = originalPrice - discountAmount;
+
+      setProductPrice(discountedPrice);
+    }
+  };
 
   return (
     <div>
@@ -125,7 +143,14 @@ const ProductDetails = ({ variant }) => {
                 className={`flex justify-between text-greyLetter ${!variant ? "text-lg" : "text-base"
                   }`}
               >
-                <p className="">${productPrice && productPrice.toFixed(2)}</p>
+                <p className="">
+                  {product.discount !== 0 && (
+                    <span className="line-through mr-2">
+                      {originalPrice && originalPrice.toFixed(2)}
+                    </span>
+                  )}
+                  ${productPrice && productPrice.toFixed(2)}
+                </p>
                 {!variant && (
                   <p>
                     {" "}
