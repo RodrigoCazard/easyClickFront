@@ -41,6 +41,7 @@ function ProductFullSlider({ variant, imgs }) {
             focusOnSelect={true}
             vertical
             arrows={false}
+            infinite={false}
           >
             {imgs.map((img) => (
               <div key={img}>
@@ -70,32 +71,30 @@ function ProductFullSlider({ variant, imgs }) {
           arrows={false}
           asNavFor={!variant ? nav2 : nav1}
           ref={(slider) => (sliderRef1 = slider)}
+          infinite={false}
         >
           {imgs.map((img) => (
             <div key={img}>
               <img
                 src={img}
                 alt=""
-                className={`h-[450px]   ${
-                  !variant ? "md:h-[725px]" : ""
-                }  object-cover`}
+                className={`h-[450px]   ${!variant ? "md:h-[725px]" : ""
+                  }  object-cover`}
               />
             </div>
           ))}
         </Slider>
         <div style={{ textAlign: "center" }} className="relative">
           <button
-            className={`button absolute left-2 -top-56 ${
-              !variant ? "md:-top-96" : ""
-            } text-black/[0.7] hover:text-black`}
+            className={`button absolute left-2 -top-56 ${!variant ? "md:-top-96" : ""
+              } text-black/[0.7] hover:text-black`}
             onClick={previous}
           >
             <KeyboardArrowLeftIcon fontSize="large" />
           </button>
           <button
-            className={`button absolute right-2 -top-56 ${
-              !variant ? "md:-top-96" : ""
-            } text-black/[0.7] hover:text-black`}
+            className={`button absolute right-2 -top-56 ${!variant ? "md:-top-96" : ""
+              } text-black/[0.7] hover:text-black`}
             onClick={next}
           >
             <KeyboardArrowRightIcon fontSize="large" />

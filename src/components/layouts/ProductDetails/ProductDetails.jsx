@@ -13,11 +13,13 @@ const ProductDetails = ({ variant }) => {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [availableColors, setAvailableColors] = useState([]);
+  const [productPrice, setProductPrice] = useState(0);
   const url = import.meta.env.VITE_APP_API_URL_PROD;
   const valentin = "65f1f679566485fe5080ec4b";
 
   const handleColorClick = (colorName) => {
     setSelectedColor(colorName);
+
   };
 
   const handleSizeClick = (sizeName) => {
@@ -31,29 +33,32 @@ const ProductDetails = ({ variant }) => {
         }))
       );
     }
+    setSelectedColor(size?.variants[0]?.color);
+    updatePriceForSelection(selectedSize);
   };
 
   const [product, setProduct] = useState({
     category: "",
     name: "",
-    price: "",
     sizes: [],
     description: "",
     code: "",
     imgs: [],
+    discount: 0,
   });
 
   useEffect(() => {
     globalFetch(`${url}/products/getOne/${valentin}`, "GET").then((res) => {
       console.log(res);
+
       setProduct({
         category: res.payload.category.name,
         name: res.payload.title,
-        price: res.payload.price,
         description: res.payload.description,
         code: res.payload.code,
         sizes: res.payload.sizes,
         imgs: res.payload.images,
+        discount: res.payload.discount,
       });
 
       const firstSize = res.payload.sizes[0]?.size;
@@ -66,8 +71,20 @@ const ProductDetails = ({ variant }) => {
           hex: variant.colorHex,
         }))
       );
+      setProductPrice(res.payload.sizes[0]?.price)
     });
   }, []);
+
+  const updatePriceForSelection = (selectedSize) => {
+    const size = product?.sizes.find((i) => i.size === selectedSize);
+    const discount = product.discount;
+    const originalPrice = size.price;
+    const discountAmount = originalPrice * (discount / 100);
+    const discountedPrice = originalPrice - discountAmount;
+
+    setProductPrice(discountedPrice);
+  };
+
 
   return (
     <div>
@@ -90,9 +107,8 @@ const ProductDetails = ({ variant }) => {
         </Grid>
         <Grid item xs={12} md={!variant ? 5 : 6.5}>
           <div
-            className={` md:mt-0 mt-0 flex-col flex ${
-              !variant ? "gap-14" : "gap-4"
-            }  px-5 py-2`}
+            className={` md:mt-0 mt-0 flex-col flex ${!variant ? "gap-14" : "gap-4"
+              }  px-5 py-2`}
           >
             <div>
               <div className="flex justify-between mb-2 flex-wrap gap-2">
@@ -105,11 +121,10 @@ const ProductDetails = ({ variant }) => {
                 {!variant && <Rating value={4} readonly />}
               </div>
               <div
-                className={`flex justify-between text-greyLetter ${
-                  !variant ? "text-lg" : "text-base"
-                }`}
+                className={`flex justify-between text-greyLetter ${!variant ? "text-lg" : "text-base"
+                  }`}
               >
-                <p className="">${product.price}</p>
+                <p className="">${productPrice && productPrice.toFixed(2)}</p>
                 {!variant && (
                   <p>
                     {" "}
@@ -120,13 +135,31 @@ const ProductDetails = ({ variant }) => {
               </div>
             </div>
             <p
-              className={`text-greyLetter  ${
-                !variant ? "text-lg" : "text-base"
-              }`}
+              className={`text-greyLetter  ${!variant ? "text-lg" : "text-base"
+                }`}
             >
               {product.description}
             </p>
             <div>
+
+              <div className="mb-2 flex items-center">
+                <p className="mr-[22px] text-lg">Tamaño </p>
+                <div className="flex gap-5">
+                  {product?.sizes?.map((i) => (
+                    <div
+                      key={i.size}
+                      className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${selectedSize === i.size
+                        ? "border-black/[0.5] text-black"
+                        : "text-greyLetter"
+                        }`}
+                      onClick={() => handleSizeClick(i.size)}
+                    >
+                      {i.size[0]}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <div
                 className={`${!variant ? "mb-5" : "mb-2"} flex items-center`}
               >
@@ -158,24 +191,7 @@ const ProductDetails = ({ variant }) => {
                 </div>
               </div>
 
-              <div className="mb-2 flex items-center">
-                <p className="mr-[22px] text-lg">Tamaño </p>
-                <div className="flex gap-5">
-                  {product?.sizes?.map((i) => (
-                    <div
-                      key={i.size}
-                      className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${
-                        selectedSize === i.size
-                          ? "border-black/[0.5] text-black"
-                          : "text-greyLetter"
-                      }`}
-                      onClick={() => handleSizeClick(i.size)}
-                    >
-                      {i.size[0]}
-                    </div>
-                  ))}
-                </div>
-              </div>
+
             </div>
             <div>
               <p className="mb-5">
