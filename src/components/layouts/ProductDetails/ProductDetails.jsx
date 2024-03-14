@@ -103,6 +103,7 @@ const ProductDetails = ({ variant }) => {
           <ProductFullSlider
             variant={variant}
             imgs={product.imgs}
+            discount={product.discount !== 0 ? product.discount : null}
           ></ProductFullSlider>
         </Grid>
         <Grid item xs={12} md={!variant ? 5 : 6.5}>

@@ -7,7 +7,7 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
-function ProductFullSlider({ variant, imgs }) {
+function ProductFullSlider({ variant, imgs, discount }) {
   const [nav1, setNav1] = useState(null);
   const [nav2, setNav2] = useState(null);
   let sliderRef1 = useRef(null);
@@ -43,8 +43,11 @@ function ProductFullSlider({ variant, imgs }) {
             arrows={false}
             infinite={false}
           >
+
+
             {imgs.map((img) => (
               <div key={img}>
+
                 <img src={img} alt="" className="h-[233px] object-cover" />
               </div>
             ))}
@@ -73,15 +76,30 @@ function ProductFullSlider({ variant, imgs }) {
           ref={(slider) => (sliderRef1 = slider)}
           infinite={false}
         >
+
+
+
           {imgs.map((img) => (
-            <div key={img}>
-              <img
-                src={img}
-                alt=""
-                className={`h-[450px]   ${!variant ? "md:h-[725px]" : ""
-                  }  object-cover`}
-              />
-            </div>
+            <>
+              <div div
+                className={`relative ${discount && "flex justify-center items-center"
+                  }`}
+              >
+                {discount && (
+                  <div className="absolute top-4 left-4 bg-black text-white p-1 text-base">
+                    -{discount}%
+                  </div>
+                )}
+              </div>
+              <div key={img}>
+                <img
+                  src={img}
+                  alt=""
+                  className={`h-[450px]   ${!variant ? "md:h-[725px]" : ""
+                    }  object-cover`}
+                />
+              </div>
+            </>
           ))}
         </Slider>
         <div style={{ textAlign: "center" }} className="relative">

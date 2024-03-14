@@ -21,10 +21,21 @@ import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 const ItemCard = ({ product }) => {
   const [open, setOpen] = useState(false);
 
+  /* Tomar el ancho de la pantalla para modificar el overflow-y-scroll del DialogBody */
+  const [width, setWidth] = useState(window.innerWidth);
+
   const handleOpen = () => {
     console.log("hola");
     setOpen(!open);
   };
+
+  useEffect(() => {
+
+    window.addEventListener("resize", () => {
+      setWidth(window.innerWidth);
+    });
+
+  }, []);
 
   return (
     <div
@@ -39,10 +50,11 @@ const ItemCard = ({ product }) => {
         handler={handleOpen}
         className="rounded-none"
       >
-        <DialogBody className="h-[482px] overflow-y-scroll relative ">
+        <DialogBody className={`h-[482px] relative ${width <= 899 ? "overflow-y-scroll" : "overflow-y-hidden"
+          }`}>
           <ProductDetails variant={true}></ProductDetails>
           <div
-            className="absolute top-0 left-0 w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg"
+            className={`absolute top-0 ${width <= 899 ? "left-0" : `right-0`} w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg`}
             onClick={handleOpen}
           >
             <CloseRoundedIcon />
