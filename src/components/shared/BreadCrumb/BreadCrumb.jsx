@@ -14,7 +14,7 @@ const BreadCrumb = () => {
       }}
     >
       <section className="container mx-auto flex items-center justify-between px-0  h-[70px] ">
-        <h1 className="text-3xl font-octarineBold text-black ">Perfíl</h1>
+        <h1 className="text-3xl font-octarineBold text-black ">Perfil</h1>
         <Breadcrumbs separator=">">
           <a href="#" className="opacity-60 ">
             Inicio

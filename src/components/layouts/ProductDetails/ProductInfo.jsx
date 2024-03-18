@@ -10,7 +10,7 @@ const DescripcionComponent = () => (
     animate={{ x: 0, y: 0, opacity: 1 }}
     transition={{ duration: 0.5 }}
   >
-    Contenido de Descripcion
+    Contenido de Descripción
   </motion.div>
 );
 const InformacionComponent = () => (
@@ -19,7 +19,7 @@ const InformacionComponent = () => (
     animate={{ x: 0, y: 0, opacity: 1 }}
     transition={{ duration: 0.5 }}
   >
-    Contenido de Informacion adicional
+    Contenido de Información adicional
   </motion.div>
 );
 const ResenasComponent = () => (
@@ -36,12 +36,12 @@ export const ProductInfo = () => {
   const buttons = [
     {
       id: "descripcion",
-      label: "Descripcion",
+      label: "Descripción",
       component: DescripcionComponent,
     },
     {
       id: "informacion",
-      label: "Informacion adicional",
+      label: "Información adicional",
       component: InformacionComponent,
     },
     { id: "resenas", label: "Reseñas", component: ResenasComponent },
