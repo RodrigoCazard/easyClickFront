@@ -23,25 +23,21 @@ const ProductPage = () => {
       <Navbar variant={"perfil"} />
       <BreadCrumb links={links} />
 
-
-      <Section content={
-        <>
-          <ProductDetails>
-
-          </ProductDetails>
-
-        </>
-      } />
-
-
+      <Section
+        content={
+          <>
+            <ProductDetails></ProductDetails>
+          </>
+        }
+      />
 
       <ProductInfo></ProductInfo>
-      <Section
+      {/* <Section
         title={"Relacionados"}
         subtitle={"Explora mas productos relacionados"}
         large
         content={<ItemList></ItemList>}
-      ></Section>
+      ></Section> */}
 
       <Footer></Footer>
     </motion.div>

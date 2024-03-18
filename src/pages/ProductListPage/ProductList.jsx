@@ -1,93 +1,12 @@
-import React, { useState } from "react";
-import { Divider, Grid, Slider } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { CircularProgress, Divider, Grid, Slider } from "@mui/material";
 import ItemCard from "../../components/shared/Card/ItemCard";
 import prodImg from "../../../public/assets/imgs/mamut-ymago-3-scaled.jpg";
 import prodImg2 from "../../../public/assets/imgs/mamut-ymago-2-scaled.jpg";
 import BasicButton from "../../components/core/Button/BasicButton";
 import { Select } from "@material-tailwind/react";
-
-const products = [
-  {
-    id: 1,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 1",
-    productPrice: "$1700.00",
-    productOldPrice: null,
-    delay: 0.1, // Opcional, si quieres aplicar animaciones con delay
-  },
-  {
-    id: 2,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 2",
-    productPrice: "$2500.00",
-    productOldPrice: "$2800.00",
-    delay: 0.2,
-  },
-  {
-    id: 3,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 3",
-    productPrice: "$800.00",
-    productOldPrice: null,
-    delay: 0.2,
-  },
-  {
-    id: 4,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 4",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 5,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 5",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 6,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 6",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 7,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 7",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 8,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 8",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 9,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 9",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 10,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 10",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-];
+import { getAllProducts } from "../../utilities/Products/Products";
+import { Pagination } from "@mui/material";
 
 const CategoriaItem = ({ texto, color }) => {
   const [hover, setHover] = useState(false);
@@ -126,8 +45,16 @@ const Categoria = ({ titulo, items }) => (
 
 export const ProductList = () => {
   const [columnNumber, setColumnNumber] = useState(3);
-
+  const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = React.useState([0, 100]);
+
+  const [width, setWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    window.addEventListener("resize", () => {
+      setWidth(window.innerWidth);
+    });
+  }, []);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -166,6 +93,52 @@ export const ProductList = () => {
     },
   ];
 
+  const [products, setProducts] = useState([]);
+
+  const [limit, setLimit] = useState(3);
+
+  const [pagination, setPagination] = useState({
+    hasNextPage: true,
+    hasPrevPage: false,
+    nextPage: null,
+    prevPage: null,
+    page: 1,
+    totalProducts: 0,
+    totalPages: 0,
+  });
+
+  const handlePageChange = (newPage) => {
+    if (pagination.page === newPage) return 0;
+    setPagination((prevPagination) => ({
+      ...prevPagination,
+      page: newPage,
+    }));
+    setProducts([]);
+  };
+
+  useEffect(() => {
+    setIsLoading(true);
+    getAllProducts(limit, pagination.page).then((res) => {
+      console.log(res);
+      const uniqueProducts = new Set([...products]);
+      setPagination({
+        hasNextPage: res.payload.hasNextPage,
+        hasPrevPage: res.payload.hasPrevPage,
+        nextPage: res.payload.nextPage,
+        prevPage: res.payload.prevPage,
+        page: res.payload.page,
+        totalProducts: res.payload.totalDocs,
+        totalPages: res.payload.totalPages,
+      });
+      res.payload.docs.forEach((product) => {
+        uniqueProducts.add(product);
+      });
+
+      setProducts(Array.from(uniqueProducts));
+      setIsLoading(false);
+    });
+  }, [pagination.page]);
+
   const [sortBy, setSortBy] = useState("priceDesc");
   const [isOpen, setIsOpen] = useState(false);
   const handleSortByChange = (event) => {
@@ -179,7 +152,7 @@ export const ProductList = () => {
 
   return (
     <Grid container spacing={2}>
-      <Grid item xs={2.5}>
+      <Grid item xs={2.5} className="hidden 2xl:block">
         {categorias.map((categoria, index) => (
           <div key={index}>
             <Categoria titulo={categoria.titulo} items={categoria.items} />
@@ -222,7 +195,7 @@ export const ProductList = () => {
               }}
             />
           </div>
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center ">
             <p className="text-base text-greyLetter">
               Precio: ${value[0] * 40} - ${value[1] * 40}{" "}
             </p>
@@ -230,68 +203,83 @@ export const ProductList = () => {
           </div>
         </div>
       </Grid>
-      <Grid item xs={9.5}>
-        <div className="flex justify-between">
+
+      <Grid item xs={12} lg={9.5}>
+        <div className="flex justify-between flex-col lg:flex-row gap-4">
+          <div className="2xl:hidden block ">
+            <BasicButton full fullWidth title={"Mostrar Filtros"}></BasicButton>
+          </div>
           <div className="flex items-center justify-center">
             {" "}
-            <p className="text-sm ml-5 inline text-greyLetter">
-              Mostrando 1-12 de 120 resultados
+            <p className="text-sm  inline text-greyLetter ">
+              Mostrando{" "}
+              {Math.min(
+                (pagination.page - 1) * limit + 1,
+                pagination.totalProducts
+              )}
+              -{Math.min(pagination.page * limit, pagination.totalProducts)} de{" "}
+              {pagination.totalProducts} resultados
             </p>
-            <span className="mx-2 text-greyLetter/[0.5]"> |</span>
-            <button
-              onClick={() => handleColumnNumber(6)}
-              className="flex mr-3 "
-            >
-              <div
-                className={`${
-                  columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-              <div
-                className={`${
-                  columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-            </button>
-            <button onClick={() => handleColumnNumber(4)} className="flex mr-3">
-              <div
-                className={`${
-                  columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-              <div
-                className={`${
-                  columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-              <div
-                className={`${
-                  columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-            </button>
-            <button onClick={() => handleColumnNumber(3)} className="flex ">
-              <div
-                className={`${
-                  columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-              <div
-                className={`${
-                  columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>{" "}
-              <div
-                className={`${
-                  columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>{" "}
-              <div
-                className={`${
-                  columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                } w-[9px] h-5  mr-1 border border-black/[0.3]`}
-              ></div>
-            </button>
+            <div className="hidden 2xl:flex items-center">
+              <span className="mx-2 text-greyLetter/[0.5]"> |</span>
+              <button
+                onClick={() => handleColumnNumber(6)}
+                className="flex mr-3 "
+              >
+                <div
+                  className={`${
+                    columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+                <div
+                  className={`${
+                    columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+              </button>
+              <button
+                onClick={() => handleColumnNumber(4)}
+                className="flex mr-3"
+              >
+                <div
+                  className={`${
+                    columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+                <div
+                  className={`${
+                    columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+                <div
+                  className={`${
+                    columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+              </button>
+              <button onClick={() => handleColumnNumber(3)} className="flex ">
+                <div
+                  className={`${
+                    columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+                <div
+                  className={`${
+                    columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>{" "}
+                <div
+                  className={`${
+                    columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>{" "}
+                <div
+                  className={`${
+                    columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                  } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                ></div>
+              </button>
+            </div>
           </div>
           <div className="relative inline-block">
             <div className="relative">
@@ -299,7 +287,7 @@ export const ProductList = () => {
                 value={sortBy}
                 onChange={handleSortByChange}
                 onClick={toggleDropdown}
-                className=" text-greyLetter text-base outline-none w-52 p-2 hover:border-black appearance-none border border-black/[0.4] rounded-none"
+                className=" text-greyLetter text-base outline-none w-full p-2 hover:border-black appearance-none border border-black/[0.4] rounded-none"
               >
                 <option value="default" className="">
                   Por defecto
@@ -332,13 +320,53 @@ export const ProductList = () => {
           </div>
         </div>
         <div>
-          <Grid container className="mt-10">
-            {products.map((product) => (
-              <Grid item xs={columnNumber} key={product.id}>
-                <ItemCard key={product.id} product={product} />
+          {isLoading ? (
+            <div className="w-100 h-[400px] flex justify-center items-center">
+              <CircularProgress></CircularProgress>
+            </div>
+          ) : (
+            <div className="mt-10">
+              <Grid container spacing={2}>
+                {products?.map((product) => (
+                  <Grid
+                    item
+                    xs={width > 1560 ? columnNumber : width < 800 ? 12 : 6}
+                    key={product._id}
+                  >
+                    <ItemCard key={product._id} product={product} />
+                  </Grid>
+                ))}
               </Grid>
-            ))}
-          </Grid>
+            </div>
+          )}
+          <div className="w-100 flex justify-center">
+            {!isLoading && pagination.totalPages !== 1 && (
+              <Pagination
+                showFirstButton
+                showLastButton
+                size="large"
+                count={pagination.totalPages}
+                page={pagination.page}
+                onChange={(event, newPage) => handlePageChange(newPage)}
+                color="primary"
+                sx={{
+                  "& .Mui-selected": {
+                    color: "white",
+                  },
+                  "& .MuiPaginationItem-root:not(.Mui-selected)": {
+                    color: "black",
+                  },
+                  "& .MuiPaginationItem-page.Mui-selected": {
+                    backgroundColor: "black",
+                  },
+                  "& .MuiPaginationItem-root:hover": {
+                    backgroundColor: "#bf7940",
+                    color: "white",
+                  },
+                }}
+              />
+            )}
+          </div>
         </div>
       </Grid>
     </Grid>

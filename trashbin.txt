@@ -1,3 +1,380 @@
+pt-0
+ 
+top-5
+ 
+pt-16
+ 
+-top-5
+ 
+)}
+ 
+{product}
+ 
+<></>
+ 
+? 6 : 
+ 
+56
+ 
+ window.addEventListener("resize", () => {
+        setWidth(window.innerWidth);
+      });
+ 
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+      console.log(width);
+      if (width < 800) {
+        setColumnNumber(6);
+      } else {
+        setColumnNumber(3);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+ 
+      console.log
+ 
+      useEffect(() => {
+ 
+[]);
+ 
+    // Limpia el listener cuando el componente se desmonta
+ 
+  // Agrega un listener para el evento resize
+ 
+showColumnButtons
+ 
+ setShowColumnButtons(false); // Opcional: Puedes ocultar los botones también si lo deseas
+ 
+  // Aquí puedes establecer la cantidad de columnas en 3 cuando los botones desaparezcan
+ 
+  const [fixedColumnNumber, setFixedColumnNumber] = useState(3);
+ 
+md:px-12
+ 
+2
+ 
+  extend: {
+      screens: {
+        xs: "0px",
+        sm: "600px",
+        md: "960px",
+        lg: "1280px",
+        xl: "1920px",
+      },
+    },
+ 
+},
+ 
+   extend: {
+ 
+items-center
+ 
+6
+ 
+ </div>
+ 
+  <div>
+ 
+rown
+ 
+ {pagination.totalPages
+ 
+(
+ 
+)
+ 
+: (
+              ""
+            )
+ 
+<>
+ 
+ </>
+ 
+  useEffect(() => {
+   
+  }, []);
+
+ 
+pagination.page
+ 
+   disabled={!pagination.hasPrevPage}
+            hidePrevButton={!pagination.hasPrevPage}
+            hideNextButton={!pagination.hasNextPage}
+ 
+// Oculta la flecha de página siguiente si no hay página siguiente
+ 
+// Oculta la flecha de página anterior si no hay página anterior
+ 
+// Desactiva la flecha de página siguiente si no hay página siguiente
+ 
+// Desactiva la flecha de página anterior si no hay página anterior
+ 
+ console.log(product);
+ 
+// Agrega los nuevos productos al conjunto
+ 
+
+      // Convierte el conjunto de nuevo en una matriz y actualiza el estado
+ 
+// Utiliza un conjunto para almacenar los productos únicos
+ 
+&
+ 
+toFixe
+ 
+null
+ 
+[]
+ 
+=
+ 
+  console.log(limit);
+ 
+  if (response.statusCode === 200) {
+ 
+ return {
+      message: response.message,
+      errors: response.errors,
+    };
+ 
+ return {
+      message: response.message,
+      errors: response.errors,
+    };
+ 
+|| 
+ 
+response.statusCode === 201
+ 
+  const url = import.meta.env.VITE_APP_API_URL_PROD;
+ 
+${url}
+ 
+${url}
+ 
+${url}
+ 
+${url}
+ 
+${url}
+ 
+url + 
+ 
+ url + 
+ 
+url + 
+ 
+url + 
+ 
+URL
+ 
+url + 
+ 
+URL,
+ 
+ userToRegister
+ 
+import React from 'react'
+
+export const  = () => {
+  return (
+    <div>Products</div>
+  )
+}
+
+ 
+Products
+ 
+select option:hover {
+  background-color: black;
+  color: white;
+}
+
+ 
+<!-- Añadido para asegurar bordes rectos -->
+ 
+ {isOpen && (
+              <div className="absolute z-10 mt-1 w-full bg-white border border-black/[0.4] rounded-b-lg shadow-lg">
+                {/* Aquí puedes poner el contenido del menú desplegable */}
+              </div>
+            )}
+ 
+{isOpen && (
+              <div className="absolute z-10 mt-1 w-full bg-white border border-black/[0.4] rounded-b-lg shadow-lg">
+                {/* Aquí puedes poner el contenido del menú desplegable */}
+              </div>
+ 
+// Cerrar el dropdown después de seleccionar una opción
+ 
+select {
+  -webkit-border-radius: 0;
+
+  outline: 1px solid #ccc;
+  outline-offset: -1px;
+}
+
+ 
+ height: 20px;
+ 
+border: 0;
+ 
+ border: 0;
+ 
+height: 20px;
+ 
+select {
+  background-color: white;
+}
+
+ 
+ outline: 1px solid #ccc;
+ 
+form-control
+ 
+focus:ring-
+ 
+focus:outline-none
+ 
+// Ajusta el padding como desees
+ 
+/ Cambia el borde al hacer focus
+ 
+    sx={{ color: "grey", width: 240, paddingY: -4 }}
+ 
+text-xl
+ 
+bas
+ 
+focus:ring-0
+ 
+outline-none
+ 
+outline-none
+ 
+p-2
+ 
+ {/*
+ 
+  <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={sortBy}
+          label="Age"
+          onChange={handleSortByChange}
+        >
+         
+        </Select>
+ 
+ <MenuItem value={10}>Ten</MenuItem>
+          <MenuItem value={20}>Twenty</MenuItem>
+          <MenuItem value={30}>Thirty</MenuItem>
+ 
+option
+ 
+import { Select } from "@material-tailwind/react";
+ 
+o
+ 
+ // Cambia 'text-red-500' por la clase de 
+ 
+appearance-none 
+ 
+className="text-black"
+ 
+className="color-greyLetter"
+ 
+greyLetteer"
+ 
+- i
+ 
+- i
+ 
+  const buttons = [];
+ 
+  const buttons = [];
+    const actualColumns = 12 / columns; 
+ 
+/ Calculamos el número real de columnas
+ 
++ 1)
+ 
+columnNumber ?  
+ 
+{columnNumber ? 'bg' :}
+ 
+items-center
+ 
+ mr-4
+ 
+  /
+ 
+<span></span>
+ 
+w-2 h-6 bg-black/[0.1] mr-1
+ 
+{ColumnSVG}
+ 
+{ColumnSVG}
+ 
+{ColumnSVG}
+ 
+  const ColumnSVG = ;
+ 
+width
+ 
+  let smallStyles = small
+    ? "" // Estilos más pequeños para texto y padding
+    : "";
+ 
+${smallStyles}
+ 
+${smallStyles}
+ 
+  size
+ 
+text-black
+ 
+olor-black
+ 
+ </div>
+ 
+  <div className="mt-4">
+ 
+0
+ 
+000
+ 
+import Slider from "react-slick";
+ 
+   valueLabelDisplay="auto"
+ 
+getAriaValueText={valuetext}
+ 
+<number[]
+ 
+React.
+ 
+|| "bg-transparent"
+ 
+style={{ color: "#fff" }}
+ 
+G
+ 
+<div className="flex items-center gap-3 ">
+              <div className="w-6 h-6 rounded-full  text-[15px] text-center   border text-black/[0.6] border-black/[0.6]">
+                U
+              </div>
+              <p className="text-sm">Unico</p>
+            </div>
+ 
     setSelectedColor();
  
     handleColorClick()

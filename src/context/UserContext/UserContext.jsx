@@ -6,8 +6,6 @@ import { toast } from "react-toastify";
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const url = import.meta.env.VITE_APP_API_URL_PROD;
-
   const [currentUser, setCurrentUser] = useState(null);
 
   const [token, setToken] = useState(null);
@@ -27,7 +25,7 @@ export const UserProvider = ({ children }) => {
     };
     try {
       const response = await globalFetch(
-        url + "/users/register",
+        "/users/register",
         "POST",
         null,
         userToRegister
@@ -50,7 +48,7 @@ export const UserProvider = ({ children }) => {
   const login = async (userData) => {
     try {
       const response = await globalFetch(
-        url + "/users/login",
+        "/users/login",
         "POST",
         null,
         userData
@@ -83,7 +81,7 @@ export const UserProvider = ({ children }) => {
   const update = async (userData) => {
     try {
       const response = await globalFetch(
-        url + "/users/updateOne/basicInfo",
+        "/users/updateOne/basicInfo",
         "PUT",
         token,
         userData
@@ -109,7 +107,7 @@ export const UserProvider = ({ children }) => {
   };
 
   const checkSession = async () => {
-    const response = await globalFetch(url + "/users/checkSession", "GET");
+    const response = await globalFetch("/users/checkSession", "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
       const payload = response.payload;
@@ -135,7 +133,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await globalFetch(
-      `${url}/users/updateOne/add/shipping_addresses`,
+      `/users/updateOne/add/shipping_addresses`,
       "PUT",
       token,
       addressData
@@ -161,7 +159,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const response = await globalFetch(
-      `${url}/users/updateOne/add/billing_address`,
+      `/users/updateOne/add/billing_address`,
       "PUT",
       token,
       addressData
@@ -182,7 +180,7 @@ export const UserProvider = ({ children }) => {
 
   const deleteAddress = async (addressType, addressId) => {
     const response = await globalFetch(
-      `${url}/users/updateOne/delete/${addressType}/${addressId}`,
+      `/users/updateOne/delete/${addressType}/${addressId}`,
       "PUT",
       token,
       null
@@ -210,7 +208,7 @@ export const UserProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    const response = await globalFetch(`${url}/users/logout`, "GET");
+    const response = await globalFetch(`/users/logout`, "GET");
 
     console.log(response);
     toast.success("Sesión cerrada correctamente");

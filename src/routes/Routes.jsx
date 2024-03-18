@@ -31,7 +31,7 @@ export default function AppRoutes() {
 
       {/* Ejemplo para agregar más pages */}
       <Route path="/perfil" element={<ProfilePage />} />
-      <Route path="/producto" element={<ProductPage />} />
+      <Route path="/producto/:id" element={<ProductPage />} />
       <Route path="/productos/:category" element={<ProductListPage />} />
       <Route path="/proximamente" element={<ComingSoonPage />} />
       {/* <Route path="/test" element={<Test />} /> */}
