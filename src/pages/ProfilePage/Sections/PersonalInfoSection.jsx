@@ -116,7 +116,7 @@ export const PersonalInfoSection = () => {
           Por seguridad los siguientes cambios se realizaran mediante el envio
           de un correo electronico
         </h2>
-        <div className="flex gap-10 mt-10">
+        <div className="flex flex-wrap gap-10 mt-10 justify-center lg:justify-start">
           <BasicButton
             title={"Cambiar contraseña"}
             className="mt-5"

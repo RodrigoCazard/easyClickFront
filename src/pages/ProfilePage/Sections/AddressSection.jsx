@@ -222,22 +222,23 @@ export const AddressSection = () => {
         <Grid container columnSpacing={5}>
           <Grid item xs={12} lg={6}>
             <TextField
-              label="Teléfono de contacto"
-              placeholder="Tu telefono"
-              name="phone"
-              onChange={handleChange}
-              value={address.phone}
-            ></TextField>
-          </Grid>
-          <Grid item xs={12} lg={6}>
-            {" "}
-            <TextField
               label="Nombre de contacto"
               placeholder="Tu nombre completo"
               name="name"
               onChange={handleChange}
               value={address.name}
             ></TextField>
+          </Grid>
+          <Grid item xs={12} lg={6}>
+            {" "}
+            <TextField
+              label="Teléfono de contacto"
+              placeholder="Tu telefono"
+              name="phone"
+              onChange={handleChange}
+              value={address.phone}
+            ></TextField>
+
           </Grid>
           <Grid item xs={12} lg={6}>
             {" "}
