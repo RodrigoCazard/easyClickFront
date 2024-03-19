@@ -333,7 +333,11 @@ export const ProductList = () => {
                     xs={width > 1560 ? columnNumber : width < 800 ? 12 : 6}
                     key={product._id}
                   >
-                    <ItemCard key={product._id} product={product} />
+                    <ItemCard
+                      key={product._id}
+                      product={product}
+                      paramId={product._id}
+                    />
                   </Grid>
                 ))}
               </Grid>

@@ -1,3 +1,89 @@
+={product._id}
+ 
+  const finalId = id;
+ 
+nst id
+ 
+ console.log(res);
+ 
+// Mover aquí para que se ejecute después de completar la solicitud.
+ 
+ /* Tomar el ancho de la pantalla para modificar el overflow-y-scroll del DialogBody */
+ 
+    console.log(status);
+ 
+onst status = 
+ 
+   const size = ;
+ 
+console.log(color.status);
+ 
+  console.log(size);
+ 
+electedSize
+ 
+console.log(size);
+ 
+ setNoStock(res.payload.sizes)
+ 
+  const object = {
+    productId: "65f1f679566485fe5080ec4b",
+    variantId: "65f1f679566485fe5080ec4d",
+    sizeId: "65f1f679566485fe5080ec4c",
+    amount: 1,
+    currentVersion: 0,
+  };
+ 
+
+  const sendButton = () => {};
+  globalFetch("/products/stock/update", "POST", null).then((res) => {
+    console.log(res);
+  });
+ 
+ <button onClick={sendButton}>button</button>
+ 
+// Cantidad que se desea comprar
+ 
+// Versión del stock de la variante al momento de añadir al carrito
+ 
+border-b-2 border-t-2
+ 
+className=
+ 
+</dv>
+ 
+l-5
+ 
+ml-5
+ 
+ml-5
+ 
+flex justify-between
+ 
+iv
+ 
+flex-wrap
+ 
+flex-wrap
+ 
+lex-wrap
+ 
+totalProducts
+ 
+ms
+ 
+  <p className="mb-5">
+                  <ProductCounter></ProductCounter>
+                </p>
+ 
+inline
+ 
+  </div>
+ 
+ <div className="mt-6">
+ 
+ext
+ 
 pt-0
  
 top-5

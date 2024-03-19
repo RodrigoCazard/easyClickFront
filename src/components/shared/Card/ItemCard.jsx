@@ -18,14 +18,12 @@ import {
   DialogFooter,
 } from "@material-tailwind/react";
 import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
-const ItemCard = ({ product }) => {
+const ItemCard = ({ product, paramId }) => {
   const [open, setOpen] = useState(false);
 
-  /* Tomar el ancho de la pantalla para modificar el overflow-y-scroll del DialogBody */
   const [width, setWidth] = useState(window.innerWidth);
 
   const handleOpen = () => {
-    console.log("hola");
     setOpen(!open);
   };
 
@@ -38,7 +36,7 @@ const ItemCard = ({ product }) => {
   return (
     <div
       data-aos="fade-zoom-in"
-      data-aos-delay={product._id * 100}
+      data-aos-delay={product?._id * 100}
       data-aos-offset="400"
       className="group"
     >
@@ -53,7 +51,7 @@ const ItemCard = ({ product }) => {
             width <= 899 ? "overflow-y-scroll" : "overflow-y-hidden"
           }`}
         >
-          <ProductDetails variant={true}></ProductDetails>
+          <ProductDetails variant={true} paramId={paramId}></ProductDetails>
           <div
             className={`absolute top-0 ${
               width <= 899 ? "left-0" : `right-0`
@@ -67,12 +65,18 @@ const ItemCard = ({ product }) => {
 
       <div className="  relative mb-6 h-96 overflow-hidden group ">
         {!product.status && (
-          <div className="absolute z-50 px-2 py-1 top-4 left-4 bg-proRed text-white text-sm">
+          <div
+            className={`  ${
+              product.discount ? "top-14" : "top-4"
+            } absolute z-50 px-2 py-1  left-4 bg-proRed text-white text-sm`}
+          >
             No hay stock
           </div>
         )}
         {product.discount ? (
-          <div className="absolute z-50 px-2 py-1 top-4 left-4 bg-black text-white text-sm">
+          <div
+            className={` absolute z-50 px-2 py-1 top-4 left-4 bg-black text-white text-sm`}
+          >
             -{product.discount}%
           </div>
         ) : null}

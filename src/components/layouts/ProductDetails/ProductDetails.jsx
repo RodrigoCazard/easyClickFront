@@ -9,12 +9,14 @@ import Section from "../Section/Section";
 import { Link, useParams } from "react-router-dom";
 import { globalFetch } from "../../../hooks/useFetch/useFetch";
 
-const ProductDetails = ({ variant }) => {
+const ProductDetails = ({ variant, paramId }) => {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [availableColors, setAvailableColors] = useState([]);
   const [originalPrice, setOriginalPrice] = useState(0);
   const [productPrice, setProductPrice] = useState(0);
+
+  const [noStock, setNoStock] = useState("");
 
   const [imageIndexes, setImageIndexes] = useState("");
 
@@ -34,24 +36,12 @@ const ProductDetails = ({ variant }) => {
     status: true,
   });
 
-  const object = {
-    productId: "65f1f679566485fe5080ec4b",
-    variantId: "65f1f679566485fe5080ec4d",
-    sizeId: "65f1f679566485fe5080ec4c",
-    amount: 1,
-    currentVersion: 0,
-  };
-
-  const sendButton = () => {};
-  globalFetch("/products/stock/update", "POST", null).then((res) => {
-    console.log(res);
-  });
-
   useEffect(() => {
     setIsLoading(true);
-    globalFetch(`/products/getOne/${id}`, "GET").then((res) => {
-      console.log(res);
+    console.log(paramId);
 
+    const finalId = id || paramId;
+    globalFetch(`/products/getOne/${finalId}`, "GET").then((res) => {
       setProduct({
         category: res.payload.category.name,
         name: res.payload.title,
@@ -75,6 +65,7 @@ const ProductDetails = ({ variant }) => {
       );
       setProductPrice(res.payload.sizes[0]?.price);
       setOriginalPrice(res.payload.sizes[0]?.price);
+      setNoStock(res.payload.sizes[0]?.variants[0].status);
 
       const discount = res.payload.discount;
       if (discount !== 0) {
@@ -85,12 +76,19 @@ const ProductDetails = ({ variant }) => {
         setProductPrice(discountedPrice);
       }
 
-      setIsLoading(false); // Mover aquí para que se ejecute después de completar la solicitud.
+      setIsLoading(false);
     });
   }, []);
 
   const handleColorClick = (colorName) => {
     setSelectedColor(colorName);
+
+    setNoStock(
+      product?.sizes
+        .find((i) => i.size === selectedSize)
+        .variants.find((i) => i.color === colorName).status
+    );
+
     const selectedImages = product.imgs.filter(
       (img) => img.color === colorName
     );
@@ -151,7 +149,6 @@ const ProductDetails = ({ variant }) => {
         </div>
       ) : (
         <Grid container spacing={!variant ? { md: 2, lg: 10 } : { md: 2 }}>
-          <button onClick={sendButton}>button</button>
           <Grid item xs={12} md={!variant ? 7 : 5.5}>
             <ProductFullSlider
               variant={variant}
@@ -169,7 +166,7 @@ const ProductDetails = ({ variant }) => {
               <div>
                 <div className="flex justify-between mb-2 flex-wrap gap-2">
                   <Link
-                    to={"/producto"}
+                    to={`/producto/${paramId}`}
                     className="text-2xl hover:text-brown  text-black cursor-pointer"
                   >
                     {product.name}
@@ -201,6 +198,16 @@ const ProductDetails = ({ variant }) => {
                   <div className="mt-4">
                     <p className="bg-proRed text-center py-2 px-5 text-base ">
                       No hay stock disponible
+                    </p>
+                    <small className="text-sm text-greyLetter hover:text-brown cursor-pointer block mt-2">
+                      Consulte para saber más
+                    </small>
+                  </div>
+                )}
+                {product.status && !noStock && (
+                  <div className="mt-4">
+                    <p className="bg-proRed text-center py-2 px-5 text-base ">
+                      No hay stock disponible de este color
                     </p>
                     <small className="text-sm text-greyLetter hover:text-brown cursor-pointer block mt-2">
                       Consulte para saber más
@@ -268,7 +275,7 @@ const ProductDetails = ({ variant }) => {
                 </div>
               </div>
               <div>
-                {product.status && (
+                {product.status && noStock && (
                   <p className="mb-5">
                     <ProductCounter></ProductCounter>
                   </p>
