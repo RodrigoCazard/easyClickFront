@@ -40,7 +40,7 @@ export default function DividerStack() {
   return (
     <div className="lg:block  hidden">
       <Stack direction="row" spacing={6}>
-        <Link to={"/proximamente"}>
+        <Link to={"/productos/hogar"}>
           <Item
             sx={{
               borderRadius: "0px",
@@ -54,7 +54,7 @@ export default function DividerStack() {
             </p>
           </Item>
         </Link>
-        <Link to={"/proximamente"}>
+        <Link to={"/productos/mascotas"}>
           <Item
             sx={{
               borderRadius: "0px",
@@ -68,7 +68,7 @@ export default function DividerStack() {
             </p>
           </Item>
         </Link>
-        <Link to={"/proximamente"}>
+        <Link to={"/productos/exhibidores"}>
           <Item
             sx={{
               borderRadius: "0px",
@@ -82,7 +82,7 @@ export default function DividerStack() {
             </p>
           </Item>
         </Link>
-        <Link to={"/proximamente"}>
+        <Link to={"/productos/oficina"}>
           <Item
             sx={{
               borderRadius: "0px",
@@ -92,7 +92,21 @@ export default function DividerStack() {
             }}
           >
             <p className="font-octarineBold">
-              <a>Ventas por mayor</a>
+              <a>Oficina</a>
+            </p>
+          </Item>
+        </Link>
+        <Link to={"/productos/kids"}>
+          <Item
+            sx={{
+              borderRadius: "0px",
+              outline: "none",
+              boxShadow: "none",
+              backgroundColor: "transparent",
+            }}
+          >
+            <p className="font-octarineBold">
+              <a>Kids</a>
             </p>
           </Item>
         </Link>

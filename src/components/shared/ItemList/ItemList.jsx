@@ -1,94 +1,10 @@
 import Grid from "@mui/material/Grid";
-
-import prodImg from "../../../../public/assets/imgs/mamut-ymago-3-scaled.jpg";
-import prodImg2 from "../../../../public/assets/imgs/mamut-ymago-2-scaled.jpg";
 import BasicButton from "../../core/Button/BasicButton";
 import ItemCard from "../Card/ItemCard";
-
 import Slider from "react-slick";
-
-const products = [
-  {
-    id: 1,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 1",
-    productPrice: "$1700.00",
-    productOldPrice: null,
-    delay: 0.1, // Opcional, si quieres aplicar animaciones con delay
-  },
-  {
-    id: 2,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 2",
-    productPrice: "$2500.00",
-    productOldPrice: "$2800.00",
-    delay: 0.2,
-  },
-  {
-    id: 3,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 3",
-    productPrice: "$800.00",
-    productOldPrice: null,
-    delay: 0.2,
-  },
-  {
-    id: 4,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 4",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 5,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 5",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 6,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 6",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 7,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 7",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 8,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 8",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 9,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 9",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-  {
-    id: 10,
-    thumbnails: [prodImg, prodImg2],
-    productName: "Mueble ejemplo 10",
-    productPrice: "$1289.90",
-    productOldPrice: "$1500.00",
-    delay: 0.2,
-  },
-];
+import { useEffect, useState } from "react";
+import { getAll, getAllProducts } from "../../../utilities/Products/Products";
+import { CircularProgress } from "@mui/material";
 
 var settings = {
   infinite: true,
@@ -113,7 +29,6 @@ var settings = {
         infinite: true,
       },
     },
-
     {
       breakpoint: 900,
       settings: {
@@ -121,7 +36,6 @@ var settings = {
         infinite: true,
       },
     },
-
     {
       breakpoint: 600,
       settings: {
@@ -131,18 +45,90 @@ var settings = {
   ],
 };
 
-const ItemList = () => (
-  <>
-    <Slider {...settings}>
-      {products.map((product) => (
-        <ItemCard key={product.id} product={product} />
-      ))}
-    </Slider>
+const buttons = [
+  {
+    id: "new",
+    label: "Nuevos",
+    // component: DescripcionComponent,
+  },
+  {
+    id: "rate",
+    label: "Destacados",
+    //  component: ResenasComponent
+  },
+  {
+    id: "sale",
+    label: "Ofertas",
+    // component: InformacionComponent,
+  },
+];
 
-    <div className={`text-center mt-10`}>
-      <BasicButton title={"Más productos"}></BasicButton>
-    </div>
-  </>
-);
+const ItemList = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [selectedButton, setSelectedButton] = useState("new");
+
+  useEffect(() => {
+    setIsLoading(true);
+
+    getAll(selectedButton)
+      .then((res) => {
+        console.log(res);
+        setProducts(res.payload.docs);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error fetching products:", error);
+        setIsLoading(false);
+      });
+  }, [selectedButton]);
+
+  const handleButtonClick = (buttonId) => {
+    setSelectedButton(buttonId);
+  };
+
+  return (
+    <>
+      <div className="flex justify-center flex-col items-center">
+        <p className="text-xl uppercase  text-brownHover pb-1">Productos</p>
+        <div className="flex gap-2 mb-10 mt-5 ">
+          {buttons.map((button) => (
+            <button
+              key={button.id}
+              className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${
+                selectedButton === button.id
+                  ? " border-black "
+                  : "border-transparent "
+              }`}
+              onClick={() => handleButtonClick(button.id)}
+            >
+              {button.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {isLoading ? (
+        <div className="flex justify-center items-center">
+          <CircularProgress color="warning"></CircularProgress>
+        </div>
+      ) : (
+        <Slider {...settings} className="">
+          {products.map((product) => (
+            <ItemCard
+              key={product._id}
+              product={product}
+              variant
+              paramId={product._id}
+            />
+          ))}
+        </Slider>
+      )}
+
+      <div className={`text-center mt-10`}>
+        <BasicButton title={"Más productos"}></BasicButton>
+      </div>
+    </>
+  );
+};
 
 export default ItemList;

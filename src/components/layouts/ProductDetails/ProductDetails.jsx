@@ -1,5 +1,5 @@
-import { CircularProgress, Grid } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { CircularProgress, Grid } from "@mui/material";
 import { Rating } from "@material-tailwind/react";
 import ProductCounter from "./ProductCounter";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -15,16 +15,14 @@ const ProductDetails = ({ variant, paramId }) => {
   const [availableColors, setAvailableColors] = useState([]);
   const [originalPrice, setOriginalPrice] = useState(0);
   const [productPrice, setProductPrice] = useState(0);
-
   const [noStock, setNoStock] = useState("");
 
-  const [imageIndexes, setImageIndexes] = useState("");
-
+  const [imageIndexes, setImageIndexes] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  const { id } = useParams();
   const url = import.meta.env.VITE_APP_API_URL_PROD;
-  const { id } = useParams("id");
-  console.log(id);
+
   const [product, setProduct] = useState({
     category: "",
     name: "",
@@ -38,8 +36,6 @@ const ProductDetails = ({ variant, paramId }) => {
 
   useEffect(() => {
     setIsLoading(true);
-    console.log(paramId);
-
     const finalId = id || paramId;
     globalFetch(`/products/getOne/${finalId}`, "GET").then((res) => {
       setProduct({
@@ -78,43 +74,30 @@ const ProductDetails = ({ variant, paramId }) => {
 
       setIsLoading(false);
     });
-  }, []);
+  }, [id]);
+
+  useEffect(() => {
+    if (selectedColor && selectedSize) {
+      handleStockClick(selectedColor, selectedSize);
+    }
+  }, [selectedColor, selectedSize]);
 
   const handleColorClick = (colorName) => {
     setSelectedColor(colorName);
-
-    setNoStock(
-      product?.sizes
-        .find((i) => i.size === selectedSize)
-        .variants.find((i) => i.color === colorName).status
-    );
-
-    const selectedImages = product.imgs.filter(
-      (img) => img.color === colorName
-    );
-
-    if (selectedImages.length > 0) {
-      const imageIndexes = selectedImages.map((img) =>
-        product.imgs.indexOf(img)
-      );
-      setImageIndexes(imageIndexes);
-    }
   };
 
   const handleSizeClick = (sizeName) => {
     setSelectedSize(sizeName);
-    const size = product?.sizes.find((i) => i.size === sizeName);
-    if (size) {
-      setAvailableColors(
-        size?.variants?.map((variant) => ({
-          name: variant.color,
-          hex: variant.colorHex,
-        }))
-      );
-      handleColorClick(size?.variants[0]?.color);
+  };
 
-      updatePriceForSelection(sizeName);
-    }
+  const handleStockClick = (colorName, sizeName) => {
+    console.log(colorName, sizeName);
+    // Actualiza el estado de noStock utilizando los valores actuales de color y tamaño seleccionados
+    setNoStock(
+      product.sizes
+        .find((i) => i.size === sizeName)
+        .variants.find((i) => i.color === colorName)?.status
+    );
   };
 
   const updatePriceForSelection = (sizeName) => {
@@ -166,7 +149,7 @@ const ProductDetails = ({ variant, paramId }) => {
               <div>
                 <div className="flex justify-between mb-2 flex-wrap gap-2">
                   <Link
-                    to={`/producto/${paramId}`}
+                    to={`/producto/${paramId || id}`}
                     className="text-2xl hover:text-brown  text-black cursor-pointer"
                   >
                     {product.name}
@@ -174,11 +157,11 @@ const ProductDetails = ({ variant, paramId }) => {
                   {!variant && <Rating value={4} readonly />}
                 </div>
                 <div
-                  className={`flex justify-between text-greyLetter ${
+                  className={`flex justify-between flex-wrap items-center gap-4 text-greyLetter ${
                     !variant ? "text-lg" : "text-base"
                   }`}
                 >
-                  <p className="">
+                  <p className="text-2xl">
                     {product.discount !== 0 && (
                       <span className="line-through mr-2">
                         {originalPrice && originalPrice.toFixed(2)}
@@ -187,9 +170,9 @@ const ProductDetails = ({ variant, paramId }) => {
                     ${productPrice && productPrice.toFixed(2)}
                   </p>
                   {!variant && (
-                    <p>
+                    <p className="text-sm">
                       {" "}
-                      <span className="text-black mr-1">SKU:</span>
+                      <span className="text-black  mr-1">SKU:</span>
                       {product.code}
                     </p>
                   )}

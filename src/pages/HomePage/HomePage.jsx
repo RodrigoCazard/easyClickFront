@@ -24,14 +24,9 @@ const HomePage = () => {
       transition={{ duration: 0.5 }}
     >
       <Header></Header>
-      <Section content={<Categories />}></Section>
+      <Section large content={<Categories />}></Section>
       <Divider />
-      <Section
-        title={"Hogar"}
-        subtitle={"Nuevos productos"}
-        large
-        content={<ItemList></ItemList>}
-      ></Section>
+      <Section large content={<ItemList></ItemList>}></Section>
 
       <Banner />
 

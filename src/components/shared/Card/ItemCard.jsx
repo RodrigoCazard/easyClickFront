@@ -18,7 +18,7 @@ import {
   DialogFooter,
 } from "@material-tailwind/react";
 import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
-const ItemCard = ({ product, paramId }) => {
+const ItemCard = ({ product, paramId, variant }) => {
   const [open, setOpen] = useState(false);
 
   const [width, setWidth] = useState(window.innerWidth);
@@ -38,7 +38,7 @@ const ItemCard = ({ product, paramId }) => {
       data-aos="fade-zoom-in"
       data-aos-delay={product?._id * 100}
       data-aos-offset="400"
-      className="group"
+      className={`${variant && "mx-2"} group `}
     >
       <Dialog
         open={open}

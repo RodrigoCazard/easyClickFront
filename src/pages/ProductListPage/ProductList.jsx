@@ -7,8 +7,13 @@ import BasicButton from "../../components/core/Button/BasicButton";
 import { Select } from "@material-tailwind/react";
 import { getAllProducts } from "../../utilities/Products/Products";
 import { Pagination } from "@mui/material";
+import {
+  getAllParents,
+  getChildrens,
+} from "../../utilities/Categories/Categories";
+import { useParams } from "react-router-dom";
 
-const CategoriaItem = ({ texto, color }) => {
+const CategoriaItem = ({ name, color, onClick }) => {
   const [hover, setHover] = useState(false);
 
   return (
@@ -16,6 +21,7 @@ const CategoriaItem = ({ texto, color }) => {
       className="flex items-center gap-3 cursor-pointer group"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      onClick={onClick}
     >
       <div
         className={`w-6 h-6 rounded-full text-[12px] flex justify-center items-center ${
@@ -27,7 +33,7 @@ const CategoriaItem = ({ texto, color }) => {
           <span className={color ? "text-white" : "text-black"}>&#10004;</span>
         )}
       </div>
-      <p className="text-sm text-greyLetter group-hover:text-brown">{texto}</p>
+      <p className="text-sm text-greyLetter group-hover:text-brown">{name}</p>
     </div>
   );
 };
@@ -37,7 +43,7 @@ const Categoria = ({ titulo, items }) => (
     <h2 className="mb-4">{titulo}</h2>
     <div className="flex flex-col gap-2 cursor-pointer">
       {items.map((item, index) => (
-        <CategoriaItem key={index} texto={item.texto} color={item.color} />
+        <CategoriaItem key={index} name={item.name} color={item.color} />
       ))}
     </div>
   </div>
@@ -64,38 +70,40 @@ export const ProductList = () => {
     setColumnNumber(number);
   };
 
-  const categorias = [
+  const [filter, setFilter] = useState([
     {
       titulo: "Filtrar por categoria",
-      items: [
-        { texto: "Hogar" },
-        { texto: "Exhibidores" },
-        { texto: "Mascotas" },
-      ],
+      items: [{ name: "Hogar" }, { name: "Exhibidores" }, { name: "Mascotas" }],
     },
     {
       titulo: "Filtrar por Color",
       items: [
-        { color: "bg-black/[0.7]", texto: "Negro" },
-        { color: "bg-proRed/[0.7]", texto: "Rojo" },
-        { color: "bg-green/[0.7]", texto: "Verde" },
-        { color: "bg-brown/[0.7]", texto: "Marron" },
+        { color: "bg-black/[0.7]", name: "Negro" },
+        { color: "bg-proRed/[0.7]", name: "Rojo" },
+        { color: "bg-green/[0.7]", name: "Verde" },
+        { color: "bg-brown/[0.7]", name: "Marron" },
       ],
     },
     {
       titulo: "Filtrar por tamaño",
       items: [
-        { texto: "Pequeño" },
-        { texto: "Mediano" },
-        { texto: "Grande" },
-        { texto: "Unico" },
+        { name: "Pequeño" },
+        { name: "Mediano" },
+        { name: "Grande" },
+        { name: "Unico" },
       ],
     },
-  ];
+  ]);
+  const [activeFilters, setActivefilters] = useState([
+    {
+      type: "",
+      filter: null,
+    },
+  ]);
 
   const [products, setProducts] = useState([]);
 
-  const [limit, setLimit] = useState(3);
+  const [limit, setLimit] = useState(12);
 
   const [pagination, setPagination] = useState({
     hasNextPage: true,
@@ -116,9 +124,12 @@ export const ProductList = () => {
     setProducts([]);
   };
 
-  useEffect(() => {
+  const { category } = useParams("category");
+
+  const handleFilter = (id) => {
+    console.log(id);
     setIsLoading(true);
-    getAllProducts(limit, pagination.page).then((res) => {
+    getAllProducts(limit, pagination.page, id).then((res) => {
       console.log(res);
       const uniqueProducts = new Set([...products]);
       setPagination({
@@ -137,6 +148,83 @@ export const ProductList = () => {
       setProducts(Array.from(uniqueProducts));
       setIsLoading(false);
     });
+  };
+
+  useEffect(() => {
+    console.log(category);
+    setIsLoading(true);
+
+    !category
+      ? getAllProducts(limit, pagination.page).then((res) => {
+          console.log(res);
+          const uniqueProducts = new Set([...products]);
+          setPagination({
+            hasNextPage: res.payload.hasNextPage,
+            hasPrevPage: res.payload.hasPrevPage,
+            nextPage: res.payload.nextPage,
+            prevPage: res.payload.prevPage,
+            page: res.payload.page,
+            totalProducts: res.payload.totalDocs,
+            totalPages: res.payload.totalPages,
+          });
+          res.payload.docs.forEach((product) => {
+            uniqueProducts.add(product);
+          });
+
+          setProducts(Array.from(uniqueProducts));
+          setIsLoading(false);
+        })
+      : getAllProducts(limit, pagination.page, null, category).then((res) => {
+          console.log(res);
+          const uniqueProducts = new Set([...products]);
+          setPagination({
+            hasNextPage: res.payload.hasNextPage,
+            hasPrevPage: res.payload.hasPrevPage,
+            nextPage: res.payload.nextPage,
+            prevPage: res.payload.prevPage,
+            page: res.payload.page,
+            totalProducts: res.payload.totalDocs,
+            totalPages: res.payload.totalPages,
+          });
+          res.payload.docs.forEach((product) => {
+            uniqueProducts.add(product);
+          });
+
+          setProducts(Array.from(uniqueProducts));
+          setIsLoading(false);
+        });
+
+    category
+      ? getChildrens(category, null).then((res) => {
+          console.log(res);
+          setFilter((prevFilter) => {
+            return prevFilter.map((filterGroup) => {
+              if (filterGroup.titulo === "Filtrar por categoria") {
+                return {
+                  ...filterGroup,
+                  items: res.payload.map((item) => ({ name: item.name })),
+                };
+              }
+
+              return filterGroup;
+            });
+          });
+        })
+      : getAllParents().then((res) => {
+          setFilter((prevFilter) => {
+            return prevFilter.map((filterGroup) => {
+              if (filterGroup.titulo === "Filtrar por categoria") {
+                return {
+                  ...filterGroup,
+                  items: res.payload.map((item) => ({ name: item.name })),
+                };
+              }
+
+              return filterGroup;
+            });
+          });
+        });
+    setIsLoading(false);
   }, [pagination.page]);
 
   const [sortBy, setSortBy] = useState("priceDesc");
@@ -153,10 +241,16 @@ export const ProductList = () => {
   return (
     <Grid container spacing={2}>
       <Grid item xs={2.5} className="hidden 2xl:block">
-        {categorias.map((categoria, index) => (
+        {filter.map((categoria, index) => (
           <div key={index}>
-            <Categoria titulo={categoria.titulo} items={categoria.items} />
-            {index < categorias.length - 1 && (
+            <Categoria
+              titulo={categoria.titulo}
+              items={categoria.items.map((item, idx) => ({
+                ...item,
+                onClick: () => handleFilter(item.id),
+              }))}
+            />
+            {index < filter.length - 1 && (
               <div className="my-5">
                 <Divider variant="middle" />
               </div>

@@ -1,3 +1,169 @@
+2
+ 
+text-center
+ 
+text-center
+ 
+gap-5 justify-center
+ 
+  title={"Productos"}
+ 
+ subtitle={"Nuevos productos"}
+ 
+ subtitle={"Nuevos productos"}
+ 
+mx-2
+ 
+      className="ml-2"
+ 
+   </div>
+ 
+  <div className="ml-4">
+ 
+</div>
+ 
+  <div key={product.id} className="mr-2">
+ 
+const products = [
+  {
+    id: 1,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 1",
+    productPrice: "$1700.00",
+    productOldPrice: null,
+    delay: 0.1, // Opcional, si quieres aplicar animaciones con delay
+  },
+  {
+    id: 2,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 2",
+    productPrice: "$2500.00",
+    productOldPrice: "$2800.00",
+    delay: 0.2,
+  },
+  {
+    id: 3,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 3",
+    productPrice: "$800.00",
+    productOldPrice: null,
+    delay: 0.2,
+  },
+  {
+    id: 4,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 4",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+  {
+    id: 5,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 5",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+  {
+    id: 6,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 6",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+  {
+    id: 7,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 7",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+  {
+    id: 8,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 8",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+  {
+    id: 9,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 9",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+  {
+    id: 10,
+    thumbnails: [prodImg, prodImg2],
+    productName: "Mueble ejemplo 10",
+    productPrice: "$1289.90",
+    productOldPrice: "$1500.00",
+    delay: 0.2,
+  },
+];
+ 
+   setPagination({
+        hasNextPage: res.payload.hasNextPage,
+        hasPrevPage: res.payload.hasPrevPage,
+        nextPage: res.payload.nextPage,
+        prevPage: res.payload.prevPage,
+        page: res.payload.page,
+        totalProducts: res.payload.totalDocs,
+        totalPages: res.payload.totalPages,
+      });
+ 
+pagination.page
+ 
+} || "/producto/${
+ 
+);
+ 
+ console.log(
+ 
+setNoStock();
+ 
+ console.log(colorName, sizeName);
+ 
+, sizeName
+ 
+console.log(product.sizes.find((i) => i.size === "Mediano"));
+ 
+  // setNoStock(stock);
+ 
+, size
+ 
+ size
+ 
+  const finalSize = size;
+ 
+  const finalSize = size;
+ 
+sizes
+ 
+    console.log(size);
+    console.log(finalSize?.variants);
+ 
+|| selectedSize;
+ 
+ console.log(stock);
+ 
+onsole.log(size);
+ 
+ top-4
+ 
+top-4 left-4
+ 
+5
+ 
+  console.log("hola");
+ 
+paramId={paramId}
+ 
 ={product._id}
  
   const finalId = id;
