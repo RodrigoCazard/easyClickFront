@@ -64,7 +64,9 @@ const CartDrawer = () => {
           }}
         >
           <ShoppingCartOutlinedIcon
+            className="hover:scale-110 transform transition-transform duration-300 ease-in-out"
             sx={{
+              fontSize: 28,
               opacity: 0.9,
               cursor: "pointer",
             }}

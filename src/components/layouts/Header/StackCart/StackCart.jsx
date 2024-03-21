@@ -34,7 +34,7 @@ export default function StackCart() {
 
   return (
     <div className="ml-auto ">
-      <Stack direction="row" spacing={2}>
+      <Stack direction="row" spacing={4}>
         <SearchDrawer></SearchDrawer>
 
         <div className="hidden lg:block ">
@@ -43,9 +43,9 @@ export default function StackCart() {
           <Menu allowHover>
             <MenuHandler>
               <PersonOutlineOutlinedIcon
+                className="hover:scale-110 transform transition-transform duration-300 ease-in-out"
                 sx={{
-                  fontSize: 28,
-
+                  fontSize: 32,
                   opacity: 0.9,
                   cursor: "pointer",
                 }}
@@ -196,7 +196,9 @@ export default function StackCart() {
         <div className="hidden lg:block">
           {" "}
           <FavoriteBorderOutlinedIcon
+            className="hover:scale-110 transform transition-transform duration-300 ease-in-out"
             sx={{
+              fontSize: 32,
               opacity: 0.9,
               cursor: "pointer",
             }}

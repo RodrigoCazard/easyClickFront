@@ -36,7 +36,9 @@ const SearchDrawer = () => {
     <div>
       <SearchOutlinedIcon
         onClick={toggleSidebar}
+        className="hover:scale-110 transform transition-transform duration-300 ease-in-out"
         sx={{
+          fontSize: 31,
           opacity: 0.9,
           cursor: "pointer",
         }}
@@ -48,9 +50,8 @@ const SearchDrawer = () => {
         ></div>
       )}
       <div
-        className={` flex items-center justify-center absolute top-0  h-[250px] lg:h-[400px] w-full left-0  bg-white z-20 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-y-0" : "-translate-y-full"
-        }`}
+        className={` flex items-center justify-center absolute top-0  h-[250px] lg:h-[400px] w-full left-0  bg-white z-20 transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-y-0" : "-translate-y-full"
+          }`}
       >
         <button
           className="p-4 absolute right-2 top-1 lg:right-6 lg:top-2 hover:text-black text-black/[0.7]"

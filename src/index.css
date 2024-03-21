@@ -64,6 +64,11 @@
   src: url("../public/assets/fonts/baskerville/LibreBaskerville-Italic.ttf");
 }
 
+@font-face {
+  font-family: "BubbleGum";
+  src: url("../public/assets/fonts/bubblegum/BubblegumSans-Regular.ttf");
+}
+
 body {
   background-color: rgba(250, 240, 230, 0.2);
   font-family: "NotoRegular";

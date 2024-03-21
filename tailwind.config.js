@@ -56,6 +56,7 @@ const config = {
         baskervilleRegular: ["BaskervilleRegular", "sans-serif"],
         baskervilleBold: ["BaskervilleBold", "sans-serif"],
         baskervilleItalic: ["BaskervilleItalic", "sans-serif"],
+        bubbleGum: ["BubbleGum", "sans-serif"],
       },
     },
   },
