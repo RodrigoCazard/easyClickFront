@@ -10,7 +10,7 @@ var settings = {
   infinite: true,
   autoplaySpeed: 10,
   speed: 2000,
-  autoplay: false,
+  autoplay: true,
   slidesToShow: 5,
   slidesToScroll: 1,
   arrows: true,

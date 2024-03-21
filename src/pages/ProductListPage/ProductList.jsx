@@ -25,9 +25,8 @@ const CategoriaItem = ({ name, color, onClick }) => {
       onClick={onClick}
     >
       <div
-        className={`w-6 h-6 rounded-full text-[12px] flex justify-center items-center ${
-          !color && "border"
-        } text-black/[0.6] border-black/[0.6] ${color}`}
+        className={`w-6 h-6 rounded-full text-[12px] flex justify-center items-center ${!color && "border"
+          } text-black/[0.6] border-black/[0.6] ${color}`}
         style={{ backgroundColor: color }}
       >
         {hover && (
@@ -157,74 +156,74 @@ export const ProductList = () => {
 
     !category
       ? getAllProducts(limit, pagination.page).then((res) => {
-          console.log(res);
-          const uniqueProducts = new Set([...products]);
-          setPagination({
-            hasNextPage: res.payload.hasNextPage,
-            hasPrevPage: res.payload.hasPrevPage,
-            nextPage: res.payload.nextPage,
-            prevPage: res.payload.prevPage,
-            page: res.payload.page,
-            totalProducts: res.payload.totalDocs,
-            totalPages: res.payload.totalPages,
-          });
-          res.payload.docs.forEach((product) => {
-            uniqueProducts.add(product);
-          });
-
-          setProducts(Array.from(uniqueProducts));
-          setIsLoading(false);
-        })
-      : getAllProducts(limit, pagination.page, null, category).then((res) => {
-          console.log(res);
-          const uniqueProducts = new Set([...products]);
-          setPagination({
-            hasNextPage: res.payload.hasNextPage,
-            hasPrevPage: res.payload.hasPrevPage,
-            nextPage: res.payload.nextPage,
-            prevPage: res.payload.prevPage,
-            page: res.payload.page,
-            totalProducts: res.payload.totalDocs,
-            totalPages: res.payload.totalPages,
-          });
-          res.payload.docs.forEach((product) => {
-            uniqueProducts.add(product);
-          });
-
-          setProducts(Array.from(uniqueProducts));
-          setIsLoading(false);
+        console.log(res);
+        const uniqueProducts = new Set([...products]);
+        setPagination({
+          hasNextPage: res.payload.hasNextPage,
+          hasPrevPage: res.payload.hasPrevPage,
+          nextPage: res.payload.nextPage,
+          prevPage: res.payload.prevPage,
+          page: res.payload.page,
+          totalProducts: res.payload.totalDocs,
+          totalPages: res.payload.totalPages,
         });
+        res.payload.docs.forEach((product) => {
+          uniqueProducts.add(product);
+        });
+
+        setProducts(Array.from(uniqueProducts));
+        setIsLoading(false);
+      })
+      : getAllProducts(limit, pagination.page, null, category).then((res) => {
+        console.log(res);
+        const uniqueProducts = new Set([...products]);
+        setPagination({
+          hasNextPage: res.payload.hasNextPage,
+          hasPrevPage: res.payload.hasPrevPage,
+          nextPage: res.payload.nextPage,
+          prevPage: res.payload.prevPage,
+          page: res.payload.page,
+          totalProducts: res.payload.totalDocs,
+          totalPages: res.payload.totalPages,
+        });
+        res.payload.docs.forEach((product) => {
+          uniqueProducts.add(product);
+        });
+
+        setProducts(Array.from(uniqueProducts));
+        setIsLoading(false);
+      });
 
     category
       ? getChildrens(category, null).then((res) => {
-          console.log(res);
-          setFilter((prevFilter) => {
-            return prevFilter.map((filterGroup) => {
-              if (filterGroup.titulo === "Filtrar por categoria") {
-                return {
-                  ...filterGroup,
-                  items: res.payload.map((item) => ({ name: item.name })),
-                };
-              }
+        console.log(res);
+        setFilter((prevFilter) => {
+          return prevFilter.map((filterGroup) => {
+            if (filterGroup.titulo === "Filtrar por categoria") {
+              return {
+                ...filterGroup,
+                items: res.payload.map((item) => ({ name: item.name })),
+              };
+            }
 
-              return filterGroup;
-            });
-          });
-        })
-      : getAllParents().then((res) => {
-          setFilter((prevFilter) => {
-            return prevFilter.map((filterGroup) => {
-              if (filterGroup.titulo === "Filtrar por categoria") {
-                return {
-                  ...filterGroup,
-                  items: res.payload.map((item) => ({ name: item.name })),
-                };
-              }
-
-              return filterGroup;
-            });
+            return filterGroup;
           });
         });
+      })
+      : getAllParents().then((res) => {
+        setFilter((prevFilter) => {
+          return prevFilter.map((filterGroup) => {
+            if (filterGroup.titulo === "Filtrar por categoria") {
+              return {
+                ...filterGroup,
+                items: res.payload.map((item) => ({ name: item.name })),
+              };
+            }
+
+            return filterGroup;
+          });
+        });
+      });
     setIsLoading(false);
   }, [pagination.page]);
 
@@ -266,7 +265,7 @@ export const ProductList = () => {
           </div>
           <div className="mt-4 ">
             <h2 className="mb-4">Filtrar por precio</h2>
-            <div className="w-[88%] mx-auto">
+            <div className="w-[80%] ml-2">
               <Slider
                 getAriaLabel={() => "Temperature range"}
                 value={value}
@@ -284,9 +283,9 @@ export const ProductList = () => {
                     border: "1px solid rgba(0,0,0,0.3)",
                   },
                   "& .MuiSlider-thumb:hover, .MuiSlider-thumb.Mui-focusVisible":
-                    {
-                      boxShadow: "none",
-                    },
+                  {
+                    boxShadow: "none",
+                  },
                   "& .MuiSlider-thumb.Mui-active": {
                     boxShadow: "none",
                   },
@@ -297,7 +296,10 @@ export const ProductList = () => {
               <p className="text-base text-greyLetter">
                 Precio: ${value[0] * 40} - ${value[1] * 40}{" "}
               </p>
-              <BasicButton title={"Filtrar"} small full></BasicButton>
+              <div className="mr-7">
+                <BasicButton title={"Filtrar"} small full></BasicButton>
+              </div>
+
             </div>
           </div>
         </Grid>
@@ -329,14 +331,12 @@ export const ProductList = () => {
                   className="flex mr-3 "
                 >
                   <div
-                    className={`${
-                      columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                   <div
-                    className={`${
-                      columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 6 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                 </button>
                 <button
@@ -344,41 +344,34 @@ export const ProductList = () => {
                   className="flex mr-3"
                 >
                   <div
-                    className={`${
-                      columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                   <div
-                    className={`${
-                      columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                   <div
-                    className={`${
-                      columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 4 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                 </button>
                 <button onClick={() => handleColumnNumber(3)} className="flex ">
                   <div
-                    className={`${
-                      columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                   <div
-                    className={`${
-                      columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>{" "}
                   <div
-                    className={`${
-                      columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>{" "}
                   <div
-                    className={`${
-                      columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
-                    } w-[9px] h-5  mr-1 border border-black/[0.3]`}
+                    className={`${columnNumber === 3 ? "bg-black/[0.6]" : "bg-black/[0.1]"
+                      } w-[9px] h-5  mr-1 border border-black/[0.3]`}
                   ></div>
                 </button>
               </div>
@@ -405,9 +398,8 @@ export const ProductList = () => {
                 </select>
                 <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                   <svg
-                    className={`h-6 w-6 transform transition-transform ${
-                      isOpen ? "rotate-180" : "rotate-0"
-                    }`}
+                    className={`h-6 w-6 transform transition-transform ${isOpen ? "rotate-180" : "rotate-0"
+                      }`}
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >

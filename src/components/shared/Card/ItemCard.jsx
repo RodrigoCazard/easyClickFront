@@ -42,7 +42,6 @@ const ItemCard = ({ product, paramId, variant }) => {
   }, []);
 
   useEffect(() => {
-
     const colors = product.sizes.map((size) => size.variants.map((variant) => variant.color));
 
     const colorsHexs = product.sizes.map((size) => size.variants.map((variant) => variant.colorHex));

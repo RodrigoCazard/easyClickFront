@@ -4,6 +4,10 @@ import { FreeMode, Pagination } from "swiper/modules";
 import { Navigation } from "swiper/modules";
 import "swiper/css/navigation";
 
+import { useParams } from "react-router-dom";
+
+import EastOutlinedIcon from '@mui/icons-material/EastOutlined';
+
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 // Import Swiper styles
@@ -13,6 +17,11 @@ import "swiper/css/pagination";
 import "./swiper-custom.css"; // Importa tu archivo CSS personalizado
 
 export const ProductTitle = () => {
+
+  const { category } = useParams("category");
+
+  // const upperCaseCategory = category.charAt(0).toUpperCase() + category.slice(1);
+
   const [swiperInstance, setSwiperInstance] = useState(null);
 
   const handleSwiper = (swiper) => {
@@ -40,9 +49,23 @@ export const ProductTitle = () => {
     handleSlideChange();
   }, [swiperInstance]);
   return (
-    <div>
-      <div className="h-[300px] flex items-center justify-between relative overflow-hidden">
-        <h2 className="text-8xl relative z-20">Productos</h2>
+    <div >
+
+      <div className="text-base mt-14 font-baskervilleItalic flex items-center">
+        <EastOutlinedIcon style={{
+          rotate: "180deg",
+          color: "gray",
+          marginRight: "10px",
+        }} />
+        <p
+          className="mt-1"
+        >Productos</p>
+
+      </div>
+
+      <div className="h-[300px] flex items-center justify-between  overflow-hidden ">
+
+        <h2 className="text-7xl relative z-20 font-baskervilleRegular capitalize">{category}</h2>
         <Swiper
           slidesPerView={4.4}
           spaceBetween={5}
@@ -63,7 +86,7 @@ export const ProductTitle = () => {
                 className="w-[180px] h-[180px] object-cover rounded-lg"
                 alt="Product"
               />
-              <p>lorem</p>
+              <p>Sillas</p>
             </div>
           </SwiperSlide>
           <SwiperSlide>
@@ -73,7 +96,7 @@ export const ProductTitle = () => {
                 className="w-[180px] h-[180px] object-cover rounded-lg"
                 alt="Product"
               />
-              <p>lorem</p>
+              <p>Papeleras</p>
             </div>
           </SwiperSlide>{" "}
           <SwiperSlide>
@@ -83,7 +106,7 @@ export const ProductTitle = () => {
                 className="w-[180px] h-[180px] object-cover rounded-lg"
                 alt="Product"
               />
-              <p>lorem</p>
+              <p>Escritorios</p>
             </div>
           </SwiperSlide>{" "}
           <SwiperSlide>
@@ -93,7 +116,7 @@ export const ProductTitle = () => {
                 className="w-[180px] h-[180px] object-cover rounded-lg"
                 alt="Product"
               />
-              <p>lorem</p>
+              <p>Bibliotecas</p>
             </div>
           </SwiperSlide>{" "}
           <SwiperSlide>
@@ -103,42 +126,37 @@ export const ProductTitle = () => {
                 className="w-[180px] h-[180px] object-cover rounded-lg"
                 alt="Product"
               />
-              <p>lorem</p>
+              <p>Estanterias</p>
             </div>
           </SwiperSlide>
-          <SwiperSlide>
-            <div className="h-auto w-auto">
-              <img
-                src="https://source.unsplash.com/random"
-                className="w-[180px] h-[180px] object-cover rounded-lg"
-                alt="Product"
-              />
-              <p>lorem</p>
-            </div>
-          </SwiperSlide>
-          <SwiperSlide>
-            <div className="h-auto w-auto">
-              <img
-                src="https://source.unsplash.com/random"
-                className="w-[180px] h-[180px] object-cover rounded-lg"
-                alt="Product"
-              />
-              <p>lorem</p>
-            </div>
-          </SwiperSlide>
-          <div className="swiper-button-prev absolute left-0 bg-black text-white -translate-y-2 z-50 gradient-to-r w-10">
-            <KeyboardArrowLeftIcon />
-            <div className="bg-gradient-to-l from-transparent to-white absolute  -top-20 h-[100vh] w-full">
+
+          <div className="swiper-button-prev ">
+
+            <div className="bg-gradient-to-l from-transparent to-white absolute -left-3 h-[100vh] w-[35px]">
               {" "}
             </div>
+
+            <div className=" absolute -left-2 bg-black text-white -translate-y-2 z-50 gradient-to-r w-10">
+              <KeyboardArrowLeftIcon />
+
+            </div>
+
           </div>
-          <div className="swiper-button-next absolute right-0 bg-black text-white -translate-y-2 z-50 gradient-to-r w-10">
-            <KeyboardArrowRightIcon />
-            <div className="bg-gradient-to-r from-transparent to-white absolute  -top-20 h-[100vh] w-full">
+
+          <div className="swiper-button-next ">
+
+            <div className="bg-gradient-to-r from-transparent to-white absolute -right-3 h-[100vh] w-[35px]">
               {" "}
             </div>
+
+            <div className=" absolute -right-2 bg-black text-white -translate-y-2 z-50 gradient-to-r w-10">
+              <KeyboardArrowRightIcon />
+
+            </div>
+
           </div>
         </Swiper>
+
       </div>
       <hr className="mb-6" />
     </div>

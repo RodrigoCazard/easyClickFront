@@ -13,7 +13,6 @@ export const ProductListPage = () => {
   return (
     <div className="overflow-hidden">
       <Navbar variant></Navbar>
-
       <Section large content={<ProductList></ProductList>}></Section>
       <Footer></Footer>
     </div>
