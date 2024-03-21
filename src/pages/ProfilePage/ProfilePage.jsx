@@ -7,7 +7,6 @@ import Footer from "../../components/layouts/Footer/Footer.jsx";
 import { motion } from "framer-motion";
 
 import { UserContext } from "../../context/UserContext/UserContext.jsx";
-const links = [{ label: "Perfil", url: "#" }];
 
 const ProfilePage = () => {
   const { token } = useContext(UserContext);
@@ -20,7 +19,6 @@ const ProfilePage = () => {
       transition={{ duration: 0.5 }}
     >
       <Navbar variant={"perfil"} />
-      <BreadCrumb links={links}></BreadCrumb>
       {token ? (
         <>
           {" "}
