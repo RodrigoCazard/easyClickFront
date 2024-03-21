@@ -5,6 +5,7 @@ import Footer from "../../components/layouts/Footer/Footer";
 import Section from "../../components/layouts/Section/Section";
 import { ProductList } from "./ProductList";
 import BreadCrumb from "../../components/shared/BreadCrumb/BreadCrumb";
+import { ProductTitle } from "./ProductTitle";
 
 export const ProductListPage = () => {
   let { category } = useParams();
@@ -12,7 +13,7 @@ export const ProductListPage = () => {
   return (
     <div className="overflow-hidden">
       <Navbar variant></Navbar>
-      <BreadCrumb></BreadCrumb>
+
       <Section large content={<ProductList></ProductList>}></Section>
       <Footer></Footer>
     </div>
