@@ -19,6 +19,8 @@ import {
 } from "@material-tailwind/react";
 import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 const ItemCard = ({ product, paramId, variant }) => {
+
+
   const [open, setOpen] = useState(false);
 
   const [width, setWidth] = useState(window.innerWidth);
