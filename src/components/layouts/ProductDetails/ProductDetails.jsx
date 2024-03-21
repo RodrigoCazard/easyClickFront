@@ -53,6 +53,7 @@ const ProductDetails = ({ variant, paramId }) => {
       const firstColor = res.payload.sizes[0]?.variants[0]?.color;
       setSelectedSize(firstSize);
       setSelectedColor(firstColor);
+      console.log(res.payload.sizes);
       setAvailableColors(
         res.payload.sizes[0]?.variants?.map((variant) => ({
           name: variant.color,
@@ -87,17 +88,30 @@ const ProductDetails = ({ variant, paramId }) => {
   };
 
   const handleSizeClick = (sizeName) => {
+    setAvailableColors(
+      product.sizes
+        .find((product) => product.size === sizeName)
+        .variants.map((variant) => ({
+          name: variant.color,
+          hex: variant.colorHex,
+        }))
+    );
+
     setSelectedSize(sizeName);
+    const colorName = product.sizes.find((product) => product.size === sizeName)
+      .variants[0].color;
+    setSelectedColor(colorName);
   };
 
   const handleStockClick = (colorName, sizeName) => {
-    console.log(colorName, sizeName);
-    // Actualiza el estado de noStock utilizando los valores actuales de color y tamaño seleccionados
     setNoStock(
       product.sizes
         .find((i) => i.size === sizeName)
         .variants.find((i) => i.color === colorName)?.status
     );
+    updatePriceForSelection(sizeName);
+    // console.log(colorName);
+    // console.log(product.imgs.findIndex((img) => img.color === colorName));
   };
 
   const updatePriceForSelection = (sizeName) => {

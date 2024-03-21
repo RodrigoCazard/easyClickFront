@@ -50,7 +50,7 @@ const Categories = () => {
   ];
 
   return (
-    <Grid container columnSpacing={15} className="justify-center ">
+    <Grid container columnSpacing={8} className="justify-center ">
       {categories.map((category) => (
         <Grid
           key={category.id}
@@ -63,21 +63,22 @@ const Categories = () => {
           data-aos-delay={`${category.id * 200}`}
         >
           <div className="relative group w-full">
-            <img
-              src={category.imgSrc}
-              className="cursor-pointer  object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
-            />
-            <div className="text-sm absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
-              <Link to={category.link}>
-                <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
-                  <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
-                </div>
-              </Link>
+            <div>
+              <img
+                src={category.imgSrc}
+                className="cursor-pointer  object-contain w-full group-hover:scale-90  group-hover:opacity-50 transition duration-500"
+              />
+              <div className="text-sm absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                <Link to={category.link}>
+                  <div className="bg-black rounded-full p-4 group-hover:scale-125 transition duration-500 cursor-pointer">
+                    <ArrowForwardIcon sx={{ fontSize: 24, color: "white" }} />
+                  </div>
+                </Link>
+              </div>
+              <h2 className="text-3xl absolute  text-black ml-auto">
+                {category.title}
+              </h2>
             </div>
-          </div>
-          <div className="absolute  flex-col my-auto z-10 -right-16 translate-y-1/2 ">
-            <h2 className="text-3xl text-brown mb-3">{category.title}</h2>
-            <p className="text-nowrap">{category.description}</p>
           </div>
         </Grid>
       ))}

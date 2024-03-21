@@ -23,7 +23,7 @@ const config = {
       greyHover: "#efebe5",
       orange: "#f06023",
       white: "white",
-      black: "#080403",
+      black: "#232b2b",
       blackLetter: "black",
       proRed: "#ee8379",
       greySection: "#f2f4f3",

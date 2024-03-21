@@ -90,7 +90,9 @@ const ItemList = () => {
   return (
     <>
       <div className="flex justify-center flex-col items-center">
-        <p className="text-xl uppercase  text-brownHover pb-1">Productos</p>
+        <p className="text-3xl uppercase  text-brownHover pb-1">
+          Nuestros productos
+        </p>
         <div className="flex gap-2 mb-10 mt-5 ">
           {buttons.map((button) => (
             <button
