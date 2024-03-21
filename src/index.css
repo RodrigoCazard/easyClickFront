@@ -22,9 +22,51 @@
   src: url("./assets/fonts/publicaplayregular/PublicaPlay-Regular.otf");
 }
 
+@font-face {
+  font-family: "NotoRegular";
+  src: url("../public/assets/fonts/noto/NotoSansSC-Regular.ttf");
+}
+
+@font-face {
+  font-family: "NotoBold";
+  src: url("../public/assets/fonts/noto/NotoSansSC-Bold.ttf");
+}
+
+
+@font-face {
+  font-family: "NotoSemiBold";
+  src: url("../public/assets/fonts/noto/NotoSansSC-SemiBold.ttf");
+}
+
+@font-face {
+  font-family: "NotoMedium";
+  src: url("../public/assets/fonts/noto/NotoSansSC-Medium.ttf");
+}
+
+@font-face {
+  font-family: "NotoThin";
+  src: url("../public/assets/fonts/noto/NotoSansSC-Thin.ttf");
+}
+
+
+@font-face {
+  font-family: "BaskervilleRegular";
+  src: url("../public/assets/fonts/baskerville/LibreBaskerville-Regular.ttf");
+}
+
+@font-face {
+  font-family: "BaskervilleBold";
+  src: url("../public/assets/fonts/baskerville/LibreBaskerville-Bold.ttf");
+}
+
+@font-face {
+  font-family: "BaskervilleItalic";
+  src: url("../public/assets/fonts/baskerville/LibreBaskerville-Italic.ttf");
+}
+
 body {
   background-color: rgba(250, 240, 230, 0.2);
-  font-family: "PublicPlayRegular";
+  font-family: "NotoRegular";
   letter-spacing: 1px;
   scroll-behavior: smooth;
   font-size: 20px;

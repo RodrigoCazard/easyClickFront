@@ -10,7 +10,7 @@ var settings = {
   infinite: true,
   autoplaySpeed: 10,
   speed: 2000,
-  autoplay: true,
+  autoplay: false,
   slidesToShow: 5,
   slidesToScroll: 1,
   arrows: true,
@@ -95,11 +95,10 @@ const ItemList = () => {
           {buttons.map((button) => (
             <button
               key={button.id}
-              className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${
-                selectedButton === button.id
-                  ? " border-black "
-                  : "border-transparent "
-              }`}
+              className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${selectedButton === button.id
+                ? " border-black "
+                : "border-transparent "
+                }`}
               onClick={() => handleButtonClick(button.id)}
             >
               {button.label}
