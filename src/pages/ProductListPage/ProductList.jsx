@@ -10,31 +10,58 @@ import { Pagination } from "@mui/material";
 import {
   getAllParents,
   getChildrens,
-  getOne,
 } from "../../utilities/Categories/Categories";
 import { useParams } from "react-router-dom";
 import { ProductTitle } from "./ProductTitle";
 
-const NewCategoriaItem = ({ item }) => {
+const NewCategoriaItem = ({
+  item,
+  activeFilters,
+  setActiveFilters,
+  setProducts,
+}) => {
   const [hover, setHover] = useState(false);
+  const isFilterActive = activeFilters[item.type].includes(item.name);
+
+  const handleClick = () => {
+    // Verificar si el filtro ya está activo
+    const isFilterActive = activeFilters[item.type].includes(item.name);
+
+    // Actualizar el estado de activeFilters dependiendo de si el filtro estaba activo o no
+    setActiveFilters((prevFilters) => ({
+      ...prevFilters,
+      [item.type]: isFilterActive
+        ? prevFilters[item.type].filter((filter) => filter !== item.name)
+        : [...prevFilters[item.type], item.name],
+    }));
+    setProducts([]);
+  };
 
   return (
     <div
-      className="flex items-center gap-3 cursor-pointer group"
+      className={`flex items-center gap-3 cursor-pointer group transition-all duration-300 ${
+        isFilterActive &&
+        "bg-black/[0.1] rounded-lg p-2 transition-all duration-300 "
+      }`}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      onClick={handleClick}
     >
       <div
-        className={`w-6 h-6 rounded-full text-[12px] flex justify-center items-center border ${
+        className={`w-6  h-6 rounded-full text-[12px] flex justify-center items-center border ${
           !item.color && "border"
-        } text-black/[0.6] border-black/[0.6] ${item.color}`}
+        }  border-black/[0.6] ${item.color}`}
         style={{ backgroundColor: item.color }}
       >
-        {hover && (
-          <span className={`${!item.variant ? "text-white" : "text-black"}`}>
-            &#10004;
+        {!isFilterActive && hover && (
+          <span className={`${!item.variant ? "text-white" : "text-black"} `}>
+            ✔
           </span>
         )}
+        <span className={`${!item.variant ? "text-white" : "text-black"} `}>
+          {" "}
+          {isFilterActive ? "✔" : ""}
+        </span>
       </div>
       <p className="text-sm text-greyLetter group-hover:text-brown">
         {item.name}
@@ -47,6 +74,14 @@ export const ProductList = () => {
   const [columnNumber, setColumnNumber] = useState(3);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = React.useState([0, 100]);
+
+  const applyPriceFilter = () => {
+    setActiveFilters((prevFilters) => ({
+      ...prevFilters,
+      minPrice: value[0] * 40,
+      maxPrice: value[1] * 40,
+    }));
+  };
 
   const [width, setWidth] = useState(window.innerWidth);
 
@@ -89,7 +124,9 @@ export const ProductList = () => {
     { type: "size", name: "Pequeño", color: "bg-white", variant: true },
     { type: "size", name: "Mediano", color: "bg-white", variant: true },
     { type: "size", name: "Grande", color: "bg-white", variant: true },
-    { type: "size", name: "Unico", color: "bg-white", variant: true },
+    { type: "size", name: "Único", color: "bg-white", variant: true },
+    { type: "news", name: "Nuevos", color: "bg-white", variant: true },
+    { type: "sales", name: "Descuentos", color: "bg-white", variant: true },
   ]);
   const [products, setProducts] = useState([]);
 
@@ -117,6 +154,32 @@ export const ProductList = () => {
   };
 
   const { category } = useParams("category");
+
+  const [activeFilters, setActiveFilters] = useState({
+    color: [],
+    size: [],
+    minPrice: "",
+    maxPrice: "",
+    sort: "",
+
+    news: [],
+    sales: [],
+  });
+
+  const [isOpen, setIsOpen] = useState(false);
+  const handleSortByChange = (event) => {
+    const newSortBy = event.target.value;
+    setActiveFilters((prevFilters) => ({
+      ...prevFilters,
+      sort: newSortBy,
+    }));
+    setIsOpen(false);
+    setProducts([]);
+  };
+
+  const toggleDropdown = () => {
+    setIsOpen(!isOpen);
+  };
 
   useEffect(() => {
     setIsLoading(true);
@@ -148,6 +211,7 @@ export const ProductList = () => {
           category,
           activeFilters
         ).then((res) => {
+          console.log(res);
           const uniqueProducts = new Set([...products]);
           setPagination({
             hasNextPage: res.payload.hasNextPage,
@@ -174,52 +238,7 @@ export const ProductList = () => {
           setSubCategory(res);
         });
     setIsLoading(false);
-  }, [pagination.page]);
-
-  const [sortBy, setSortBy] = useState("priceDesc");
-  const [isOpen, setIsOpen] = useState(false);
-  const handleSortByChange = (event) => {
-    setSortBy(event.target.value);
-    setIsOpen(false);
-  };
-
-  const [activeFilters, setActivefilters] = useState({
-    color: "",
-    size: "",
-    minPrice: "",
-    maxPrice: "",
-    sort: "",
-    order: "",
-    news: "",
-    sales: "",
-  });
-
-  const { id } = useParams(":subCategory");
-  useEffect(() => {
-    setIsLoading(true);
-    getAllProducts(limit, pagination.page, id, category).then((res) => {
-      const uniqueProducts = new Set([...products]);
-      setPagination({
-        hasNextPage: res.payload.hasNextPage,
-        hasPrevPage: res.payload.hasPrevPage,
-        nextPage: res.payload.nextPage,
-        prevPage: res.payload.prevPage,
-        page: res.payload.page,
-        totalProducts: res.payload.totalDocs,
-        totalPages: res.payload.totalPages,
-      });
-      res.payload.docs.forEach((product) => {
-        uniqueProducts.add(product);
-      });
-
-      setProducts(Array.from(uniqueProducts));
-      setIsLoading(false);
-    });
-  }, [sortBy, activeFilters]);
-
-  const toggleDropdown = () => {
-    setIsOpen(!isOpen);
-  };
+  }, [pagination.page, activeFilters]);
 
   return (
     <div className="-mt-20">
@@ -236,7 +255,10 @@ export const ProductList = () => {
               .map((finalItem, index) => (
                 <NewCategoriaItem
                   item={finalItem}
-                  key={index}
+                  key={index * 8}
+                  activeFilters={activeFilters}
+                  setActiveFilters={setActiveFilters}
+                  setProducts={setProducts}
                 ></NewCategoriaItem>
               ))}
           </div>
@@ -250,14 +272,33 @@ export const ProductList = () => {
               .map((finalItem, index) => (
                 <NewCategoriaItem
                   item={finalItem}
-                  key={index}
+                  key={index * 5}
+                  activeFilters={activeFilters}
+                  setActiveFilters={setActiveFilters}
                 ></NewCategoriaItem>
               ))}
           </div>
           <div className="my-5">
             <Divider variant="middle" />
           </div>
-
+          <h2 className="mb-4">Otros Filtros</h2>
+          <div className="flex flex-col gap-2 cursor-pointer">
+            {newfilter
+              .filter(
+                (item) => (item.type !== "color") & (item.type !== "size")
+              )
+              .map((finalItem, index) => (
+                <NewCategoriaItem
+                  item={finalItem}
+                  key={index * 2}
+                  activeFilters={activeFilters}
+                  setActiveFilters={setActiveFilters}
+                ></NewCategoriaItem>
+              ))}
+          </div>
+          <div className="my-5">
+            <Divider variant="middle" />
+          </div>
           <div className="mt-4 ">
             <h2 className="mb-4">Filtrar por precio</h2>
             <div className="w-[80%] ml-2">
@@ -291,7 +332,7 @@ export const ProductList = () => {
               <p className="text-base text-greyLetter">
                 Precio: ${value[0] * 40} - ${value[1] * 40}{" "}
               </p>
-              <div className="mr-7">
+              <div className="mr-7" onClick={applyPriceFilter}>
                 <BasicButton title={"Filtrar"} small full></BasicButton>
               </div>
             </div>
@@ -382,7 +423,7 @@ export const ProductList = () => {
             <div className="relative inline-block">
               <div className="relative">
                 <select
-                  value={sortBy}
+                  value={activeFilters.sort}
                   onChange={handleSortByChange}
                   onClick={toggleDropdown}
                   className=" text-greyLetter text-base outline-none w-52 p-2 hover:border-black appearance-none border border-black/[0.4] rounded-none"
@@ -390,14 +431,17 @@ export const ProductList = () => {
                   <option value="default" className="">
                     Por defecto
                   </option>
-                  <option value="priceDesc" className="hover:bg-greyLetter">
+                  <option
+                    value="min_price:desc"
+                    className="hover:bg-greyLetter"
+                  >
                     Precio Mayor
                   </option>
-                  <option value="priceAsc">Precio Menor</option>
-                  <option value="popularity">Popularidad</option>
-                  <option value="relevance">Relevancia</option>
-                  <option value="discount">Productos en Oferta</option>
-                  <option value="newest">Productos Nuevos</option>
+                  <option value="min_price:asc">Precio Menor</option>
+                  <option value="reviews.rate:desc">Popularidad</option>
+
+                  <option value="discount:desc">Productos en Oferta</option>
+                  <option value="date_created:desc">Productos Nuevos</option>
                 </select>
                 <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                   <svg
@@ -429,7 +473,7 @@ export const ProductList = () => {
                     <Grid
                       item
                       xs={width > 1560 ? columnNumber : width < 800 ? 12 : 6}
-                      key={product._id}
+                      key={`${product._id}a`}
                     >
                       <ItemCard
                         key={product._id}

@@ -49,13 +49,6 @@ export const ProductTitle = ({ category, parentName, subCategories }) => {
     }
   };
 
-  const { subCategory } = useParams("subCategory");
-
-  useEffect(() => {
-    handleSlideChange();
-    getOne(subCategory).then((res) => console.log(res));
-  }, [swiperInstance]);
-
   return (
     <div className="">
       <div
