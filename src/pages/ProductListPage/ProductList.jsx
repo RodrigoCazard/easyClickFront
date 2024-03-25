@@ -62,6 +62,29 @@ const Categoria = ({ titulo, items }) => (
   </div>
 );
 
+const [filter, setFilter] = useState([
+  {
+    titulo: "Filtrar por Color",
+    type: "color",
+    items: [
+      { color: "bg-[#DEB887]/[0.7]", name: "Natural" },
+      { color: "bg-[#FAEBD7]/[0.7]", name: "Blanco antiguo", variant: true },
+      { color: "bg-[#87CEEB]/[0.7]", name: "Azul" },
+      { color: "bg-[#333333]/[0.7]", name: "Negro" },
+    ],
+  },
+  {
+    titulo: "Filtrar por tamaño",
+    type: "size",
+    items: [
+      { name: "Pequeño" },
+      { name: "Mediano" },
+      { name: "Grande" },
+      { name: "Unico" },
+    ],
+  },
+]);
+
 export const ProductList = () => {
   const [columnNumber, setColumnNumber] = useState(3);
   const [isLoading, setIsLoading] = useState(false);
@@ -82,29 +105,6 @@ export const ProductList = () => {
   const handleColumnNumber = (number) => {
     setColumnNumber(number);
   };
-
-  const [filter, setFilter] = useState([
-    {
-      titulo: "Filtrar por Color",
-      type: "color",
-      items: [
-        { color: "bg-[#DEB887]/[0.7]", name: "Natural" },
-        { color: "bg-[#FAEBD7]/[0.7]", name: "Blanco antiguo", variant: true },
-        { color: "bg-[#87CEEB]/[0.7]", name: "Azul" },
-        { color: "bg-[#333333]/[0.7]", name: "Negro" },
-      ],
-    },
-    {
-      titulo: "Filtrar por tamaño",
-      type: "size",
-      items: [
-        { name: "Pequeño" },
-        { name: "Mediano" },
-        { name: "Grande" },
-        { name: "Unico" },
-      ],
-    },
-  ]);
 
   const [products, setProducts] = useState([]);
 
