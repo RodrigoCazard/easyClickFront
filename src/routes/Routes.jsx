@@ -34,6 +34,10 @@ export default function AppRoutes() {
       <Route path="/producto/:id" element={<ProductPage />} />
       <Route path="/productos" element={<ProductListPage />} />
       <Route path="/productos/:category" element={<ProductListPage />} />
+      <Route
+        path="/productos/:category/:subCategory"
+        element={<ProductListPage />}
+      />
       <Route path="/proximamente" element={<ComingSoonPage />} />
       {/* <Route path="/test" element={<Test />} /> */}
       <Route path="/ingresar" element={<LoginRegisterPage />}></Route>

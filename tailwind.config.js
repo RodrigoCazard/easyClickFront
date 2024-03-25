@@ -32,6 +32,8 @@ const config = {
       primaryDark: "#2c1b0f",
       test: "#f3e4db",
       testBackground: "rgb(250, 240, 230);",
+      blue: "#84b6f4",
+      yellow: "#ffff6a",
     },
     container: {
       padding: {

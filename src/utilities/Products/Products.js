@@ -1,11 +1,17 @@
 import { globalFetch } from "../../hooks/useFetch/useFetch";
 
-export const getAllProducts = async (limit, page, categoryId, categoryName) => {
+export const getAllProducts = async (
+  limit,
+  page,
+  categoryId,
+  categoryName,
+  filter
+) => {
   try {
     const response =
       categoryName || categoryId
         ? await globalFetch(
-            `/products/getAll?limit=${limit}&page=${page}&category=${categoryId}&categoryName=${categoryName}`,
+            `/products/getAll?limit=${limit}&page=${page}categoryId=${categoryId}&categoryName=${categoryName}&color=${filter?.color}&size=${filter?.size}&price=${filter?.minPrice}-${filter?.maxPrice}&sort=${filter?.sort}:${filter?.order}&news=${filter?.news}&sales=${filter?.sales}`,
             "GET",
             null
           )

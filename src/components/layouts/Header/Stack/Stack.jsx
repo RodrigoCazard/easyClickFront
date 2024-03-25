@@ -40,9 +40,9 @@ const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
   padding: theme.spacing(1),
   opacity: 1,
-  boxShadow: 'none',
-  outline: 'none',
-  borderRadius: '0px'
+  boxShadow: "none",
+  outline: "none",
+  borderRadius: "0px",
 }));
 
 const animationStyles = `
@@ -59,7 +59,7 @@ const animationStyles = `
   }
 
   .animatedGradientText {
-    background: linear-gradient(90deg, #FFE66D 0% , #FF6B6B 50% , #00C9FF 100%);
+    background: linear-gradient(90deg, #FF6B6B 0% , #446b24 25% , #ffff6a 50%, #f06023 75%, #00C9FF 100%);
     background-size: 300% 200%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -139,18 +139,31 @@ export default function DividerStack() {
                 boxShadow: "none",
                 backgroundColor: "transparent",
               }}
-
             >
-
-              {/* Texto con gradiente de colores primarios de fondo para una categoria de kids */}
-              <p className="font-bubbleGum font-bold text-4xl animatedGradientText">
-                <a>Kids</a>
+              <p className="font-bubbleGum font-bold text-4xl animatedGradientText transition-all  group flex gap-1">
+                <span className=" transition-all  ">K</span>
+                <span className=" transition-all ">i</span>
+                <span className=" transition-all ">d</span>
+                <span className=" transition-all ">s</span>
+              </p>
+              <p className="font-bubbleGum font-bold text-4xl transition-all   group flex gap-1">
+                <span className="text-proRed transition-all group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-75">
+                  K
+                </span>
+                <span className="text-secondary transition-all group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-100">
+                  i
+                </span>
+                <span className="text-blue transition-all group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-150">
+                  d
+                </span>
+                <span className="text-orange transition-all group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-200">
+                  s
+                </span>
               </p>
             </Item>
           </Link>
         </Stack>
       </div>
-
     </>
   );
 }

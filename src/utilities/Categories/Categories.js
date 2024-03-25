@@ -5,6 +5,7 @@ export const getAllParents = async () => {
     const response = await globalFetch(
       `/categories/getAll/parents`,
       "GET",
+      null,
       null
     );
 
@@ -16,11 +17,28 @@ export const getAllParents = async () => {
   }
 };
 
+export const getOne = async (id) => {
+  try {
+    const response = await globalFetch(
+      `/categories/getOne/${id}`,
+      "GET",
+      null,
+      null
+    );
+
+    return response;
+  } catch {
+    return {
+      errors: "Algo salio mal, intente nuevamente",
+    };
+  }
+};
 export const getChildrens = async (parentName, parentId) => {
   try {
     const response = await globalFetch(
       `/categories/getAll/childrens?categoryId=${parentId}&categoryName=${parentName}`,
       "GET",
+      null,
       null
     );
 

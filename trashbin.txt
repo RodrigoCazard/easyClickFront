@@ -1,3 +1,750 @@
+const { color, size, minPrice, maxPrice, sort, order, news, sales } = filter;
+ 
+getOne
+ 
+ name,
+ 
+getOne
+ 
+    const id = getOne(category)
+ 
+name
+ 
+  const { subCategory } = useParams("subCategory");
+ 
+ news,
+    sales,
+ 
+ w-96 
+ 
+recio Mayor
+ 
+defaultChecked
+ 
+  const [selectedFilter, setSelectedFilter] = useState("default");
+ 
+, variant: true 
+ 
+border
+ 
+// Verificar si el producto tiene variant:true y aplicar estilos correspondientes
+ 
+getOne(subCategory).then((res) =>
+          setParentName(res.payload.parentName)
+        );
+ 
+useHistory 
+ 
+hover:scale-y-125 
+ 
+hover:scale-x-125  
+ 
+  const [parentName, setParentName] = useState("");
+ 
+ parentName={parentName}
+ 
+const
+ 
+console.log(categories);
+  console.log(parentCategory);
+ 
+  console.log(categories);
+  console.log(parentCategory);
+ 
+  console.log(parent);
+ 
+Name
+ 
+Name
+ 
+{parentName}
+ 
+Name
+ 
+Name
+ 
+.parentName
+ 
+Name
+ 
+import { getOne } from "../../utilities/Categories/Categories";
+ 
+getOne(subCategory).then((res) => setParentName(res.payload.ParentName));
+ 
+parentName
+ 
+  console.log(categories);
+ 
+  console.log(parentCategory);
+ 
+parentCategory,
+ 
+  console.log(subCategory);
+ 
+   console.log(subCategory);
+ 
+parent
+ 
+parentName,
+ 
+categories[0].parentName
+ 
+[0].parentName
+ 
+  console.log(category);
+ 
+categories.parentName
+ 
+{ const categoryName = category.name[0].toLowerCase() + string.slice(1)}
+ 
+   { const categoryName = }
+ 
+   { const categoryName = category.name[0].toLowerCase() + string.slice(1)}
+ 
+productos
+ 
+/${category.name}
+ 
+productos/${category.name}
+ 
+productos/
+ 
+/:subCategory
+ 
+ flex-end
+ 
+ml-auto
+ 
+flex-end 
+ 
+https://source.unsplash.com/random
+ 
+  return (
+            
+          )
+ 
+ <SwiperSlide>
+            <div className="h-auto w-auto">
+              <img
+                src="https://source.unsplash.com/random"
+                className="w-[180px] h-[180px] object-cover rounded-lg"
+                alt="Product"
+              />
+              <p>Papeleras</p>
+            </div>
+          </SwiperSlide>{" "}
+          <SwiperSlide>
+            <div className="h-auto w-auto">
+              <img
+                src="https://source.unsplash.com/random"
+                className="w-[180px] h-[180px] object-cover rounded-lg"
+                alt="Product"
+              />
+              <p>Escritorios</p>
+            </div>
+          </SwiperSlide>{" "}
+          <SwiperSlide>
+            <div className="h-auto w-auto">
+              <img
+                src="https://source.unsplash.com/random"
+                className="w-[180px] h-[180px] object-cover rounded-lg"
+                alt="Product"
+              />
+              <p>Bibliotecas</p>
+            </div>
+          </SwiperSlide>{" "}
+          <SwiperSlide>
+            <div className="h-auto w-auto">
+              <img
+                src="https://source.unsplash.com/random"
+                className="w-[180px] h-[180px] object-cover rounded-lg"
+                alt="Product"
+              />
+              <p>Estanterias</p>
+            </div>
+          </SwiperSlide>
+ 
+sub
+ 
+  console.log(res);
+ 
+  console.log(res);
+ 
+    console.log(res);
+ 
+console.log(id);
+ 
+ setFilter((prevFilter) => {
+            return prevFilter.map((filterGroup) => {
+              if (filterGroup.titulo === "Filtrar por categoria") {
+                return {
+                  ...filterGroup,
+                  items: res.payload.map((item) => ({ name: item.name })),
+                };
+              }
+
+              return filterGroup;
+            });
+          });
+ 
+ setSubCategory((prevFilter) => {
+            return prevFilter.map((filterGroup) => {
+              if (filterGroup.titulo === "Filtrar por categoria") {
+                return {
+                  ...filterGroup,
+                  items: res.payload.map((item) => ({ name: item.name })),
+                };
+              }
+
+              return filterGroup;
+            });
+          });
+ 
+ // {
+    //   titulo: "Filtrar por categoria",
+    //   items: [{ name: "Hogar" }, { name: "Exhibidores" }, { name: "Mascotas" }],
+    // },
+ 
+  const category = routeCategory ?? "Productos";
+ 
+  const { category } = useParams("category");
+ 
+:subcategory
+ 
+ idx
+ 
+onsole.log(category);
+ 
+  {
+      titulo: "Filtrar por categoria",
+      items: [{ name: "Hogar" }, { name: "Exhibidores" }, { name: "Mascotas" }],
+    },
+ 
+  // const upperCaseCategory = category.charAt(0).toUpperCase() + category.slice(1);
+ 
+group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-200
+ 
+group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-150
+ 
+duration-300 inline-block delay-100
+ 
+duration-300 inline-block delay-75
+ 
+group-hover:-translate-y-1 group-hover:scale-125 
+ 
+group-hover:-translate-y-1 group-hover:scale-125
+ 
+animatedGradientText 
+ 
+group-hover:-translate-y-1
+ 
+group-hover:-translate-y-1
+ 
+group-hover:-translate-y-1
+ 
+group-hover:-translate-y-1 
+ 
+group-hover:scale-125 
+ 
+group-hover:scale-125 
+ 
+group-hover:scale-125 
+ 
+group-hover:scale-125 
+ 
+group-hover:scale-125
+ 
+   <a className="text-xl font-bold inline-block animatedGradientText group hover:translate-y-1 hover:scale-125 duration-300">
+                <span className="transition-all inline-block delay-75">K</span>
+                <span className="transition-all inline-block delay-100">i</span>
+                <span className="transition-all inline-block delay-150">d</span>
+                <span className="transition-all inline-block delay-200">s</span>
+              </a>
+ 
+green 
+ 
+text-orange
+ 
+text-blue
+ 
+text-secondary
+ 
+text-proRed
+ 
+     {/* Texto con gradiente de colores primarios de fondo para una categoria de kids */}
+ 
+<p className="font-bubbleGum font-bold text-4xl   ">
+               
+              </p>
+ 
+group-
+ 
+ transform
+ 
+group 
+ 
+animatedGradientText
+ 
+       className=""
+ 
+ className="group"
+ 
+group-
+ 
+     className="group"
+ 
+{/* Texto con gradiente de colores primarios de fondo para una categoria de kids */}
+ 
+<style>{animationStyles}</style>
+ 
+const animationStyles = `
+  @keyframes changeGradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animatedGradientText {
+    background: linear-gradient(90deg, #FFE66D 0% , #FF6B6B 50% , #00C9FF 100%);
+    background-size: 300% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: changeGradient 5s ease infinite;
+  }
+`;
+ 
+-right-10
+ 
+       <div>
+ 
+-top-20
+ 
+/[0.5]
+ 
+    // Oculta las flechas cuando llegas al principio o al final del slider
+ 
+/[0.5]
+ 
+/[0.5
+ 
+h-full
+ 
+    // Llama a handleSlideChange() después de que el Swiper se haya inicializado
+ 
+bg-black
+ 
+bg-black
+ 
+px-4
+ 
+ top-0
+ 
+op-0  
+ 
+h-full
+ 
+from-transparent to-white
+ 
+from-transparent to-white
+ 
+      {/* Añade más SwiperSlides según necesites */}
+ 
+bg-white 
+ 
+bg-black
+ 
+bg-black
+ 
+py-2
+ 
+ py-2 px-4
+ 
+ Atras
+ 
+  };
+ 
+  const SwiperNavButtons = () => {
+ 
+ return (
+    <div className="swiper-button-next" onClick={() => swiper.slideNext()}></div>
+  );
+ 
+  freeMode={true}
+ 
+import "swiper/css/navigation";
+
+ 
+import "swiper/css/navigation";
+ 
+import "./swiper-custom.css"; // Importa tu archivo CSS personalizado
+ 
+// Import Swiper styles
+ 
+px-4
+ 
+ px-4
+ 
+py-4
+ 
+relative 
+ 
+.swiper-button-prev.custom-prev,
+.swiper-button-next.custom-next {
+  /* Estilos personalizados */
+  width: 20px; /* Ancho más pequeño */
+  height: 20px; /* Altura más pequeña */
+  top: 50px; /* Mover hacia arriba */
+  background-color: blue; /* Color de fondo personalizado */
+}
+
+/* Estilos para el ícono de flecha dentro de las flechas de navegación */
+.swiper-button-prev.custom-prev::after,
+.swiper-button-next.custom-next::after {
+  font-size: 14px; /* Tamaño del ícono de flecha */
+  color: white; /* Color del ícono de flecha */
+}
+ 
+   navigation={true}
+ 
+navigation={true}
+ 
+
+        {/* Flecha de navegación personalizada */}
+ 
+       {/* Agrega más SwiperSlides con contenido similar aquí */}
+ 
+</div>
+ 
+  <div
+          className="z-50 swiper-button-next-custom absolute top-1/2 right-0 transform -translate-y-1/2 w-12 h-12 bg-black bg-opacity-50 flex items-center justify-center text-white cursor-pointer"
+          style={{ borderRadius: "50%" }}
+        >
+          <span>&gt;</span>
+        </div>
+        <div
+          className="z-50 swiper-button-prev-custom absolute top-1/2 left-0 transform -translate-y-1/2 w-12 h-12 bg-black bg-opacity-50 flex items-center justify-center text-white cursor-pointer"
+          style={{ borderRadius: "50%" }}
+        >
+          <span>&lt;</span>
+        </div>
+      
+ 
+</>
+ 
+  <>
+ 
+ <div className="relative">
+ 
+0
+ 
+ull
+ 
+bsolute right-15 
+ 
+right-0
+ 
+nset-0
+ 
+w-full 
+ 
+verflow-hidden
+ 
+rounded-lg 
+ 
+rounded-lg 
+ 
+rounded-lg
+ 
+2
+ 
+gap-52
+ 
+px
+ 
+px
+ 
+w-[20px]
+ 
+w-[20px]
+ 
+     ...
+ 
+https: 
+ 
+//
+ 
+  <div className=" slider-container">
+        <Slider {...settings}>
+          <div className="w-full h-full">
+            <div className="flex justify-center items-center">
+              <img
+                src="https://source.unsplash.com/random"
+                alt=""
+                className="block object-cover h-full w-full mx-4"
+              />
+            </div>
+          </div>
+          <div className="w-full h-full">
+            <div className="flex justify-center items-center">
+              <img
+                src="https://source.unsplash.com/random"
+                alt=""
+                className="block object-cover h-full w-full mx-4"
+              />
+            </div>
+          </div>
+          <div className="w-full h-full">
+            <div className="flex justify-center items-center">
+              <img
+                src="https://source.unsplash.com/random"
+                alt=""
+                className="block object-cover h-full w-full mx-4"
+              />
+            </div>
+          </div>
+        </Slider>
+      </div>
+ 
+var settings = {
+  infinite: true,
+  speed: 2000,
+  slidesToShow: 4,
+  arrows: true,
+};
+ 
+ const swiper = new Swiper(...)
+ 
+// import styles bundle
+ 
+h-[100px]
+ 
+ className=" "
+ 
+{" "}
+ 
+w-[1400px]
+ 
+ </div>
+ 
+<div>
+ 
+          <div className="px-5 object-cover h-[200px] ">
+ 
+     <div className="px-5 h-[200px]">
+ 
+         </div>
+ 
+    </div>
+ 
+   </div>
+ 
+      <div className="px-5 object-cover h-[200px] ">
+ 
+w-auto 
+ 
+w-auto
+ 
+w-auto
+ 
+bock h-full
+ 
+h-full
+ 
+  autoplaySpeed: 10,
+ 
+slidesToScroll: 3,
+ 
+    <img
+            src="https://source.unsplash.com/random"
+            alt=""
+            className="w-full bock h-full px-5"
+          />{" "}
+          <img
+            src="https://source.unsplash.com/random"
+            alt=""
+            className="w-full bock h-full px-5"
+          />
+ 
+  autoplay: true,
+ 
+*/}
+ 
+{/*
+ 
+*/}
+ 
+{/*
+ 
+h-[300px
+ 
+ <div className="slider-container"></div>
+ 
+   </div>
+ 
+ <div>
+ 
+ </div>
+ 
+     <div className="slider-container">
+ 
+import Slider from "react-slick";
+ 
+function SimpleSlider() {
+ 
+  );
+ 
+  return (
+ 
+ProductTitle
+ 
+const links = [{ label: "Perfil", url: "#" }];
+ 
+    <BreadCrumb links={links}></BreadCrumb>
+ 
+BreadCrumb></BreadCrumb>
+ 
+mb-2
+ 
+ustify-center
+ 
+     </div>
+ 
+   <div className="absolute  flex-col my-auto z-10 bottom-0 right-0">
+ 
+ <p className="text-nowrap">{category.description}</p>
+ 
+ translate-y-1/2 
+ 
+absolute
+ 
+right-16
+ 
+  updateAvailableColors(sizeName);
+ 
+  });
+ 
+?.variants
+ 
+ console.log(colorName, sizeName);
+ 
+.color
+ 
+console.log(colorName, sizeName);
+ 
+console.log(colorName);
+ 
+    handleColorClick();
+ 
+ize
+ 
+ //
+ 
+  setImageIndexes
+ 
+  const handleImageIndexes = (colorName) =>{
+
+  }
+ 
+    // Actualiza el estado de noStock utilizando los valores actuales de color y tamaño seleccionados
+ 
+ }}
+ 
+ bgImage="https://source.unsplash.com/random"
+      strength={500}
+      bgImageStyle={{
+        filter: "brightness(120%)",
+        objectFit: "cover",
+        objectPosition: "center center",
+ 
+,{},{}
+ 
+ // Agregar onClick y pasar el ID del filtro
+ 
+category
+ 
+category=${categoryId}&categoryName=${categoryName}
+ 
+null, null
+ 
+-0
+ 
+ml-6
+ 
+ {/*
+ 
+*/}
+ 
+/ Diferenciar los retrasos para cada categoría
+ 
+:category
+ 
+${parentId}
+ 
+    parentName ? :
+ 
+Parents
+ 
+Parents
+ 
+ categoryId
+ 
+ const categoryId =
+ 
+// Mantener el resto de los grupos sin cambios
+ 
+// Mapear sobre el estado anterior y actualizar solo la sección "Filtrar por categoria"
+ 
+ // Actualizar el estado filter con la respuesta de getAllParents
+ 
+texto
+ 
+/children
+ 
+id
+ 
+Products
+ 
+// Diferenciar los retrasos para cada categoría
+ 
+ficina
+ 
+olor="brown"
+ 
+  conso
+ 
+getAll/
+ 
+// Pasar la categoría seleccionada a la función getAllProducts
+ 
+ // Actualizar los productos según la respuesta del servidor
+ 
+getAll/
+ 
+getAll/
+ 
+getAll/
+ 
+10, 
+ 
+Products
+ 
+    if (selectedButton)
+ 
+Products
+ 
+// Ejecutar el efecto cuando cambie la categoría seleccionada
+ 
+/ Cambiar la categoría seleccionada al hacer clic en un botón
+ 
+/ Inicializar con la categoría por defecto
+ 
 2
  
 text-center
