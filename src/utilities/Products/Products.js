@@ -11,7 +11,7 @@ export const getAllProducts = async (
     const response =
       categoryName || categoryId
         ? await globalFetch(
-            `/products/getAll?limit=${limit}&page=${page}categoryId=${categoryId}&categoryName=${categoryName}&color=${filter?.color}&size=${filter?.size}&price=${filter?.minPrice}-${filter?.maxPrice}&sort=${filter?.sort}:${filter?.order}&news=${filter?.news}&sales=${filter?.sales}`,
+            `/products/getAll?limit=${limit}&page=${page}&categoryId=${categoryId}&categoryName=${categoryName}&color=${filter?.color}&size=${filter?.size}&price=${filter?.minPrice}-${filter?.maxPrice}&sort=${filter?.sort}:${filter?.order}&news=${filter?.news}&sales=${filter?.sales}`,
             "GET",
             null
           )

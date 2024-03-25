@@ -15,7 +15,7 @@ import {
 import { useParams } from "react-router-dom";
 import { ProductTitle } from "./ProductTitle";
 
-const CategoriaItem = ({ name, color, onClick, variant }) => {
+const NewCategoriaItem = ({ item }) => {
   const [hover, setHover] = useState(false);
 
   return (
@@ -23,67 +23,25 @@ const CategoriaItem = ({ name, color, onClick, variant }) => {
       className="flex items-center gap-3 cursor-pointer group"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      onClick={onClick}
     >
       <div
         className={`w-6 h-6 rounded-full text-[12px] flex justify-center items-center border ${
-          !color && "border"
-        } text-black/[0.6] border-black/[0.6] ${color}`}
-        style={{ backgroundColor: color }}
+          !item.color && "border"
+        } text-black/[0.6] border-black/[0.6] ${item.color}`}
+        style={{ backgroundColor: item.color }}
       >
         {hover && (
-          <span
-            className={
-              color ? `${variant ? "text-black" : "text-white"} ` : "text-black"
-            }
-          >
+          <span className={`${!item.variant ? "text-white" : "text-black"}`}>
             &#10004;
           </span>
         )}
       </div>
-      <p className="text-sm text-greyLetter group-hover:text-brown">{name}</p>
+      <p className="text-sm text-greyLetter group-hover:text-brown">
+        {item.name}
+      </p>
     </div>
   );
 };
-
-const Categoria = ({ titulo, items }) => (
-  <div>
-    <h2 className="mb-4">{titulo}</h2>
-    <div className="flex flex-col gap-2 cursor-pointer">
-      {items.map((item, index) => (
-        <CategoriaItem
-          key={index}
-          name={item.name}
-          color={item.color}
-          variant={item.variant}
-        />
-      ))}
-    </div>
-  </div>
-);
-
-const [filter, setFilter] = useState([
-  {
-    titulo: "Filtrar por Color",
-    type: "color",
-    items: [
-      { color: "bg-[#DEB887]/[0.7]", name: "Natural" },
-      { color: "bg-[#FAEBD7]/[0.7]", name: "Blanco antiguo", variant: true },
-      { color: "bg-[#87CEEB]/[0.7]", name: "Azul" },
-      { color: "bg-[#333333]/[0.7]", name: "Negro" },
-    ],
-  },
-  {
-    titulo: "Filtrar por tamaño",
-    type: "size",
-    items: [
-      { name: "Pequeño" },
-      { name: "Mediano" },
-      { name: "Grande" },
-      { name: "Unico" },
-    ],
-  },
-]);
 
 export const ProductList = () => {
   const [columnNumber, setColumnNumber] = useState(3);
@@ -106,6 +64,33 @@ export const ProductList = () => {
     setColumnNumber(number);
   };
 
+  const [newfilter, setNewFilter] = useState([
+    {
+      type: "color",
+      color: "bg-[#DEB887]/[0.7]",
+      name: "Natural",
+    },
+    {
+      type: "color",
+      color: "bg-[#87CEEB]/[0.7]",
+      name: "Azul",
+    },
+    {
+      type: "color",
+      color: "bg-[#333333]/[0.7]",
+      name: "Negro",
+    },
+    {
+      type: "color",
+      color: "bg-[#FAEBD7]/[0.7]",
+      name: "Blanco antiguo",
+      variant: true,
+    },
+    { type: "size", name: "Pequeño", color: "bg-white", variant: true },
+    { type: "size", name: "Mediano", color: "bg-white", variant: true },
+    { type: "size", name: "Grande", color: "bg-white", variant: true },
+    { type: "size", name: "Unico", color: "bg-white", variant: true },
+  ]);
   const [products, setProducts] = useState([]);
 
   const [limit, setLimit] = useState(12);
@@ -212,7 +197,7 @@ export const ProductList = () => {
   const { id } = useParams(":subCategory");
   useEffect(() => {
     setIsLoading(true);
-    getAllProducts(limit, pagination.page, id, category, filter).then((res) => {
+    getAllProducts(limit, pagination.page, id, category).then((res) => {
       const uniqueProducts = new Set([...products]);
       setPagination({
         hasNextPage: res.payload.hasNextPage,
@@ -244,25 +229,35 @@ export const ProductList = () => {
       ></ProductTitle>
       <Grid container spacing={2}>
         <Grid item xs={2.5} className="hidden 2xl:block">
-          {filter.map((categoria, index) => (
-            <div key={index}>
-              <Categoria
-                titulo={categoria.titulo}
-                items={categoria.items.map((item) => ({
-                  ...item,
-                }))}
-              />
-              {index < filter.length - 1 && (
-                <div className="my-5">
-                  <Divider variant="middle" />
-                </div>
-              )}
-            </div>
-          ))}
-
+          <h2 className="mb-4">Filtrar por Color</h2>
+          <div className="flex flex-col gap-2 cursor-pointer">
+            {newfilter
+              .filter((item) => item.type === "color")
+              .map((finalItem, index) => (
+                <NewCategoriaItem
+                  item={finalItem}
+                  key={index}
+                ></NewCategoriaItem>
+              ))}
+          </div>
           <div className="my-5">
             <Divider variant="middle" />
           </div>
+          <h2 className="mb-4">Filtrar por Tamaño</h2>
+          <div className="flex flex-col gap-2 cursor-pointer">
+            {newfilter
+              .filter((item) => item.type === "size")
+              .map((finalItem, index) => (
+                <NewCategoriaItem
+                  item={finalItem}
+                  key={index}
+                ></NewCategoriaItem>
+              ))}
+          </div>
+          <div className="my-5">
+            <Divider variant="middle" />
+          </div>
+
           <div className="mt-4 ">
             <h2 className="mb-4">Filtrar por precio</h2>
             <div className="w-[80%] ml-2">
