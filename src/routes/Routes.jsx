@@ -12,6 +12,7 @@ import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
 import { useLocation } from "react-router-dom";
 import ScrollToTop from "../utilities/ScrollToTop/ScrollToTop.jsx";
 import { ProductListPage } from "../pages/ProductListPage/ProductListPage.jsx";
+import { CartContext } from "../context/CartContext/Cartcontext.jsx";
 export default function AppRoutes() {
   const location = useLocation();
 
@@ -19,11 +20,17 @@ export default function AppRoutes() {
     useContext(UserContext);
   const [isChecking, setIsCheking] = useState(false);
 
+  const { getCart, currentCart } = useContext(CartContext);
+
   useEffect(() => {
     checkSession().finally(() => {
       setIsCheking(true);
     });
   }, [currentUser && currentUser._id]);
+
+  useEffect(() => {
+    getCart().then((res) => console.log(res));
+  }, [currentCart && currentCart._id]);
 
   return (
     <Routes location={location} key={location.pathname}>
@@ -34,6 +41,7 @@ export default function AppRoutes() {
       <Route path="/producto/:id" element={<ProductPage />} />
       <Route path="/productos" element={<ProductListPage />} />
       <Route path="/productos/:category" element={<ProductListPage />} />
+
       <Route
         path="/productos/:category/:subCategory"
         element={<ProductListPage />}

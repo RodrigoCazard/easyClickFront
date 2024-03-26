@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
+import { CartContext } from "../../../context/CartContext/Cartcontext";
 
-const BasicButton = ({ title, variant, fullWidth, full, small }) => {
+const BasicButton = ({ title, variant, fullWidth, full, small, product }) => {
   let buttonClassesStyles = {
     primary:
       "bg-brown text-white hover:border-brown hover:bg-white hover:text-brown font-octarineBold rounded-md",
@@ -11,8 +12,17 @@ const BasicButton = ({ title, variant, fullWidth, full, small }) => {
       "border-black text-black hover:bg-black hover:text-white font-octarineBold",
   };
 
+  const { addProduct } = useContext(CartContext);
+
+  const handleClick = () => {
+    if (product) {
+      addProduct(product);
+    }
+  };
+
   return full ? (
     <button
+      onClick={handleClick}
       className={`${fullWidth && "w-full"} ${
         variant ? buttonClassesStyles[variant] : buttonClassesStyles.default
       } transition duration-300 ease-in-out outline-none border-2 ${
@@ -24,6 +34,7 @@ const BasicButton = ({ title, variant, fullWidth, full, small }) => {
   ) : (
     <Link to={"/proximamente"}>
       <button
+        onClick={handleClick}
         className={`${fullWidth && "w-full"}   ${
           !variant
             ? "border-black text-gray-800 hover:bg-black hover:text-white font-octarineBold"

@@ -16,7 +16,7 @@ const ProductDetails = ({ variant, paramId }) => {
   const [originalPrice, setOriginalPrice] = useState(0);
   const [productPrice, setProductPrice] = useState(0);
   const [noStock, setNoStock] = useState("");
-
+  const [selectedColorHex, setSelectedColorHex] = useState("");
   const [imageIndexes, setImageIndexes] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -32,6 +32,7 @@ const ProductDetails = ({ variant, paramId }) => {
     imgs: [],
     discount: 0,
     status: true,
+    _id: "",
   });
 
   useEffect(() => {
@@ -39,6 +40,7 @@ const ProductDetails = ({ variant, paramId }) => {
     const finalId = id || paramId;
     globalFetch(`/products/getOne/${finalId}`, "GET").then((res) => {
       setProduct({
+        _id: res.payload._id,
         category: res.payload.category.name,
         name: res.payload.title,
         description: res.payload.description,
@@ -51,8 +53,10 @@ const ProductDetails = ({ variant, paramId }) => {
 
       const firstSize = res.payload.sizes[0]?.size;
       const firstColor = res.payload.sizes[0]?.variants[0]?.color;
+      const firstColorHex = res.payload.sizes[0]?.variants[0]?.colorHex;
       setSelectedSize(firstSize);
       setSelectedColor(firstColor);
+      setSelectedColorHex(firstColorHex);
       console.log(res.payload.sizes);
       setAvailableColors(
         res.payload.sizes[0]?.variants?.map((variant) => ({
@@ -83,8 +87,9 @@ const ProductDetails = ({ variant, paramId }) => {
     }
   }, [selectedColor, selectedSize]);
 
-  const handleColorClick = (colorName) => {
+  const handleColorClick = (colorName, colorHex) => {
     setSelectedColor(colorName);
+    setSelectedColorHex(colorHex);
   };
 
   const handleSizeClick = (sizeName) => {
@@ -100,7 +105,10 @@ const ProductDetails = ({ variant, paramId }) => {
     setSelectedSize(sizeName);
     const colorName = product.sizes.find((product) => product.size === sizeName)
       .variants[0].color;
+    const colorHex = product.sizes.find((product) => product.size === sizeName)
+      .variants[0].colorHex;
     setSelectedColor(colorName);
+    setSelectedColorHex(colorHex);
   };
 
   const handleStockClick = (colorName, sizeName) => {
@@ -250,7 +258,7 @@ const ProductDetails = ({ variant, paramId }) => {
                         key={color.name}
                         className={`relative rounded-full w-9 h-9 cursor-pointer`}
                         style={{ backgroundColor: color.hex }}
-                        onClick={() => handleColorClick(color.name)}
+                        onClick={() => handleColorClick(color.name, color.hex)}
                       >
                         {selectedColor === color.name && (
                           <svg
@@ -274,7 +282,15 @@ const ProductDetails = ({ variant, paramId }) => {
               <div>
                 {product.status && noStock && (
                   <p className="mb-5">
-                    <ProductCounter></ProductCounter>
+                    <ProductCounter
+                      product={{
+                        productId: product._id,
+                        color: selectedColor,
+                        colorHex: selectedColorHex,
+                        size: selectedSize,
+                        price: productPrice,
+                      }}
+                    ></ProductCounter>
                   </p>
                 )}
 
