@@ -17,6 +17,8 @@ const BasicButton = ({ title, variant, fullWidth, full, small, product }) => {
   const handleClick = () => {
     if (product) {
       addProduct(product);
+    } else {
+      console.log("No hay producto");
     }
   };
 
