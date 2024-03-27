@@ -32,7 +32,6 @@
   src: url("../public/assets/fonts/noto/NotoSansSC-Bold.ttf");
 }
 
-
 @font-face {
   font-family: "NotoSemiBold";
   src: url("../public/assets/fonts/noto/NotoSansSC-SemiBold.ttf");
@@ -47,7 +46,6 @@
   font-family: "NotoThin";
   src: url("../public/assets/fonts/noto/NotoSansSC-Thin.ttf");
 }
-
 
 @font-face {
   font-family: "BaskervilleRegular";

@@ -53,7 +53,6 @@ export const UserProvider = ({ children }) => {
         null,
         userData
       );
-      console.log(response);
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         const payload = response.payload;
@@ -86,7 +85,6 @@ export const UserProvider = ({ children }) => {
         token,
         userData
       );
-      console.log(response);
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         const payload = response.payload;
@@ -210,7 +208,6 @@ export const UserProvider = ({ children }) => {
   const logout = async () => {
     const response = await globalFetch(`/users/logout`, "GET");
 
-    console.log(response);
     toast.success("Sesión cerrada correctamente");
     setCurrentUser(null);
     setToken(null);

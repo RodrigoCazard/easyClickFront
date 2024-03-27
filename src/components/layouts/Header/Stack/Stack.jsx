@@ -140,12 +140,6 @@ export default function DividerStack() {
                 backgroundColor: "transparent",
               }}
             >
-              <p className="font-bubbleGum font-bold text-4xl animatedGradientText transition-all  group flex gap-1">
-                <span className=" transition-all  ">K</span>
-                <span className=" transition-all ">i</span>
-                <span className=" transition-all ">d</span>
-                <span className=" transition-all ">s</span>
-              </p>
               <p className="font-bubbleGum font-bold text-4xl transition-all   group flex gap-1">
                 <span className="text-proRed transition-all group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-75">
                   K
@@ -159,6 +153,23 @@ export default function DividerStack() {
                 <span className="text-orange transition-all group-hover:-translate-y-1 group-hover:scale-125 duration-300 inline-block delay-200">
                   s
                 </span>
+              </p>
+            </Item>
+          </Link>
+          <Link to={"/productos/kids"}>
+            <Item
+              sx={{
+                borderRadius: "0px",
+                outline: "none",
+                boxShadow: "none",
+                backgroundColor: "transparent",
+              }}
+            >
+              <p className="font-bubbleGum font-bold text-4xl animatedGradientText transition-all  group flex gap-1">
+                <span className=" transition-all  ">K</span>
+                <span className=" transition-all ">i</span>
+                <span className=" transition-all ">d</span>
+                <span className=" transition-all ">s</span>
               </p>
             </Item>
           </Link>

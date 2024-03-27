@@ -51,10 +51,9 @@ export const CartProvider = ({ children }) => {
         message: response.message,
         errors: response.errors,
       };
-    } catch {
-      toast.error("Algo salio mal, intente nuevamente");
+    } catch (e) {
       return {
-        errors: "Algo salio mal, intente nuevamente",
+        errors: e + "Algo salio mal, intente nuevamente",
       };
     }
   };
@@ -70,7 +69,7 @@ export const CartProvider = ({ children }) => {
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         setCurrentCart(response.payload);
-        toast.success("Producto eliminado correctamente");
+        toast.warning("Producto eliminado correctamente");
         return { message: response.message };
       }
       return {

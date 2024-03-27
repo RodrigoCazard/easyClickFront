@@ -11,8 +11,16 @@ const links = [{ label: "Productos", url: "#" }];
 import { motion } from "framer-motion";
 
 import { Divider } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import EastOutlinedIcon from "@mui/icons-material/EastOutlined";
 
 const ProductPage = () => {
+  const navigate = useNavigate();
+
+  const handleGoBack = () => {
+    navigate(-1);
+  };
+
   return (
     <motion.div
       className="overflow-hidden"
@@ -21,7 +29,29 @@ const ProductPage = () => {
       transition={{ duration: 0.5 }}
     >
       <Navbar variant={"perfil"} />
-      <BreadCrumb links={links} />
+
+      <div className="mb-10 mx-12 lg:mb-0 container">
+        <div
+          onClick={handleGoBack}
+          className="text-base mt-14 font-baskervilleItalic flex items-center mb-8 lg:mb-0 cursor-pointer hover:-translate-x-2 transition "
+        >
+          <EastOutlinedIcon
+            style={{
+              rotate: "180deg",
+              color: "gray",
+              marginRight: "10px",
+            }}
+          />
+          <p className={`mt-1 `}>Volver</p>
+        </div>
+
+        <div className="h-fit lg:h-[300px] flex items-center justify-between   ">
+          <div className="lg:text-7xl text-4xl relative z-20 font-baskervilleRegular capitalize ">
+            <h2 className={`mb-0 sm:mb-12 lg:mb-0 `}>Detalles del productos</h2>
+          </div>
+        </div>
+        <hr className="mb-6 hidden sm:block" />
+      </div>
 
       <Section
         content={

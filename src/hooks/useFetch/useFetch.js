@@ -35,7 +35,7 @@
 }; */
 
 export const globalFetch = async (ENDPOINT, METHOD, TOKEN, BODY) => {
-  const url = import.meta.env.VITE_APP_API_URL_PROD;
+  const url = import.meta.env.VITE_APP_API_URL_DEV;
   try {
     const options = {
       method: METHOD,

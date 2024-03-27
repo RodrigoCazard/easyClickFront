@@ -102,7 +102,7 @@ export const ProductTitle = ({ category, parentName, subCategories }) => {
         <Grid
           item
           xs={4}
-          className="text-7xl relative z-20 font-baskervilleRegular capitalize "
+          className="lg:text-7xl text-5xl relative z-20 font-baskervilleRegular capitalize "
         >
           <h2 className={`mb-12 lg:mb-0 ${variant && "font-bubbleGum"}`}>
             {" "}

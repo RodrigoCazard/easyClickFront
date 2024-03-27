@@ -14,8 +14,8 @@ function ProductFullSlider({ variant, imgs, discount, imageIndexes }) {
   let sliderRef2 = useRef(null);
 
   useEffect(() => {
-    if (sliderRef1 && imageIndexes.length > 0) {
-      sliderRef1.slickGoTo(imageIndexes[0]);
+    if (sliderRef1) {
+      sliderRef1.slickGoTo(imageIndexes);
     }
   }, [sliderRef1, imageIndexes]);
 

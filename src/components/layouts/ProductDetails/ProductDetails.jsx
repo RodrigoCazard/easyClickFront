@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { CircularProgress, Grid } from "@mui/material";
-import { Rating } from "@material-tailwind/react";
+import { CircularProgress, Grid, Rating } from "@mui/material";
+
 import ProductCounter from "./ProductCounter";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
@@ -9,7 +9,7 @@ import Section from "../Section/Section";
 import { Link, useParams } from "react-router-dom";
 import { globalFetch } from "../../../hooks/useFetch/useFetch";
 
-const ProductDetails = ({ variant, paramId }) => {
+const ProductDetails = ({ variant, paramId, handleOpen }) => {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [availableColors, setAvailableColors] = useState([]);
@@ -17,11 +17,10 @@ const ProductDetails = ({ variant, paramId }) => {
   const [productPrice, setProductPrice] = useState(0);
   const [noStock, setNoStock] = useState("");
   const [selectedColorHex, setSelectedColorHex] = useState("");
-  const [imageIndexes, setImageIndexes] = useState([]);
+  const [imageIndexes, setImageIndexes] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
 
   const { id } = useParams();
-  const url = import.meta.env.VITE_APP_API_URL_PROD;
 
   const [product, setProduct] = useState({
     category: "",
@@ -33,6 +32,7 @@ const ProductDetails = ({ variant, paramId }) => {
     discount: 0,
     status: true,
     _id: "",
+    rate: 0,
   });
 
   useEffect(() => {
@@ -49,6 +49,7 @@ const ProductDetails = ({ variant, paramId }) => {
         imgs: res.payload.images,
         discount: res.payload.discount,
         status: res.payload.status,
+        rate: res.payload.reviews.rate,
       });
 
       const firstSize = res.payload.sizes[0]?.size;
@@ -57,7 +58,7 @@ const ProductDetails = ({ variant, paramId }) => {
       setSelectedSize(firstSize);
       setSelectedColor(firstColor);
       setSelectedColorHex(firstColorHex);
-      console.log(res.payload.sizes);
+
       setAvailableColors(
         res.payload.sizes[0]?.variants?.map((variant) => ({
           name: variant.color,
@@ -118,8 +119,12 @@ const ProductDetails = ({ variant, paramId }) => {
         .variants.find((i) => i.color === colorName)?.status
     );
     updatePriceForSelection(sizeName);
-    // console.log(colorName);
-    // console.log(product.imgs.findIndex((img) => img.color === colorName));
+
+    handleImageIndex(product.imgs.findIndex((img) => img.color === colorName));
+  };
+
+  const handleImageIndex = (index) => {
+    setImageIndexes(index);
   };
 
   const updatePriceForSelection = (sizeName) => {
@@ -138,19 +143,9 @@ const ProductDetails = ({ variant, paramId }) => {
 
   return (
     <div>
-      {!variant && (
-        <>
-          <div className="mb-16 flex flex-wrap  gap-8 justify-center md:justify-between  items-center outline-none py-2 pb-12 pt-12 border-gray-200">
-            <div>
-              <h2 className="text-5xl ">Detalles del producto</h2>
-            </div>
-          </div>
-        </>
-      )}
-
       {isLoading ? (
         <div className="flex justify-center">
-          <CircularProgress></CircularProgress>
+          <CircularProgress color="warning"></CircularProgress>
         </div>
       ) : (
         <Grid container spacing={!variant ? { md: 2, lg: 10 } : { md: 2 }}>
@@ -176,7 +171,14 @@ const ProductDetails = ({ variant, paramId }) => {
                   >
                     {product.name}
                   </Link>
-                  {!variant && <Rating value={4} readonly />}
+                  {!variant && (
+                    <Rating
+                      name="half-rating-read"
+                      defaultValue={product.rate}
+                      precision={0.1}
+                      readOnly
+                    />
+                  )}
                 </div>
                 <div
                   className={`flex justify-between flex-wrap items-center gap-4 text-greyLetter ${
@@ -283,6 +285,7 @@ const ProductDetails = ({ variant, paramId }) => {
                 {product.status && noStock && (
                   <p className="mb-5">
                     <ProductCounter
+                      handleOpen={handleOpen}
                       product={{
                         productId: product._id,
                         color: selectedColor,

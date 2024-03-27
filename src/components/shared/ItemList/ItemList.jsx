@@ -73,12 +73,10 @@ const ItemList = () => {
 
     getAll(selectedButton)
       .then((res) => {
-        console.log(res);
         setProducts(res.payload.docs);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.error("Error fetching products:", error);
         setIsLoading(false);
       });
   }, [selectedButton]);
@@ -97,10 +95,11 @@ const ItemList = () => {
           {buttons.map((button) => (
             <button
               key={button.id}
-              className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${selectedButton === button.id
-                ? " border-black "
-                : "border-transparent "
-                }`}
+              className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${
+                selectedButton === button.id
+                  ? " border-black "
+                  : "border-transparent "
+              }`}
               onClick={() => handleButtonClick(button.id)}
             >
               {button.label}

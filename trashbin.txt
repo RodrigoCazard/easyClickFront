@@ -1,3 +1,13 @@
+ // hola
+ 
+console.log(item);
+ 
+olor:
+ 
+  size: 
+ 
+productID: 
+ 
     console.log(product);
  
 item.product._id

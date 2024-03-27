@@ -59,7 +59,6 @@ const PaginaInicioSesionRegistro = () => {
 
         login(userToLogin)
           .then((res) => {
-            console.log(res);
             if (!res.errors) {
               toast.success(res.message);
               navigate("/");
@@ -90,7 +89,6 @@ const PaginaInicioSesionRegistro = () => {
       } else {
         register(userToRegister)
           .then((res) => {
-            console.log(res);
             if (!res.errors) {
               toast.success(res.message);
               handleShowRegister();
@@ -158,7 +156,7 @@ const PaginaInicioSesionRegistro = () => {
       className="flex flex-col md:flex-row  h-screen relative overflow-x-hidden overflow-y-scroll"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 1 }}
     >
       {isLoading && (
         <Backdrop

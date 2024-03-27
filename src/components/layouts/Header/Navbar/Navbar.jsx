@@ -13,7 +13,7 @@ const Navbar = ({ variant }) => {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollPos = window.scrollY;
-      const isScrolled = currentScrollPos > 100;
+      const isScrolled = currentScrollPos > 10;
       const visible = prevScrollPos > currentScrollPos || !isScrolled;
 
       setPrevScrollPos(currentScrollPos);
@@ -29,13 +29,17 @@ const Navbar = ({ variant }) => {
   }, [prevScrollPos]);
 
   return (
-    <>
+    <div className={`${variant && "h-24"} `}>
       <div
-        className={` flex w-screen justify-between z-50  border-b-2 px-4 md:px-12  py-4 ${!variant ? "transition" : "transition-none"
-          } duration-300 ease-in  ${fondoNegro ? "shadow-md" : ""} ${!visible ? "-translate-y-full" : "translate-y-0"
-          } `}
+        className={` flex items-center w-screen justify-between z-50 transition-all  ${
+          variant ? "border-b-0" : "border-b-2"
+        } px-4 md:px-12 ${
+          fondoNegro ? "py-1 " : "py-4 "
+        }   duration-300 ease-in  ${variant ? "shadow-md" : ""} ${
+          !visible ? "-translate-y-full" : "translate-y-0"
+        } `}
         style={{
-          position: variant ? "relative" : "fixed",
+          position: "fixed",
 
           backgroundColor: fondoNegro ? "white" : "transparent",
         }}
@@ -46,8 +50,6 @@ const Navbar = ({ variant }) => {
           </Link>
         </div>
 
-
-
         <div className="flex items-center justify-center">
           <DividerStack variant={variant} />
         </div>
@@ -56,7 +58,7 @@ const Navbar = ({ variant }) => {
           <StackCart variant={variant} />
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
