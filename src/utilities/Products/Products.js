@@ -13,10 +13,12 @@ export const getAllProducts = async (
     const newNews = filter.news.length || "";
     const newSales = filter.sales.length || "";
 
+    const newCategoryName = categoryName.split(" ").join("_");
+
     const response =
       categoryName || categoryId
         ? await globalFetch(
-            `/products/getAll?limit=${limit}&page=${page}&categoryId=${categoryId}&categoryName=${categoryName}&color=${newColors}&size=${newSizes}&price=${filter?.minPrice}-${filter?.maxPrice}&sort=${filter?.sort}&news=${newNews}&sales=${newSales}`,
+            `/products/getAll?limit=${limit}&page=${page}&categoryId=${categoryId}&categoryName=${newCategoryName}&color=${newColors}&size=${newSizes}&price=${filter?.minPrice}-${filter?.maxPrice}&sort=${filter?.sort}&news=${newNews}&sales=${newSales}`,
             "GET",
             null
           )
