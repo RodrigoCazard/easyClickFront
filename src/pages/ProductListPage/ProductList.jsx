@@ -194,6 +194,7 @@ export const ProductList = () => {
 
     !category
       ? getAllProducts(limit, pagination.page, activeFilters).then((res) => {
+          console.log(res);
           setProducts([]); // Limpiar productos existentes antes de establecer los nuevos
           setPagination({
             hasNextPage: res.payload.hasNextPage,

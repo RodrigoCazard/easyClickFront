@@ -20,17 +20,6 @@ import {
 import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 import { CartContext } from "../../../context/CartContext/Cartcontext";
 const ItemCard = ({ product, paramId, variant }) => {
-  const { addProduct } = useContext(CartContext);
-
-  const addToCart = () => {
-    // const newProduct = {
-    //   _id: product._id,
-    //   color: product.available_color[0].name,
-    //   hex: product.available_color[0].hex
-    // };
-    // addProduct(newProduct);
-  };
-
   const isNewProduct = () => {
     const currentDate = new Date(); // Obtener la fecha actual
     const productDate = new Date(product.date_created);
@@ -157,7 +146,7 @@ const ItemCard = ({ product, paramId, variant }) => {
         </Link>
 
         <div className="absolute  inset-0 flex flex-col justify-between items-center transition-opacity duration-500 ease-in-out opacity-0 group-hover:opacity-100 cursor-pointer">
-          {product.status && (
+          {/* {product.status && (
             <div className="absolute -top-5 pt-5 flex flex-col justify-end items-end w-full px-4 ">
               <button
                 onClick={handleOpen}
@@ -171,12 +160,10 @@ const ItemCard = ({ product, paramId, variant }) => {
                 />
               </button>
             </div>
-          )}
+          )} */}
 
           <div
-            className={`absolute ${
-              product.status ? "-top-5 pt-16" : " "
-            }  flex flex-col justify-end items-end w-full px-4 `}
+            className={`absolute  flex flex-col justify-end items-end w-full px-4 `}
           >
             <button className="bg-white p-2 rounded-full flex mb-2 transition-all duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg hover:scale-125">
               <FavoriteBorderOutlinedIcon
@@ -190,7 +177,7 @@ const ItemCard = ({ product, paramId, variant }) => {
 
           {product.status && (
             <button
-              onClick={addToCart}
+              onClick={handleOpen}
               className="border-black text-white bg-black duration-500 ease-in-out outline-none border-2  px-6 py-3 text-sm absolute bottom-0 transition-all transform translate-y-full group-hover:-translate-y-0 w-full font-notoBold opacity-0 group-hover:opacity-100 hover:scale-110"
             >
               <p>
@@ -251,7 +238,7 @@ const ItemCard = ({ product, paramId, variant }) => {
                   product.discount ? "ml-3" : "ml-0"
                 }`}
               >
-                $
+                <span className={`text-gray-800 font-notoBold `}>Desde </span>$
                 {Math.abs(
                   (product.min_price * product.discount) / 100 -
                     product.min_price

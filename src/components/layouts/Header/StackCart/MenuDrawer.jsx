@@ -29,11 +29,10 @@ export function MenuDrawer() {
 
   useEffect(() => {
     getAllParents().then((res) => setCategories(res.payload));
-  });
+  }, []);
 
   const [isOpen, setIsOpen] = useState(false);
 
-  // Función para prevenir el scroll cuando la sidebar está abierta
   const toggleBodyScroll = (lock) => {
     if (lock) {
       document.body.style.overflow = "hidden";

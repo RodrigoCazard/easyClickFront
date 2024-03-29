@@ -69,6 +69,7 @@ const ProductPage = () => {
         content={<ItemList></ItemList>}
       ></Section> */}
 
+      <ItemList variant></ItemList>
       <Footer></Footer>
     </motion.div>
   );

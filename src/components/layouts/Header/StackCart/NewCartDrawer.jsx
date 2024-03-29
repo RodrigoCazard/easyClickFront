@@ -115,7 +115,7 @@ export const NewCartDrawer = () => {
                               <button
                                 onClick={() => removeToCart({ item })}
                                 type="button"
-                                className="font-bold hover:text-proRed hover:scale-110 transition text-proRed/[0.7]"
+                                className="font-bold hover:text-proRed hover:scale-110 transition text-proRed/[0.7] z-50"
                               >
                                 Eliminar
                               </button>

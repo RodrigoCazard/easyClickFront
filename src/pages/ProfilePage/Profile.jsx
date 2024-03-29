@@ -6,7 +6,7 @@ import {
   ListItemButton,
   ListItemText,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import ProfileSection from "./ProfileSection.jsx";
 
 import { motion } from "framer-motion";
@@ -28,8 +28,12 @@ import { DashboardSection } from "./Sections/DashboardSection.jsx";
 import { OrderSection } from "./Sections/OrderSection.jsx";
 import { FavoriteSection } from "./Sections/FavoriteSection.jsx";
 import { PersonalInfoSection } from "./Sections/PersonalInfoSection.jsx";
+import { UserContext } from "../../context/UserContext/UserContext.jsx";
+import { useNavigate } from "react-router-dom";
 
 const ProfileList = ({ handleChangePage, pageState }) => {
+  const { logout } = useContext(UserContext);
+  const navigate = useNavigate();
   const pages = [
     {
       index: 1,
@@ -60,8 +64,9 @@ const ProfileList = ({ handleChangePage, pageState }) => {
         <>
           <ListItem
             key={page.index}
-            className={`my-1  ${pageState === page.index ? "text-brown" : "text-black"
-              }`}
+            className={`my-1  ${
+              pageState === page.index ? "text-brown" : "text-black"
+            }`}
           >
             <ListItemButton
               onClick={() => {
@@ -75,7 +80,13 @@ const ProfileList = ({ handleChangePage, pageState }) => {
           <Divider variant="middle" className="opacity-50"></Divider>
         </>
       ))}
-      <ListItem key={6}>
+      <ListItem
+        key={6}
+        onClick={() => {
+          logout();
+          navigate("/");
+        }}
+      >
         <ListItemButton>
           <ListItemPrefix>
             <PowerSettingsNewOutlinedIcon></PowerSettingsNewOutlinedIcon>{" "}

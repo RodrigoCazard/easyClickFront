@@ -15,6 +15,7 @@ import { UserProvider } from "./context/UserContext/UserContext.jsx";
 import { CartProvider } from "./context/CartContext/Cartcontext.jsx";
 import { CartDrawerProvider } from "./context/CartDrawerContext/CartDrawerContext.jsx";
 import { NewCartDrawer } from "./components/layouts/Header/StackCart/NewCartDrawer.jsx";
+import { SessionProvider } from "./context/SessionContext/SessionContext.jsx";
 
 function App() {
   useEffect(() => {
@@ -22,33 +23,35 @@ function App() {
   }, []);
 
   return (
-    <UserProvider>
-      <CartProvider>
-        <CartDrawerProvider>
-          <HashRouter>
-            <ScrollToTop />
-            <AnimatePresence mode="wait">
-              <AppRoutes />
-              <NewCartDrawer></NewCartDrawer>
-              <ToastContainer
-                className={"w-fit text-base md:text-base"}
-                position="bottom-left"
-                autoClose={5000}
-                hideProgressBar={false}
-                newestOnTop={false}
-                closeOnClick
-                rtl={false}
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="light"
-                transition:Slide
-              />
-            </AnimatePresence>
-          </HashRouter>
-        </CartDrawerProvider>
-      </CartProvider>
-    </UserProvider>
+    <CartProvider>
+      <SessionProvider>
+        <UserProvider>
+          <CartDrawerProvider>
+            <HashRouter>
+              <ScrollToTop />
+              <AnimatePresence mode="wait">
+                <AppRoutes />
+                <NewCartDrawer></NewCartDrawer>
+                <ToastContainer
+                  className={"w-fit text-base md:text-base"}
+                  position="bottom-left"
+                  autoClose={5000}
+                  hideProgressBar={false}
+                  newestOnTop={false}
+                  closeOnClick
+                  rtl={false}
+                  pauseOnFocusLoss
+                  draggable
+                  pauseOnHover
+                  theme="light"
+                  transition:Slide
+                />
+              </AnimatePresence>
+            </HashRouter>
+          </CartDrawerProvider>
+        </UserProvider>
+      </SessionProvider>
+    </CartProvider>
   );
 }
 

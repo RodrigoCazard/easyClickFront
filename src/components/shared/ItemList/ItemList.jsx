@@ -5,6 +5,7 @@ import Slider from "react-slick";
 import { useEffect, useState } from "react";
 import { getAll, getAllProducts } from "../../../utilities/Products/Products";
 import { CircularProgress } from "@mui/material";
+import { Link } from "react-router-dom";
 
 var settings = {
   infinite: true,
@@ -63,7 +64,7 @@ const buttons = [
   },
 ];
 
-const ItemList = () => {
+const ItemList = ({ variant }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [products, setProducts] = useState([]);
   const [selectedButton, setSelectedButton] = useState("new");
@@ -88,24 +89,30 @@ const ItemList = () => {
   return (
     <>
       <div className="flex justify-center flex-col items-center">
-        <p className="text-3xl uppercase  text-brownHover pb-1">
-          Nuestros productos
+        <p
+          className={` text-3xl uppercase  text-brownHover pb-1 ${
+            variant && "mb-10"
+          } `}
+        >
+          {!variant ? "Nuestros productos" : "Relacionados"}
         </p>
-        <div className="flex gap-2 mb-10 mt-5 ">
-          {buttons.map((button) => (
-            <button
-              key={button.id}
-              className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${
-                selectedButton === button.id
-                  ? " border-black "
-                  : "border-transparent "
-              }`}
-              onClick={() => handleButtonClick(button.id)}
-            >
-              {button.label}
-            </button>
-          ))}
-        </div>
+        {!variant && (
+          <div className="flex gap-2 mb-10 mt-5 ">
+            {buttons.map((button) => (
+              <button
+                key={button.id}
+                className={`h-14 px-10 text-xl font-bold pb-2 border-b-[3px] transition duration-500 ${
+                  selectedButton === button.id
+                    ? " border-black "
+                    : "border-transparent "
+                }`}
+                onClick={() => handleButtonClick(button.id)}
+              >
+                {button.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       {isLoading ? (
         <div className="flex justify-center items-center">
@@ -124,9 +131,12 @@ const ItemList = () => {
         </Slider>
       )}
 
-      <div className={`text-center mt-10`}>
-        <BasicButton title={"Más productos"}></BasicButton>
-      </div>
+      <Link
+        to={"/productos"}
+        className={`flex w-100 justify-center mt-10 ${variant && "mb-40"}`}
+      >
+        <BasicButton full title={"Más productos"}></BasicButton>
+      </Link>
     </>
   );
 };

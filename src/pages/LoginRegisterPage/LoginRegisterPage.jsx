@@ -12,6 +12,7 @@ import {
   validateUserLogin,
   validateUserRegistration,
 } from "../../utilities/Validation/inputValidation.js";
+import { SessionContext } from "../../context/SessionContext/SessionContext.jsx";
 const PaginaInicioSesionRegistro = () => {
   const navigate = useNavigate();
 
@@ -19,6 +20,8 @@ const PaginaInicioSesionRegistro = () => {
   const isRegistering = location.state || false;
 
   const { register, login } = useContext(UserContext);
+
+  const { deleteSession, createSession } = useContext(SessionContext);
 
   const [isLoading, setIsLoading] = useState(false);
   const [showRegister, setShowRegister] = useState(isRegistering || false);
@@ -60,6 +63,9 @@ const PaginaInicioSesionRegistro = () => {
         login(userToLogin)
           .then((res) => {
             if (!res.errors) {
+              deleteSession().then((res) => {
+                res && createSession().then((res) => console.log(res));
+              });
               toast.success(res.message);
               navigate("/");
               setUserToLogin({

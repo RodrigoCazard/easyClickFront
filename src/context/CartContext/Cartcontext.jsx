@@ -87,9 +87,9 @@ export const CartProvider = ({ children }) => {
   return (
     <CartContext.Provider
       value={{
+        getCart,
         removeProduct,
         currentCart,
-        getCart,
         addProduct,
       }}
     >
