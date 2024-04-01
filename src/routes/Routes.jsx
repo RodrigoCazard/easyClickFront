@@ -14,6 +14,7 @@ import ScrollToTop from "../utilities/ScrollToTop/ScrollToTop.jsx";
 import { ProductListPage } from "../pages/ProductListPage/ProductListPage.jsx";
 import { CartContext } from "../context/CartContext/Cartcontext.jsx";
 import { SessionContext } from "../context/SessionContext/SessionContext.jsx";
+import { CheckoutPage } from "../pages/CheckoutPage/CheckoutPage.jsx";
 export default function AppRoutes() {
   const location = useLocation();
 
@@ -53,7 +54,7 @@ export default function AppRoutes() {
       <Route path="/producto/:id" element={<ProductPage />} />
       <Route path="/productos" element={<ProductListPage />} />
       <Route path="/productos/:category" element={<ProductListPage />} />
-
+      <Route path="/checkout" element={<CheckoutPage />} />
       <Route
         path="/productos/:category/:subCategory"
         element={<ProductListPage />}
