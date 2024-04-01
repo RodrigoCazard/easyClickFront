@@ -7,7 +7,7 @@ import { SessionContext } from "../SessionContext/SessionContext";
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const { deleteSession, createSession } = useContext(SessionContext);
+  const { updateSession } = useContext(SessionContext);
 
   const [currentUser, setCurrentUser] = useState(null);
 
@@ -211,9 +211,9 @@ export const UserProvider = ({ children }) => {
   const logout = async () => {
     const response = await globalFetch(`/users/logout`, "GET");
 
-    deleteSession().then((res) => {
-      res && createSession().then((res) => console.log(res));
-    });
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      updateSession();
+    }
 
     toast.success("Sesión cerrada correctamente");
     setCurrentUser(null);
