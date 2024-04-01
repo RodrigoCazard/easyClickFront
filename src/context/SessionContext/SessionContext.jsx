@@ -24,7 +24,7 @@ export const SessionProvider = ({ children }) => {
     const response = await globalFetch(`/sessions/getSession`, "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      getCart().then((res) => console.log(res));
+      console.log(response);
     }
 
     return response;
