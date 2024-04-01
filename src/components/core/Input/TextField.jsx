@@ -8,12 +8,13 @@ export const TextField = ({
   onChange,
   small,
   noRequired,
+  variant,
 }) => {
   const handleOnchange = (e) => {
     onChange(e);
   };
   return (
-    <div className="mb-4">
+    <div className={`${variant ? "mb-0" : "mb-4"}`}>
       <label className="block text-gray-700">
         {label}
         {!noRequired && <span className="text-proRed ">*</span>}
@@ -25,7 +26,9 @@ export const TextField = ({
         value={value}
         onChange={handleOnchange}
         placeholder={placeholder}
-        className="w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none"
+        className={`${
+          variant && "bg-white  "
+        } w-full px-4 py-3 rounded-lg bg-gray-200 mt-2 border-2 focus:border-black focus:bg-white focus:outline-none`}
         autoComplete
       />
       <small className="text-greyLetter">{small}</small>

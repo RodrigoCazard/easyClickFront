@@ -1,6 +1,8 @@
 import React, { useContext, useState } from "react";
 import { CartContext } from "../../../context/CartContext/Cartcontext";
 import { Backdrop, CircularProgress } from "@mui/material";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export const CartItem = ({ item }) => {
   const { removeProduct } = useContext(CartContext);
