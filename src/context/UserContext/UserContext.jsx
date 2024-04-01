@@ -1,11 +1,14 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 import { globalFetch } from "../../hooks/useFetch/useFetch";
 import { toast } from "react-toastify";
+import { SessionContext } from "../SessionContext/SessionContext";
 
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
+  const { deleteSession, createSession } = useContext(SessionContext);
+
   const [currentUser, setCurrentUser] = useState(null);
 
   const [token, setToken] = useState(null);
@@ -53,7 +56,6 @@ export const UserProvider = ({ children }) => {
         null,
         userData
       );
-      console.log(response);
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         const payload = response.payload;
@@ -86,7 +88,6 @@ export const UserProvider = ({ children }) => {
         token,
         userData
       );
-      console.log(response);
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         const payload = response.payload;
@@ -210,7 +211,10 @@ export const UserProvider = ({ children }) => {
   const logout = async () => {
     const response = await globalFetch(`/users/logout`, "GET");
 
-    console.log(response);
+    deleteSession().then((res) => {
+      res && createSession().then((res) => console.log(res));
+    });
+
     toast.success("Sesión cerrada correctamente");
     setCurrentUser(null);
     setToken(null);

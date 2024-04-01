@@ -6,15 +6,20 @@ import Section from "../../components/layouts/Section/Section";
 import { ProductList } from "./ProductList";
 import BreadCrumb from "../../components/shared/BreadCrumb/BreadCrumb";
 import { ProductTitle } from "./ProductTitle";
-
+import { motion } from "framer-motion";
 export const ProductListPage = () => {
   let { category } = useParams();
 
   return (
-    <div className="overflow-hidden">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="overflow-hidden"
+    >
       <Navbar variant></Navbar>
       <Section large content={<ProductList></ProductList>}></Section>
       <Footer></Footer>
-    </div>
+    </motion.div>
   );
 };

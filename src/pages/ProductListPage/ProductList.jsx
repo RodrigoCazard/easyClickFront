@@ -14,7 +14,7 @@ import {
 } from "../../utilities/Categories/Categories";
 import { useParams } from "react-router-dom";
 import { ProductTitle } from "./ProductTitle";
-
+import ErrorIcon from "@mui/icons-material/Error";
 const NewCategoriaItem = ({
   item,
   activeFilters,
@@ -194,6 +194,7 @@ export const ProductList = () => {
 
     !category
       ? getAllProducts(limit, pagination.page, activeFilters).then((res) => {
+          console.log(res);
           setProducts([]); // Limpiar productos existentes antes de establecer los nuevos
           setPagination({
             hasNextPage: res.payload.hasNextPage,
@@ -558,12 +559,12 @@ export const ProductList = () => {
                       Por defecto
                     </option>
                     <option
-                      value="min_price:desc"
+                      value="sale_price:desc"
                       className="hover:bg-greyLetter"
                     >
                       Precio Mayor
                     </option>
-                    <option value="min_price:asc">Precio Menor</option>
+                    <option value="sale_price:asc">Precio Menor</option>
                     <option value="reviews.rate:desc">Popularidad</option>
 
                     <option value="discount:desc">Productos en Oferta</option>
@@ -590,26 +591,39 @@ export const ProductList = () => {
             <div>
               {isLoading ? (
                 <div className="w-100 h-[400px] flex justify-center items-center">
-                  <CircularProgress></CircularProgress>
+                  <CircularProgress color="warning"></CircularProgress>
                 </div>
               ) : (
-                <div className="mt-10">
-                  <Grid container spacing={2}>
-                    {products?.map((product) => (
-                      <Grid
-                        item
-                        xs={width > 1560 ? columnNumber : width < 800 ? 12 : 6}
-                        key={`${product._id}a`}
-                      >
-                        <ItemCard
-                          key={product._id}
-                          product={product}
-                          paramId={product._id}
-                        />
+                <>
+                  {products.length === 0 ? (
+                    <div className="w-full flex justify-center h-96 items-center text-proRed flex-col">
+                      <ErrorIcon sx={{ fontSize: "45px" }}></ErrorIcon>
+                      <h3 className="text-2xl sm:text-4xl">
+                        No existen productos
+                      </h3>
+                    </div>
+                  ) : (
+                    <div className="mt-10">
+                      <Grid container spacing={2}>
+                        {products?.map((product) => (
+                          <Grid
+                            item
+                            xs={
+                              width > 1560 ? columnNumber : width < 800 ? 12 : 6
+                            }
+                            key={`${product._id}a`}
+                          >
+                            <ItemCard
+                              key={product._id}
+                              product={product}
+                              paramId={product._id}
+                            />
+                          </Grid>
+                        ))}
                       </Grid>
-                    ))}
-                  </Grid>
-                </div>
+                    </div>
+                  )}
+                </>
               )}
               <div className="w-100 flex justify-center">
                 {!isLoading && pagination.totalPages !== 1 && (

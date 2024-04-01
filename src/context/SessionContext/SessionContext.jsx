@@ -1,88 +1,58 @@
 import { createContext, useState, useContext } from "react";
 
 import { globalFetch } from "../../hooks/useFetch/useFetch.js";
-
+import { CartContext } from "../CartContext/Cartcontext.jsx";
 
 export const SessionContext = createContext();
 
 export const SessionProvider = ({ children }) => {
+  const { getCart } = useContext(CartContext);
 
-      const [session, setSession] = useState(null);
+  const [session, setSession] = useState(null);
 
-      const [needCreateSession, setNeedCreateSession] = useState(true)
+  const createSession = async () => {
+    const response = await globalFetch(`/sessions/createSession`, "POST");
 
-      const [needGetSession, setNeedGetSession] = useState(true)
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      getSession().then((res) => console.log(res));
+    }
 
-      const createSession = async () => {
+    return response;
+  };
 
-            if (!needCreateSession) return "No se necesita crear session"
-            const response = globalFetch(`/sessions/createSession`, "POST");
+  const getSession = async () => {
+    const response = await globalFetch(`/sessions/getSession`, "GET");
 
-            console.log(response)
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      getCart().then((res) => console.log(res));
+    }
 
-            if (response.statusCode === 200 || response.statusCode === 201) {
+    return response;
+  };
 
-                  setSession(response.payload);
+  const deleteSession = async () => {
+    const response = await globalFetch(`/sessions/deleteSession`, "DELETE");
 
-            }
+    console.log(response);
 
-            return response;
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      return true;
+    }
 
-      }
+    return response;
+  };
 
-      const getSession = async () => {
+  return (
+    <SessionContext.Provider
+      value={{
+        session,
 
-            if (!needGetSession) return "No se necesita traer session"
-
-            const response = globalFetch(`/sessions/getSessions`, "GET");
-
-            console.log(response)
-
-            if (response.statusCode === 200 || response.statusCode === 201) {
-
-                  setSession(response.payload);
-
-            }
-
-            return response;
-
-      }
-
-      const deleteSession = async () => {
-
-            const response = globalFetch(`/sessions/deleteSession`, "DELETE");
-
-            console.log(response)
-
-            if (response.statusCode === 200 || response.statusCode === 201) {
-
-                  setSession(null);
-
-            }
-
-            return response
-
-      }
-
-
-
-      return (
-
-            <SessionContext.Provider
-                  value={{
-                        session,
-                        setNeedCreateSession,
-                        setNeedGetSession,
-                        createSession,
-                        getSession,
-                        deleteSession,
-                  }}
-            >
-                  {children}
-            </SessionContext.Provider>
-
-      )
-
-
-}
-
+        createSession,
+        getSession,
+        deleteSession,
+      }}
+    >
+      {children}
+    </SessionContext.Provider>
+  );
+};

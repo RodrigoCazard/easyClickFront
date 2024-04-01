@@ -13,9 +13,7 @@ import { useLocation } from "react-router-dom";
 import ScrollToTop from "../utilities/ScrollToTop/ScrollToTop.jsx";
 import { ProductListPage } from "../pages/ProductListPage/ProductListPage.jsx";
 import { CartContext } from "../context/CartContext/Cartcontext.jsx";
-
 import { SessionContext } from "../context/SessionContext/SessionContext.jsx";
-
 export default function AppRoutes() {
   const location = useLocation();
 
@@ -25,9 +23,7 @@ export default function AppRoutes() {
 
   const { getCart, currentCart } = useContext(CartContext);
 
-  const { session,
-    setNeedCreateSession,
-    setNeedGetSession, createSession, getSession, deleteSession } = useContext(SessionContext)
+  const { createSession, getSession } = useContext(SessionContext);
 
   useEffect(() => {
     checkSession().finally(() => {
@@ -36,8 +32,17 @@ export default function AppRoutes() {
   }, [currentUser && currentUser._id]);
 
   useEffect(() => {
-    getCart().then((res) => console.log(res));
-  }, [currentCart && currentCart._id]);
+    createSession().then((res) => console.log(res));
+    // createSession().then((res) => {
+    //   res &&
+    //     getSession().then((res) => {
+    //       res &&
+    //         getCart().then((res) => {
+    //           console.log(res);
+    //         });
+    //     });
+    // });
+  }, []);
 
   useEffect(() => {
 

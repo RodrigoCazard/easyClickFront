@@ -13,8 +13,9 @@ export const DashboardSection = ({ handleChangePage }) => {
   const navigate = useNavigate();
 
   const styledItems = {
-    className: "border border-black h-full py-8 flex-col text-center text-primaryDark cursor-pointer hover:bg-brownHover transition hover:text-white hover:border-white group"
-  }
+    className:
+      "border border-black h-full py-8 flex-col text-center text-primaryDark cursor-pointer hover:bg-brownHover transition hover:text-white hover:border-white group",
+  };
 
   const { currentUser, logout } = useContext(UserContext);
   console.log(currentUser);
@@ -41,10 +42,9 @@ export const DashboardSection = ({ handleChangePage }) => {
             onClick={() => handleChangePage(2)}
             className={`${styledItems.className}`}
           >
-            <div >
-              <ReceiptLongOutlinedIcon fontSize="large" ></ReceiptLongOutlinedIcon>
-              <p >
-                Ordenes</p>
+            <div>
+              <ReceiptLongOutlinedIcon fontSize="large"></ReceiptLongOutlinedIcon>
+              <p>Ordenes</p>
             </div>
           </div>
         </Grid>

@@ -12,6 +12,7 @@ import {
   validateUserLogin,
   validateUserRegistration,
 } from "../../utilities/Validation/inputValidation.js";
+import { SessionContext } from "../../context/SessionContext/SessionContext.jsx";
 const PaginaInicioSesionRegistro = () => {
   const navigate = useNavigate();
 
@@ -19,6 +20,8 @@ const PaginaInicioSesionRegistro = () => {
   const isRegistering = location.state || false;
 
   const { register, login } = useContext(UserContext);
+
+  const { deleteSession, createSession } = useContext(SessionContext);
 
   const [isLoading, setIsLoading] = useState(false);
   const [showRegister, setShowRegister] = useState(isRegistering || false);
@@ -59,8 +62,10 @@ const PaginaInicioSesionRegistro = () => {
 
         login(userToLogin)
           .then((res) => {
-            console.log(res);
             if (!res.errors) {
+              deleteSession().then((res) => {
+                res && createSession().then((res) => console.log(res));
+              });
               toast.success(res.message);
               navigate("/");
               setUserToLogin({
@@ -90,7 +95,6 @@ const PaginaInicioSesionRegistro = () => {
       } else {
         register(userToRegister)
           .then((res) => {
-            console.log(res);
             if (!res.errors) {
               toast.success(res.message);
               handleShowRegister();
@@ -158,7 +162,7 @@ const PaginaInicioSesionRegistro = () => {
       className="flex flex-col md:flex-row  h-screen relative overflow-x-hidden overflow-y-scroll"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 1 }}
     >
       {isLoading && (
         <Backdrop

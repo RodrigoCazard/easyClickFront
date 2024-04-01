@@ -2,6 +2,8 @@ import React, { useState } from "react";
 
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import SearchIcon from "@mui/icons-material/Search";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+
 const SearchDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,14 +52,15 @@ const SearchDrawer = () => {
         ></div>
       )}
       <div
-        className={` flex items-center justify-center absolute top-0  h-[250px] lg:h-[400px] w-full left-0  bg-white z-20 transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-y-0" : "-translate-y-full"
-          }`}
+        className={` flex items-center justify-center absolute top-0  h-[250px] lg:h-[400px] w-full left-0  bg-white z-20 transform transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-y-0" : "-translate-y-full"
+        }`}
       >
         <button
-          className="p-4 absolute right-2 top-1 lg:right-6 lg:top-2 hover:text-black text-black/[0.7]"
+          className="p-4 absolute right-2 top-1 lg:right-6 lg:top-2 hover:text-black text-black/[0.5] hover:scale-110 transition"
           onClick={toggleSidebar}
         >
-          Cerrar
+          <HighlightOffIcon fontSize="large" />
         </button>
         <div className="w-[90%] lg:w-[50%]  text-greyLetter">
           <p className="mb-5">Que estas buscando?</p>

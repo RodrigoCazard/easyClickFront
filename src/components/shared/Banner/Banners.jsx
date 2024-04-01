@@ -2,6 +2,7 @@ import React from "react";
 
 import rightImage from "../../../../public/assets/imgs/Banners/furniture-home-banner-04.jpg";
 import leftImage from "../../../../public/assets/imgs/Banners/furniture-home-banner-05.jpg";
+import { Link } from "react-router-dom";
 
 export const Banner = () => {
   return (
@@ -19,13 +20,13 @@ export const Banner = () => {
           <p className="text-4xl font-bold mb-6 text-white">
             Colección de ejemplo
           </p>
-          <a
-            href="#more-details"
+          <Link
+            to={"/productos"}
             className="text-white text-sm uppercase py-1 relative group"
           >
             Más detalles
             <span className="absolute h-[2px] left-1/2 transform -translate-x-1/2 bottom-0 bg-white w-0 transition-all duration-300 group-hover:w-full opacity-80 group-hover:opacity-100" />
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -42,13 +43,14 @@ export const Banner = () => {
           <p className="text-4xl font-bold mb-6 text-white">
             Colección de ejemplo
           </p>
-          <a
+          <Link
+            to={"/productos"}
             href="#more-details"
             className="text-white text-sm uppercase py-1 relative group"
           >
             Más detalles
             <span className="absolute h-[2px] left-1/2 transform -translate-x-1/2 bottom-0 bg-white w-0 transition-all duration-300 group-hover:w-full opacity-80 group-hover:opacity-100" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>

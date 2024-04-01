@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import BasicButton from "../../core/Button/BasicButton";
 
-const ProductCounter = ({ product }) => {
+const ProductCounter = ({ product, handleOpen }) => {
   const [quantity, setQuantity] = useState(1);
 
   const increment = () => {
@@ -38,11 +38,13 @@ const ProductCounter = ({ product }) => {
           </button>
         </div>
       </div>
+
       <BasicButton
         title={"Agregar al carrito"}
         full
         variant={"invert"}
         product={{ ...product, quantity }}
+        handleOpen={handleOpen}
       ></BasicButton>
     </div>
   );
