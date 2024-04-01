@@ -13,6 +13,9 @@ import { useLocation } from "react-router-dom";
 import ScrollToTop from "../utilities/ScrollToTop/ScrollToTop.jsx";
 import { ProductListPage } from "../pages/ProductListPage/ProductListPage.jsx";
 import { CartContext } from "../context/CartContext/Cartcontext.jsx";
+
+import { SessionContext } from "../context/SessionContext/SessionContext.jsx";
+
 export default function AppRoutes() {
   const location = useLocation();
 
@@ -21,6 +24,10 @@ export default function AppRoutes() {
   const [isChecking, setIsCheking] = useState(false);
 
   const { getCart, currentCart } = useContext(CartContext);
+
+  const { session,
+    setNeedCreateSession,
+    setNeedGetSession, createSession, getSession, deleteSession } = useContext(SessionContext)
 
   useEffect(() => {
     checkSession().finally(() => {
@@ -31,6 +38,26 @@ export default function AppRoutes() {
   useEffect(() => {
     getCart().then((res) => console.log(res));
   }, [currentCart && currentCart._id]);
+
+  useEffect(() => {
+
+    if (!currentUser && session?.user_id !== null) {
+
+      deleteSession().then((res) => console.log(res))
+
+    }
+
+    if (!session?._id) {
+      createSession().then((res) => console.log(res))
+    }
+
+    if (currentUser?._id && session?.user_id !== null) {
+
+      getSession().then((res) => console.log(res))
+
+    }
+
+  }, [session, currentUser && currentUser._id])
 
   return (
     <Routes location={location} key={location.pathname}>

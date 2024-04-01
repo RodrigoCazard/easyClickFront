@@ -12,6 +12,9 @@ import { useEffect } from "react";
 import ScrollToTop from "./utilities/ScrollToTop/ScrollToTop.jsx";
 
 import { UserProvider } from "./context/UserContext/UserContext.jsx";
+
+import { SessionProvider } from "./context/SessionContext/SessionContext.jsx";
+
 import { CartProvider } from "./context/CartContext/Cartcontext.jsx";
 
 function App() {
@@ -21,29 +24,34 @@ function App() {
 
   return (
     <UserProvider>
-      <CartProvider>
-        <HashRouter>
-          <ScrollToTop />
-          <AnimatePresence mode="wait">
-            <AppRoutes />
 
-            <ToastContainer
-              className={"w-fit text-base md:text-base"}
-              position="bottom-left"
-              autoClose={5000}
-              hideProgressBar={false}
-              newestOnTop={false}
-              closeOnClick
-              rtl={false}
-              pauseOnFocusLoss
-              draggable
-              pauseOnHover
-              theme="light"
-              transition:Slide
-            />
-          </AnimatePresence>
-        </HashRouter>
-      </CartProvider>
+      <SessionProvider>
+
+        <CartProvider>
+          <HashRouter>
+            <ScrollToTop />
+            <AnimatePresence mode="wait">
+              <AppRoutes />
+
+              <ToastContainer
+                className={"w-fit text-base md:text-base"}
+                position="bottom-left"
+                autoClose={5000}
+                hideProgressBar={false}
+                newestOnTop={false}
+                closeOnClick
+                rtl={false}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="light"
+                transition:Slide
+              />
+            </AnimatePresence>
+          </HashRouter>
+        </CartProvider>
+
+      </SessionProvider>
     </UserProvider>
   );
 }
