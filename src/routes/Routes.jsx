@@ -23,7 +23,7 @@ export default function AppRoutes() {
 
   const { getCart, currentCart } = useContext(CartContext);
 
-  const { createSession, getSession } = useContext(SessionContext);
+  const { createSession, getSession, deleteSession } = useContext(SessionContext);
 
   useEffect(() => {
     checkSession().finally(() => {

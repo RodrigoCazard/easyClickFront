@@ -13,8 +13,6 @@ import ScrollToTop from "./utilities/ScrollToTop/ScrollToTop.jsx";
 
 import { UserProvider } from "./context/UserContext/UserContext.jsx";
 
-import { SessionProvider } from "./context/SessionContext/SessionContext.jsx";
-
 import { CartProvider } from "./context/CartContext/Cartcontext.jsx";
 import { CartDrawerProvider } from "./context/CartDrawerContext/CartDrawerContext.jsx";
 import { NewCartDrawer } from "./components/layouts/Header/StackCart/NewCartDrawer.jsx";

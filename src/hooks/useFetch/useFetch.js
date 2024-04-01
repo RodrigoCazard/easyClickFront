@@ -35,7 +35,6 @@
 }; */
 
 export const globalFetch = async (ENDPOINT, METHOD, TOKEN, BODY) => {
-<<<<<<< HEAD
       const url =
             import.meta.env.VITE_APP_API_URL_DEV;
       try {
@@ -47,18 +46,6 @@ export const globalFetch = async (ENDPOINT, METHOD, TOKEN, BODY) => {
                   },
                   credentials: "include",
             };
-=======
-  const url = import.meta.env.VITE_APP_API_URL_DEV;
-  try {
-    const options = {
-      method: METHOD,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      credentials: "include",
-    };
->>>>>>> dcc15cfcd0c0c341575fca681bc16e6c68554531
 
             if (METHOD.toUpperCase() !== "GET" && BODY) {
                   options.body = JSON.stringify(BODY);
