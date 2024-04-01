@@ -23,7 +23,7 @@ export default function AppRoutes() {
 
   const { getCart, currentCart } = useContext(CartContext);
 
-  const { createSession, getSession, deleteSession } = useContext(SessionContext);
+  const { createSession, getSession } = useContext(SessionContext);
 
   useEffect(() => {
     checkSession().finally(() => {
@@ -44,31 +44,11 @@ export default function AppRoutes() {
     // });
   }, []);
 
-  useEffect(() => {
-
-    if (!currentUser && session?.user_id !== null) {
-
-      deleteSession().then((res) => console.log(res))
-
-    }
-
-    if (!session?._id) {
-      createSession().then((res) => console.log(res))
-    }
-
-    if (currentUser?._id && session?.user_id !== null) {
-
-      getSession().then((res) => console.log(res))
-
-    }
-
-  }, [session, currentUser && currentUser._id])
-
   return (
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<HomePage />} />
 
-      {/* Ejemplo para agregar más pages */}
+      {/* Ejemplo para agregar mÃ¡s pages */}
       <Route path="/perfil" element={<ProfilePage />} />
       <Route path="/producto/:id" element={<ProductPage />} />
       <Route path="/productos" element={<ProductListPage />} />
