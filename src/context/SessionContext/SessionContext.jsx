@@ -24,7 +24,19 @@ export const SessionProvider = ({ children }) => {
     const response = await globalFetch(`/sessions/getSession`, "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      console.log(response);
+      getCart().then((res) => console.log(res));
+    }
+
+    return response;
+  };
+
+  const updateSession = async () => {
+    const response = await globalFetch(`/sessions/updateSession`, "PUT");
+
+    console.log(response);
+
+    if (response.statusCode === 200 || response.statusCode === 201) {
+      return true;
     }
 
     return response;
@@ -42,11 +54,13 @@ export const SessionProvider = ({ children }) => {
     return response;
   };
 
+
+
   return (
     <SessionContext.Provider
       value={{
         session,
-
+        updateSession,
         createSession,
         getSession,
         deleteSession,

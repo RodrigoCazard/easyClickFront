@@ -21,7 +21,8 @@ const PaginaInicioSesionRegistro = () => {
 
   const { register, login } = useContext(UserContext);
 
-  const { deleteSession, createSession } = useContext(SessionContext);
+  const { deleteSession, createSession, updateSession } =
+    useContext(SessionContext);
 
   const [isLoading, setIsLoading] = useState(false);
   const [showRegister, setShowRegister] = useState(isRegistering || false);
@@ -63,9 +64,7 @@ const PaginaInicioSesionRegistro = () => {
         login(userToLogin)
           .then((res) => {
             if (!res.errors) {
-              deleteSession().then((res) => {
-                res && createSession().then((res) => console.log(res));
-              });
+              updateSession((res) => console.log(res));
               toast.success(res.message);
               navigate("/");
               setUserToLogin({
