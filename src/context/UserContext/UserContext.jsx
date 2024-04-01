@@ -212,13 +212,14 @@ export const UserProvider = ({ children }) => {
     const response = await globalFetch(`/users/logout`, "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
+      toast.success("Sesión cerrada correctamente");
+      setCurrentUser(null);
+      setToken(null);
+      setId(null);
       updateSession();
     }
 
-    toast.success("Sesión cerrada correctamente");
-    setCurrentUser(null);
-    setToken(null);
-    setId(null);
+
   };
 
   return (

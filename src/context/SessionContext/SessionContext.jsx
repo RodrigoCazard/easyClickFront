@@ -36,7 +36,7 @@ export const SessionProvider = ({ children }) => {
     console.log(response);
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      return true;
+      getCart().then((res) => console.log(res));
     }
 
     return response;
