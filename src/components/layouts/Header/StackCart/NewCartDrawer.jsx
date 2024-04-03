@@ -21,9 +21,8 @@ export const NewCartDrawer = () => {
         ></div>
       )}
       <div
-        className={`fixed top-0 right-0  h-screen  bg-white z-50 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0  h-screen  bg-white z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
           <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
@@ -44,7 +43,7 @@ export const NewCartDrawer = () => {
             </div>
             <hr className="mt-4" />
             <div className="mt-8   ">
-              {currentCart?.items?.length === 0 ? (
+              {currentCart?.items?.length === 0 || !currentCart ? (
                 <div className="flex flex-col items-center gap-1 text-greyLetter mt-5">
                   <ShoppingCartOutlinedIcon></ShoppingCartOutlinedIcon>
                   <div className="flex justify-center items-center  text-base ">

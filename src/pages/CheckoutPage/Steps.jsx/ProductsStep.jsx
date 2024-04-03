@@ -9,7 +9,7 @@ export const ProductsStep = () => {
 
   return (
     <div className="mt-8   ">
-      {currentCart?.items?.length === 0 ? (
+      {currentCart?.items?.length === 0 || !currentCart ? (
         <div className="flex flex-col items-center gap-1 text-greyLetter mt-5">
           <ShoppingCartOutlinedIcon></ShoppingCartOutlinedIcon>
           <div className="flex justify-center items-center  text-base ">
@@ -20,6 +20,7 @@ export const ProductsStep = () => {
         <div className="flow-root">
           <ul role="list" className="-my-6 divide-y divide-gray-200">
             {/*  --------------------------- Carrito de compras --------------------------- */}
+
             {currentCart?.items?.map((item) => (
               <CartItem item={item} key={item._id} />
             ))}

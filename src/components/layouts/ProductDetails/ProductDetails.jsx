@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { CircularProgress, Grid, Rating } from "@mui/material";
 
 import ProductCounter from "./ProductCounter";
@@ -8,6 +8,8 @@ import ProductFullSlider from "./ProductFullSlider";
 import Section from "../Section/Section";
 import { Link, useParams } from "react-router-dom";
 import { globalFetch } from "../../../hooks/useFetch/useFetch";
+
+import { CartContext } from "../../../context/CartContext/Cartcontext.jsx";
 
 const ProductDetails = ({ variant, paramId, handleOpen }) => {
   const [selectedColor, setSelectedColor] = useState("");
@@ -19,6 +21,8 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
   const [selectedColorHex, setSelectedColorHex] = useState("");
   const [imageIndexes, setImageIndexes] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
+
+  const { currentCart } = useContext(CartContext);
 
   const { id } = useParams();
 
@@ -80,7 +84,7 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
 
       setIsLoading(false);
     });
-  }, [id]);
+  }, [id, currentCart]);
 
   useEffect(() => {
     if (selectedColor && selectedSize) {
@@ -159,9 +163,8 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
           </Grid>
           <Grid item xs={12} md={!variant ? 5 : 6.5}>
             <div
-              className={` md:mt-0 mt-0 flex-col flex ${
-                !variant ? "gap-14" : "gap-4"
-              }  px-5 py-2`}
+              className={` md:mt-0 mt-0 flex-col flex ${!variant ? "gap-14" : "gap-4"
+                }  px-5 py-2`}
             >
               <div>
                 <div className="flex justify-between mb-2 flex-wrap gap-2">
@@ -181,9 +184,8 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                   )}
                 </div>
                 <div
-                  className={`flex justify-between flex-wrap items-center gap-4 text-greyLetter ${
-                    !variant ? "text-lg" : "text-base"
-                  }`}
+                  className={`flex justify-between flex-wrap items-center gap-4 text-greyLetter ${!variant ? "text-lg" : "text-base"
+                    }`}
                 >
                   <p className="text-2xl">
                     {product.discount !== 0 && (
@@ -224,9 +226,8 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
               </div>
 
               <p
-                className={`text-greyLetter  ${
-                  !variant ? "text-lg" : "text-base"
-                }`}
+                className={`text-greyLetter  ${!variant ? "text-lg" : "text-base"
+                  }`}
               >
                 {product.description}
               </p>
@@ -237,11 +238,10 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                     {product?.sizes?.map((i) => (
                       <div
                         key={i.size}
-                        className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${
-                          selectedSize === i.size
+                        className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${selectedSize === i.size
                             ? "border-black/[0.5] text-black"
                             : "text-greyLetter"
-                        }`}
+                          }`}
                         onClick={() => handleSizeClick(i.size)}
                       >
                         {i.size[0]}
