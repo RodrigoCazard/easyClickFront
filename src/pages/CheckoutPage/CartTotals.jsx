@@ -155,20 +155,22 @@ const CartTotals = ({ step, handleStep }) => {
         Total:
       </Grid>
 
-      <Grid item xs={12} className="flex gap-2">
-        {step !== 0 && (
-          <div className="mt-8 w-full" onClick={() => handleStep(-1)}>
-            <BasicButton full fullWidth title={"Anterior"}></BasicButton>
-          </div>
-        )}
-        {step !== 2 && (
-          <div className="mt-8 w-full" onClick={() => handleStep(1)}>
-            <BasicButton full fullWidth title={"Siguiente"}></BasicButton>
-          </div>
-        )}
-      </Grid>
+      {step !== 0 && (
+        <Grid item xs={12} className="flex gap-2">
+          {step !== 1 && (
+            <div className="mt-8 w-full" onClick={() => handleStep(-1)}>
+              <BasicButton full fullWidth title={"Anterior"}></BasicButton>
+            </div>
+          )}
+          {step !== 3 && (
+            <div className="mt-8 w-full" onClick={() => handleStep(1)}>
+              <BasicButton full fullWidth title={"Siguiente"}></BasicButton>
+            </div>
+          )}
+        </Grid>
+      )}
       <Grid item xs={12}>
-        {step === 2 && (
+        {step === 3 && (
           <div className="mt-8 w-full" onClick={() => handleStep(-1)}>
             <BasicButton
               variant={"primary"}

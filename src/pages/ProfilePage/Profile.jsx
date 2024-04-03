@@ -30,7 +30,7 @@ import { FavoriteSection } from "./Sections/FavoriteSection.jsx";
 import { PersonalInfoSection } from "./Sections/PersonalInfoSection.jsx";
 import { UserContext } from "../../context/UserContext/UserContext.jsx";
 import { useNavigate } from "react-router-dom";
-
+import { useLocation } from "react-router-dom";
 const ProfileList = ({ handleChangePage, pageState }) => {
   const { logout } = useContext(UserContext);
   const navigate = useNavigate();
@@ -114,7 +114,11 @@ export const Profile = () => {
     };
   }, []);
 
-  const [page, setPage] = useState(1);
+  const location = useLocation();
+
+  const newPage = location.state || 1;
+
+  const [page, setPage] = useState(newPage);
 
   const handleChangePage = (page) => {
     setPage(page);

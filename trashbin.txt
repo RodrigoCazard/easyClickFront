@@ -1,3 +1,365 @@
+    console.log(currentUser.shipping_addresses);
+ 
+AddressStep
+ 
+step ! && 
+ 
+: "Finalizar compra"
+ 
+step !== 2  ?
+ 
+step !== 2  ? "Anterior" : 
+ 
+  {step !== 0 && (
+          <div className="mt-8 w-full" onClick={() => handleStep(-1)}>
+            <BasicButton full fullWidth title={"Anterior"}></BasicButton>
+          </div>
+        )}
+ 
+  const handleNextStep = (step) => {
+    
+  }
+ 
+  const handleNextStep = (step) => {
+    setStep(step + 1);
+  };
+ 
+import { CartItem } from "../../components/shared/Card/CartItem";
+ 
+     stepRender[step]
+ 
+import { CartContext } from "../../context/CartContext/Cartcontext";
+ 
+ useContext,
+ 
+ <table className="table-auto text-sm w-full">
+              <thead>
+                <tr>
+                  <th className="text-left pb-2">Producto</th>
+
+                  <th className="text-left">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="pb-2 text-greyLetter">
+                    The Sliding Mr. Bones x1
+                  </td>
+                  <td className="text-greyLetter">$200</td>
+                </tr>
+
+                <tr>
+                  <td className="text-greyLetter">Witchy Woman x2</td>
+                  <td className="text-greyLetter">$200</td>
+                </tr>
+              </tbody>
+            </table>
+ 
+  <Divider sx={{ marginY: 2 }}></Divider>
+ 
+pt-5
+ 
+pt-5
+ 
+mb-4
+ 
+border-black
+ 
+border
+ 
+  TextField,
+ 
+ Accordion,
+ 
+React.
+ 
+<Accordion open={open === 2} icon={<Icon id={2} open={open} />}>
+        <AccordionHeader onClick={() => handleOpen(2)}>
+          How to use Material Tailwind?
+        </AccordionHeader>
+        <AccordionBody>
+          We&apos;re not always in the position that we want to be at. We&apos;re constantly
+          growing. We&apos;re constantly making mistakes. We&apos;re constantly trying to express
+          ourselves and actualize our dreams.
+        </AccordionBody>
+      </Accordion>
+      <Accordion open={open === 3} icon={<Icon id={3} open={open} />}>
+        <AccordionHeader onClick={() => handleOpen(3)}>
+          What can I do with Material Tailwind?
+        </AccordionHeader>
+        <AccordionBody>
+          We&apos;re not always in the position that we want to be at. We&apos;re constantly
+          growing. We&apos;re constantly making mistakes. We&apos;re constantly trying to express
+          ourselves and actualize our dreams.
+        </AccordionBody>
+      </Accordion>
+ 
+pt-5 
+ 
+ <Divider sx={{ marginY: 2 }}></Divider>
+ 
+<h2>
+ 
+</h2>
+ 
+ <h2 className=" ">
+ 
+</h2>
+ 
+iv
+ 
+ pt-4
+ 
+ <tr>
+               
+              </tr>
+ 
+      <Divider sx={{ marginY: 2 }}></Divider>
+ 
+color-black
+ 
+text-base
+ 
+color-black
+ 
+border-t border-black
+ 
+border-t border-black
+ 
+border-black
+ 
+-2
+ 
+-2
+ 
+  <td>
+                  <hr />
+                </td>
+ 
+className="pb-8"
+ 
+     <Divider />
+ 
+ixed
+ 
+<tr>
+                <td>Shining Star</td>
+                <td>Earth, Wind, and Fire</td>
+              </tr>
+ 
+     <td>Earth, Wind, and Fire</td>
+ 
+      <td>The Eagles</td>
+ 
+  <td>Malcolm Lockyer</td>
+ 
+  </div>
+ 
+        <div className="flex gap-40">
+ 
+ class="table-auto"
+ 
+     deleteSession().then((res) => {
+                res && createSession().then((res) => console.log(res));
+              });
+ 
+<td>1961</td>
+ 
+   <td>1975</td>
+ 
+ <td>1972</td>
+ 
+  <th>Year</th>
+ 
+<tbody>
+                <tr>
+                  <td>The Sliding Mr. Bones (Next Stop, Pottersville)</td>
+                  <td>Malcolm Lockyer</td>
+                  <td>1961</td>
+                </tr>
+                <tr>
+                  <td>Witchy Woman</td>
+                  <td>The Eagles</td>
+                  <td>1972</td>
+                </tr>
+                <tr>
+                  <td>Shining Star</td>
+                  <td>Earth, Wind, and Fire</td>
+                  <td>1975</td>
+                </tr>
+              </tbody>
+ 
+={} 
+ 
+fullWidth
+ 
+fullWidth
+ 
+ <div className="mt-8" onClick={() => handleStep(1)}>
+        <BasicButton full fullWidth title={"Siguiente"}></BasicButton>
+      </div>
+ 
+{step === 0 ? "
+ 
+: "Tu orden de compra"
+ 
+  const [step, setStep] = useState(0);
+
+  const handleStep = (step) => {
+    setStep(step);
+  };
+ 
+onClick={}
+ 
+() => handleStep(1)
+ 
+Checkbox,
+ 
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionBody,
+} from "@material-tailwind/react";
+ 
+function Icon({ id, open }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={2}
+      stroke="currentColor"
+      className={`${
+        id === open ? "rotate-180" : ""
+      } h-5 w-5 transition-transform`}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+      />
+    </svg>
+  );
+}
+ 
+  {/* <Divider sx={{ marginY: 2 }}></Divider>
+
+      <Accordion open={open === 1} icon={<Icon id={1} open={open} />}>
+        <AccordionHeader
+          onClick={() => handleOpen(1)}
+          className="border-b-none text-black font-normal tracking-wider	"
+        >
+          <h3>Direccion de envio</h3>
+        </AccordionHeader>
+        <AccordionBody>inputs</AccordionBody>
+      </Accordion> */}
+ 
+  const [open, setOpen] = React.useState(0);
+
+  const handleOpen = (value) => setOpen(open === value ? 0 : value);
+ 
+       className=""
+ 
+    <h3></h3>
+ 
+    <Accordion open={open === 2} icon={<Icon id={2} open={open} />}>
+        <AccordionHeader onClick={() => handleOpen(2)}>
+          How to use Material Tailwind?
+        </AccordionHeader>
+        <AccordionBody>
+          We&apos;re not always in the position that we want to be at.
+          We&apos;re constantly growing. We&apos;re constantly making mistakes.
+          We&apos;re constantly trying to express ourselves and actualize our
+          dreams.
+        </AccordionBody>
+      </Accordion>
+ 
+    <Accordion open={open === 1} icon={<Icon id={1} open={open} />}>
+        <AccordionHeader onClick={() => handleOpen(1)}>
+          What is Material Tailwind?
+        </AccordionHeader>
+        <AccordionBody>
+          We&apos;re not always in the position that we want to be at.
+          We&apos;re constantly growing. We&apos;re constantly making mistakes.
+          We&apos;re constantly trying to express ourselves and actualize our
+          dreams.
+        </AccordionBody>
+      </Accordion>
+ 
+    color="warning"
+ 
+{...label}
+ 
+{...label}
+ 
+{...label}
+ 
+, removeProduct
+ 
+  const [isLoading, setIsLoading] = useState(false);
+ 
+  const [isLoading, setIsLoading] = useState(false);
+ 
+  const removeToCart = ({ item }) => {
+    setIsLoading(true);
+    removeProduct({
+      productId: item?.product?._id,
+      size: item?.size,
+      color: item?.color,
+    })
+      .then(() => setIsLoading(false))
+      .catch(() => toast.error("Hubo un error"));
+  };
+ 
+, removeProduct 
+ 
+currentCart,
+ 
+, removeProduct 
+ 
+import Header from "../../components/layouts/Header/Header";
+ 
+CheckoutPage
+ 
+productos/
+ 
+ProductList
+ 
+text-base
+ 
+outline-none
+ 
+-2
+ 
+-2
+ 
+-2
+ 
+md={12} lg={12} xl={12
+ 
+md={12} lg={12} xl={12}
+ 
+sx={{ border: "none", boxShadow: "none" }}
+ 
+defaultExpanded
+ 
+elevation={0}
+ 
+ccordion Actions
+ 
+d={12} lg={12} xl={12}
+ 
+md={12} lg={12} xl={12
+ 
+    <AccordionActions>
+            <button>Cancel</button>
+            <button>Agree</button>
+          </AccordionActions>
+ 
+    expandIcon={<ExpandMoreIcon />}
+ 
+.then((res) => console.log(res))
+ 
  res &&
         getSession().then((res) => {
           res && getCart((res) => console.log(res));
