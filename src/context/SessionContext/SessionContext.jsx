@@ -6,7 +6,7 @@ import { CartContext } from "../CartContext/Cartcontext.jsx";
 export const SessionContext = createContext();
 
 export const SessionProvider = ({ children }) => {
-  const { getCart } = useContext(CartContext);
+  const { createCart, mergeCart } = useContext(CartContext);
 
   const [session, setSession] = useState(null);
 
@@ -24,7 +24,7 @@ export const SessionProvider = ({ children }) => {
     const response = await globalFetch(`/sessions/getSession`, "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      getCart().then((res) => console.log(res));
+      return response;
     }
 
     return response;
@@ -36,7 +36,7 @@ export const SessionProvider = ({ children }) => {
     console.log(response);
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      getCart().then((res) => console.log(res));
+      return response;
     }
 
     return response;

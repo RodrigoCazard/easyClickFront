@@ -9,30 +9,6 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [currentCart, setCurrentCart] = useState("");
 
-  const getCart = async () => {
-    try {
-      const response = await globalFetch(
-        "/carts/getOrCreateCart",
-        "GET",
-        null,
-        null
-      );
-
-      if (response.statusCode === 200 || response.statusCode === 201) {
-        setCurrentCart(response.payload);
-        return { message: response.message };
-      }
-      return {
-        message: response.message,
-        errors: response.errors,
-      };
-    } catch {
-      return {
-        errors: "Algo salio mal, intente nuevamente",
-      };
-    }
-  };
-
   const addProduct = async (product) => {
     try {
       const response = await globalFetch(
@@ -87,7 +63,6 @@ export const CartProvider = ({ children }) => {
   return (
     <CartContext.Provider
       value={{
-        getCart,
         removeProduct,
         currentCart,
         addProduct,

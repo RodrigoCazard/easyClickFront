@@ -9,11 +9,15 @@ export const CartItem = ({ item }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const removeToCart = ({ item }) => {
+    console.log(item);
     setIsLoading(true);
     removeProduct({
       productId: item?.product?._id,
       size: item?.size,
       color: item?.color,
+      colorHex: item?.colorHex,
+      quantity: item?.quantity,
+      price: item?.price,
     })
       .then(() => setIsLoading(false))
       .catch(() => toast.error("Hubo un error"));
