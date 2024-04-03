@@ -134,11 +134,17 @@ export const AddressStep = () => {
           </div>
         </>
       ) : (
-        <ShippingAddressForm
-          variant
-          isBillingAddress={isBillingAddress}
-          handleClose={handleClose}
-        ></ShippingAddressForm>
+        <>
+          <h2 className="text-4xl mb-8">Dirección de envio</h2>
+          <ShippingAddressForm
+            isBillingAddress={isBillingAddress}
+            handleClose={handleClose}
+            noAdd
+          ></ShippingAddressForm>
+          <h2 className="mt-10 cursor-pointer">
+            ¿Necesitas una direccion de facturacion diferente?
+          </h2>
+        </>
       )}
     </>
   );

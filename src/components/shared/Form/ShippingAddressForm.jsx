@@ -13,6 +13,7 @@ const ShippingAddressForm = ({
   handleSetSendFormShow,
   handleClose,
   isGuest,
+  noAdd,
 }) => {
   const { addShippingAddress, addBillingAddress } = useContext(UserContext);
 
@@ -118,9 +119,11 @@ const ShippingAddressForm = ({
           ></TextAreaField>
         </Grid>
       </Grid>
-      <div className="mt-10">
-        <BasicButton title={"Agregar dirección"} full />
-      </div>
+      {noAdd && (
+        <div className="mt-10">
+          <BasicButton title={"Agregar dirección"} full />
+        </div>
+      )}
     </form>
   );
 };
