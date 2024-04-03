@@ -10,6 +10,7 @@ import { Option, Select, input } from "@material-tailwind/react";
 import { TextAreaField } from "../../../components/core/Input/TextAreaField";
 import { toast } from "react-toastify";
 import { validateAddress } from "../../../utilities/Validation/inputValidation";
+import ShippingAddressForm from "../../../components/shared/Form/ShippingAddressForm";
 export const AddressSection = () => {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -18,8 +19,7 @@ export const AddressSection = () => {
   const {
     shipping_addresses,
     billing_address,
-    addShippingAddress,
-    addBillingAddress,
+
     deleteAddress,
   } = useContext(UserContext);
 
@@ -85,22 +85,22 @@ export const AddressSection = () => {
             {selectedAddress && (
               <div className="text-greyLetter mb-12">
                 <p className="mb-2">
-                  {shipping_addresses[selectedAddress].state}
+                  {shipping_addresses[selectedAddress]?.state}
                 </p>
                 <p className="mb-2">
-                  {shipping_addresses[selectedAddress].location}
+                  {shipping_addresses[selectedAddress]?.location}
                 </p>
                 <p className="mb-2">
-                  {shipping_addresses[selectedAddress].address}
+                  {shipping_addresses[selectedAddress]?.address}
                 </p>
                 <p className="mb-2">
-                  {shipping_addresses[selectedAddress].phone}
+                  {shipping_addresses[selectedAddress]?.phone}
                 </p>
                 <p className="mb-2">
-                  {shipping_addresses[selectedAddress].name}
+                  {shipping_addresses[selectedAddress]?.name}
                 </p>
                 <p className="mb-2">
-                  {shipping_addresses[selectedAddress].commentary}
+                  {shipping_addresses[selectedAddress]?.commentary}
                 </p>
               </div>
             )}
@@ -137,154 +137,6 @@ export const AddressSection = () => {
           </>
         )}
       </>
-    );
-  };
-
-  const ShippingAddressForm = () => {
-    const [address, setAddress] = useState({
-      state: "",
-      location: "",
-      address: "",
-      phone: "",
-      name: "",
-      commentary: "",
-    });
-
-    const sendFormShippingAddress = (e) => {
-      setIsLoading(true);
-      const addressToValidate = { ...address };
-      delete addressToValidate.commentary;
-
-      e.preventDefault();
-
-      const errorMessage = validateAddress(addressToValidate);
-      if (errorMessage) {
-        toast.error(errorMessage);
-        setIsLoading(false);
-      } else {
-        addShippingAddress(address)
-          .then((res) => {
-            console.log(res);
-            if (res.statusCode === 200) {
-              toast.success(res.message);
-              handleSetSendFormShow();
-            }
-          })
-          .finally(() => {
-            setIsLoading(false);
-          });
-      }
-    };
-
-    const sendFormBillingAddress = (e) => {
-      const addressToValidate = { ...address };
-      delete addressToValidate.commentary;
-
-      e.preventDefault();
-      setIsLoading(true);
-      const errorMessage = validateAddress(addressToValidate);
-      if (errorMessage) {
-        toast.error(errorMessage);
-        setIsLoading(false);
-      } else {
-        addBillingAddress(address)
-          .then((res) => {
-            console.log(res);
-            if (res.statusCode === 200) {
-              toast.success(res.message);
-              handleSetSendFormShow();
-            }
-          })
-          .finally(() => {
-            setIsLoading(false);
-          });
-      }
-    };
-
-    const handleChange = (e) => {
-      const { name, value } = e.target;
-
-      setAddress((prevAddress) => ({
-        ...prevAddress,
-        [name]:
-          name === "phone"
-            ? value
-            : value.charAt(0).toUpperCase() + value.slice(1),
-      }));
-    };
-
-    return (
-      <form
-        onSubmit={
-          isBillingAddress ? sendFormBillingAddress : sendFormShippingAddress
-        }
-      >
-        <Grid container columnSpacing={5}>
-          <Grid item xs={12} lg={6}>
-            <TextField
-              label="Nombre de contacto"
-              placeholder="Tu nombre completo"
-              name="name"
-              onChange={handleChange}
-              value={address.name}
-            ></TextField>
-          </Grid>
-          <Grid item xs={12} lg={6}>
-            {" "}
-            <TextField
-              label="Teléfono de contacto"
-              placeholder="Tu telefono"
-              name="phone"
-              onChange={handleChange}
-              value={address.phone}
-            ></TextField>
-
-          </Grid>
-          <Grid item xs={12} lg={6}>
-            {" "}
-            <TextField
-              label="Departamento"
-              placeholder="Tu departamento"
-              name="state"
-              onChange={handleChange}
-              value={address.state}
-            ></TextField>
-          </Grid>
-          <Grid item xs={12} lg={6}>
-            <TextField
-              label="Localidad"
-              placeholder="Tu localidad"
-              name="location"
-              onChange={handleChange}
-              value={address.location}
-            ></TextField>
-          </Grid>
-          <Grid item xs={12}>
-            <TextField
-              label="Dirección"
-              placeholder="Tu dirección"
-              name="address"
-              onChange={handleChange}
-              value={address.address}
-            ></TextField>
-          </Grid>
-
-          <Grid item xs={12}>
-            {" "}
-            <TextAreaField
-              label="Comentario"
-              placeholder="Deja tu comentario"
-              name="commentary"
-              onChange={handleChange}
-              value={address.commentary}
-            ></TextAreaField>
-          </Grid>
-        </Grid>
-
-        <div className="mt-10">
-          <BasicButton title={"Agregar direccion"} full />
-        </div>
-      </form>
     );
   };
 
@@ -381,7 +233,10 @@ export const AddressSection = () => {
             <ArrowBackOutlinedIcon fontSize="small"></ArrowBackOutlinedIcon>
             Volver
           </p>
-          <ShippingAddressForm></ShippingAddressForm>
+          <ShippingAddressForm
+            isBillingAddress={isBillingAddress}
+            handleSetSendFormShow={handleSetSendFormShow}
+          ></ShippingAddressForm>
         </motion.div>
       )}
     </div>

@@ -3,6 +3,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { globalFetch } from "../../hooks/useFetch/useFetch";
 import { toast } from "react-toastify";
 import { SessionContext } from "../SessionContext/SessionContext";
+import { ElevatorSharp } from "@mui/icons-material";
+import { Navigate, useNavigate } from "react-router-dom";
 
 export const UserContext = createContext();
 
@@ -133,14 +135,14 @@ export const UserProvider = ({ children }) => {
       type: "shipping",
     };
 
-    const response = await globalFetch(
-      `/users/updateOne/add/shipping_addresses`,
-      "PUT",
-      token,
-      addressData
-    );
+    try {
+      const response = await globalFetch(
+        `/users/updateOne/add/shipping_addresses`,
+        "PUT",
+        token,
+        addressData
+      );
 
-    if (response.statusCode === 200 || response.statusCode === 201) {
       const user = response.payload;
 
       const shipping_addresses = user.shipping_addresses;
@@ -148,9 +150,11 @@ export const UserProvider = ({ children }) => {
       setShipping_addresses(shipping_addresses);
 
       setCurrentUser(user);
-    }
 
-    return response;
+      toast.success("Dirección agregada correctamente");
+    } catch (res) {
+      toast.error("Error al agregar la dirección ");
+    }
   };
 
   const addBillingAddress = async (addressData) => {
@@ -159,24 +163,26 @@ export const UserProvider = ({ children }) => {
       type: "billing",
     };
 
-    const response = await globalFetch(
-      `/users/updateOne/add/billing_address`,
-      "PUT",
-      token,
-      addressData
-    );
+    try {
+      const response = await globalFetch(
+        `/users/updateOne/add/billing_address`,
+        "PUT",
+        token,
+        addressData
+      );
 
-    if (response.statusCode === 200 || response.statusCode === 201) {
       const user = response.payload;
 
       const billing_address = user.billing_address;
 
-      setBilling_address(billing_address[0]);
+      setBilling_address(billing_address);
 
       setCurrentUser(user);
-    }
 
-    return response;
+      toast.success("Dirección agregada correctamente");
+    } catch (res) {
+      toast.error("Error al agregar la dirección ");
+    }
   };
 
   const deleteAddress = async (addressType, addressId) => {
@@ -218,8 +224,6 @@ export const UserProvider = ({ children }) => {
       setId(null);
       updateSession();
     }
-
-
   };
 
   return (

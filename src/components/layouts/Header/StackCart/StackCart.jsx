@@ -32,6 +32,11 @@ export default function StackCart() {
     navigate("/ingresar", { state: isRegistering });
   };
 
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <div className="ml-auto ">
       <Stack direction="row" spacing={4}>
@@ -116,7 +121,10 @@ export default function StackCart() {
                   </Typography>
                 </MenuItem>
                 <hr className="my-2 border-blue-gray-50" />
-                <MenuItem className="flex items-center gap-2 " onClick={logout}>
+                <MenuItem
+                  className="flex items-center gap-2 "
+                  onClick={handleLogout}
+                >
                   <svg
                     width="16"
                     height="14"
