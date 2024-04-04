@@ -1,11 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import BasicButton from "../../core/Button/BasicButton";
+import { toast } from "react-toastify";
 
-const ProductCounter = ({ product, handleOpen }) => {
+const ProductCounter = ({ product, handleOpen, stock }) => {
   const [quantity, setQuantity] = useState(1);
 
   const increment = () => {
-    setQuantity(Number(quantity) + 1);
+
+    const newQuantity = Number(quantity) + 1;
+    if (newQuantity <= stock) {
+      setQuantity(newQuantity);
+    } else {
+      toast.error("No hay suficiente stock");
+    }
+
   };
 
   const decrement = () => {
@@ -14,6 +22,16 @@ const ProductCounter = ({ product, handleOpen }) => {
       setQuantity(newQuantity);
     }
   };
+
+  useEffect(() => {
+
+    if (quantity > stock) {
+      setQuantity(stock);
+    } else if (quantity < 1) {
+      setQuantity(1);
+    }
+
+  }, [stock]);
 
   return (
     <div className="flex flex-wrap md:flex-nowrap gap-5 md:gap-0">

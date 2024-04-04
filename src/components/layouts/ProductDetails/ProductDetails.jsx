@@ -18,6 +18,7 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
   const [originalPrice, setOriginalPrice] = useState(0);
   const [productPrice, setProductPrice] = useState(0);
   const [noStock, setNoStock] = useState("");
+  const [stock, setStock] = useState(0);
   const [selectedColorHex, setSelectedColorHex] = useState("");
   const [imageIndexes, setImageIndexes] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -59,9 +60,11 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
       const firstSize = res.payload.sizes[0]?.size;
       const firstColor = res.payload.sizes[0]?.variants[0]?.color;
       const firstColorHex = res.payload.sizes[0]?.variants[0]?.colorHex;
+      const firstStock = res.payload.sizes[0]?.variants[0]?.stock;
       setSelectedSize(firstSize);
       setSelectedColor(firstColor);
       setSelectedColorHex(firstColorHex);
+      setStock(firstStock);
 
       setAvailableColors(
         res.payload.sizes[0]?.variants?.map((variant) => ({
@@ -92,9 +95,10 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
     }
   }, [selectedColor, selectedSize]);
 
-  const handleColorClick = (colorName, colorHex) => {
+  const handleColorClick = (colorName, colorHex, stock) => {
     setSelectedColor(colorName);
     setSelectedColorHex(colorHex);
+    setStock(stock);
   };
 
   const handleSizeClick = (sizeName) => {
@@ -112,8 +116,11 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
       .variants[0].color;
     const colorHex = product.sizes.find((product) => product.size === sizeName)
       .variants[0].colorHex;
+    const stock = product.sizes.find((product) => product.size === sizeName)
+      .variants[0].stock;
     setSelectedColor(colorName);
     setSelectedColorHex(colorHex);
+    setStock(stock);
   };
 
   const handleStockClick = (colorName, sizeName) => {
@@ -239,8 +246,8 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                       <div
                         key={i.size}
                         className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${selectedSize === i.size
-                            ? "border-black/[0.5] text-black"
-                            : "text-greyLetter"
+                          ? "border-black/[0.5] text-black"
+                          : "text-greyLetter"
                           }`}
                         onClick={() => handleSizeClick(i.size)}
                       >
@@ -260,7 +267,7 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                         key={color.name}
                         className={`relative rounded-full w-9 h-9 cursor-pointer`}
                         style={{ backgroundColor: color.hex }}
-                        onClick={() => handleColorClick(color.name, color.hex)}
+                        onClick={() => handleColorClick(color.name, color.hex, product.sizes.find((i) => i.size === selectedSize).variants.find((i) => i.color === color.name).stock)}
                       >
                         {selectedColor === color.name && (
                           <svg
@@ -286,6 +293,7 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                   <p className="mb-5">
                     <ProductCounter
                       handleOpen={handleOpen}
+                      stock={stock}
                       product={{
                         productId: product._id,
                         color: selectedColor,

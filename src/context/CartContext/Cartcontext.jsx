@@ -18,6 +18,8 @@ export const CartProvider = ({ children }) => {
         product
       );
 
+      console.log(response)
+
       if (response.statusCode === 200 || response.statusCode === 201) {
         setCurrentCart(response.payload);
         toast.success("Producto agregado correctamente");
@@ -42,6 +44,8 @@ export const CartProvider = ({ children }) => {
         null,
         product
       );
+
+      console.log(response)
 
       if (response.statusCode === 200 || response.statusCode === 201) {
         setCurrentCart(response.payload);
