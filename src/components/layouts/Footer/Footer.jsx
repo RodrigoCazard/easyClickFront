@@ -49,7 +49,6 @@ const Footer = () => {
           <input
             name="email"
             type="text"
-            autoFocus
             value={emailToSuscribe.email}
             placeholder="Ingresa tu correo electrónico..."
             className="ml-10 bg-transparent w-full py-3 lg:py-4 outline-0 text-white"

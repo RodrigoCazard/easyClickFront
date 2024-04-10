@@ -24,7 +24,7 @@ export const CartItem = ({ item }) => {
   };
 
   return (
-    <>
+    <div className="relative">
       {" "}
       {isLoading && (
         <Backdrop
@@ -65,19 +65,18 @@ export const CartItem = ({ item }) => {
           </div>
           <div className="flex flex-1 items-end justify-between text-base">
             <p className="text-black">Cant. {item.quantity}</p>
-
-            <div className="flex">
-              <button
-                onClick={() => removeToCart({ item })}
-                type="button"
-                className="font-bold hover:text-proRed hover:scale-110 transition text-proRed/[0.7] z-50"
-              >
-                Eliminar
-              </button>
-            </div>
           </div>
         </div>
       </Link>
-    </>
+      <div className="flex">
+        <button
+          onClick={() => removeToCart({ item })}
+          type="button"
+          className="font-bold absolute right-0 bottom-0 p-5 hover:text-proRed hover:scale-110 transition text-proRed/[0.7] z-50"
+        >
+          Eliminar
+        </button>
+      </div>
+    </div>
   );
 };

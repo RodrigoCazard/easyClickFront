@@ -141,7 +141,7 @@ export const AddressStep = () => {
             handleClose={handleClose}
             noAdd
           ></ShippingAddressForm>
-          <h2 className="mt-10 cursor-pointer">
+          <h2 className="mt-10 cursor-pointer hover:text-brown">
             ¿Necesitas una direccion de facturacion diferente?
           </h2>
         </>

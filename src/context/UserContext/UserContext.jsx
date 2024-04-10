@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { globalFetch } from "../../hooks/useFetch/useFetch";
 import { toast } from "react-toastify";
 import { SessionContext } from "../SessionContext/SessionContext";
-import { ElevatorSharp } from "@mui/icons-material";
+import { ConstructionOutlined, ElevatorSharp } from "@mui/icons-material";
 import { Navigate, useNavigate } from "react-router-dom";
 
 export const UserContext = createContext();
@@ -20,6 +20,8 @@ export const UserProvider = ({ children }) => {
   const [shipping_addresses, setShipping_addresses] = useState(null);
 
   const [billing_address, setBilling_address] = useState(null);
+
+  const [favoritesIds, setFavoritesIds] = useState([]);
 
   const register = async (userData) => {
     const userToRegister = {
@@ -226,9 +228,71 @@ export const UserProvider = ({ children }) => {
     }
   };
 
+  const getFavorites = async (user_id) => {
+    try {
+      const response = await globalFetch(
+        `/users/getFavorites`,
+        "GET",
+        token,
+        null
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        return response;
+      }
+    } catch (res) {
+      toast.error("Error al obtener favoritos");
+    }
+  };
+
+  const addOrDeleteFavorite = async (productId) => {
+    try {
+      const response = await globalFetch(
+        `/users/addOrDeleteFavorite?productId=${productId}`,
+        "PUT",
+        token,
+        null
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        toast.success(response.message);
+        return response;
+      } else {
+        console.log(response);
+        toast.error("Error al agregar a favoritos");
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
+
+  const getFavoritesIds = async () => {
+    try {
+      const response = await globalFetch(
+        `/users/getFavoritesIds`,
+        "GET",
+        token,
+        null
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        setFavoritesIds(response.payload);
+        return response;
+      } else {
+        console.log(response);
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
+
   return (
     <UserContext.Provider
       value={{
+        favoritesIds,
+        getFavoritesIds,
+        getFavorites,
+        addOrDeleteFavorite,
         currentUser,
         update,
         token,

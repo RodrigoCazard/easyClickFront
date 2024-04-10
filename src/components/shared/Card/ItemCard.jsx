@@ -1,7 +1,8 @@
-import { Divider } from "@mui/material";
+import { CircularProgress, Divider } from "@mui/material";
 
 import { styled } from "@mui/material/styles";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import FavoriteOutlinedIcon from "@mui/icons-material/FavoriteOutlined";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import { useContext, useEffect, useState } from "react";
@@ -18,8 +19,9 @@ import {
   DialogFooter,
 } from "@material-tailwind/react";
 import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
-import { CartContext } from "../../../context/CartContext/Cartcontext";
-const ItemCard = ({ product, paramId, variant }) => {
+
+import { UserContext } from "../../../context/UserContext/UserContext";
+const ItemCard = ({ product, paramId, variant, favorite }) => {
   const isNewProduct = () => {
     const currentDate = new Date(); // Obtener la fecha actual
     const productDate = new Date(product.date_created);
@@ -27,6 +29,24 @@ const ItemCard = ({ product, paramId, variant }) => {
     const differenceInDays = differenceInTime / (1000 * 3600 * 24);
 
     return differenceInDays < 30;
+  };
+  {
+    console.log(favorite);
+  }
+  const [isFavorite, setIsFavorite] = useState(favorite);
+
+  const { addOrDeleteFavorite } = useContext(UserContext);
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  const toggleFavorite = async () => {
+    setIsLoading(true);
+
+    await addOrDeleteFavorite(product._id)
+      .then(() => {
+        setIsFavorite(!isFavorite);
+      })
+      .finally(() => setIsLoading(false));
   };
 
   const [open, setOpen] = useState(false);
@@ -165,13 +185,32 @@ const ItemCard = ({ product, paramId, variant }) => {
           <div
             className={`absolute  flex flex-col justify-end items-end w-full px-4 `}
           >
-            <button className="bg-white p-2 rounded-full flex mb-2 transition-all duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg hover:scale-125">
-              <FavoriteBorderOutlinedIcon
-                fontSize="small"
-                style={{
-                  color: "grey",
-                }}
-              />
+            <button
+              onClick={toggleFavorite}
+              className="bg-white p-2 rounded-full flex mb-2 transition-all duration-500 ease-in-out opacity-0 transform -translate-y-4 group-hover:opacity-100 group-hover:translate-y-4 shadow-lg hover:scale-125"
+            >
+              {isLoading ? (
+                <CircularProgress color="warning" size={20}></CircularProgress>
+              ) : (
+                <>
+                  {" "}
+                  {!isFavorite ? (
+                    <FavoriteBorderOutlinedIcon
+                      fontSize="small"
+                      style={{
+                        color: "grey",
+                      }}
+                    />
+                  ) : (
+                    <FavoriteOutlinedIcon
+                      fontSize="small"
+                      style={{
+                        color: "red",
+                      }}
+                    ></FavoriteOutlinedIcon>
+                  )}
+                </>
+              )}
             </button>
           </div>
 

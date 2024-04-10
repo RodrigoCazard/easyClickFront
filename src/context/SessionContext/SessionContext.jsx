@@ -6,7 +6,7 @@ import { CartContext } from "../CartContext/Cartcontext.jsx";
 export const SessionContext = createContext();
 
 export const SessionProvider = ({ children }) => {
-  const { createCart, mergeCart } = useContext(CartContext);
+  const { getCart } = useContext(CartContext);
 
   const [session, setSession] = useState(null);
 
@@ -14,17 +14,36 @@ export const SessionProvider = ({ children }) => {
     const response = await globalFetch(`/sessions/createSession`, "POST");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      getSession().then((res) => console.log(res));
+      setSession(response.payload);
+      return { message: response.message };
     }
-
+    consultSession().then((res) => console.log(res));
     return response;
+  };
+
+  const consultSession = async () => {
+    try {
+      const response = await globalFetch(`/sessions/consultCookie`, "GET");
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        setSession(response.payload);
+        return { message: response.message };
+      }
+      return {
+        message: response.message,
+        errors: response.errors,
+      };
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const getSession = async () => {
     const response = await globalFetch(`/sessions/getSession`, "GET");
 
     if (response.statusCode === 200 || response.statusCode === 201) {
-      return response;
+      setSession(response.payload);
+      return { message: response.message };
     }
 
     return response;
@@ -36,6 +55,7 @@ export const SessionProvider = ({ children }) => {
     console.log(response);
 
     if (response.statusCode === 200 || response.statusCode === 201) {
+      setSession(response.payload);
       return response;
     }
 
@@ -54,12 +74,11 @@ export const SessionProvider = ({ children }) => {
     return response;
   };
 
-
-
   return (
     <SessionContext.Provider
       value={{
         session,
+        consultSession,
         updateSession,
         createSession,
         getSession,

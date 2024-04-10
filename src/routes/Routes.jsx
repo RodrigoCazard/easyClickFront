@@ -18,32 +18,27 @@ import { CheckoutPage } from "../pages/CheckoutPage/CheckoutPage.jsx";
 export default function AppRoutes() {
   const location = useLocation();
 
-  const { currentUser, checkSession, message, error, token } =
+  const { currentUser, checkSession, getFavoritesIds } =
     useContext(UserContext);
   const [isChecking, setIsCheking] = useState(false);
 
   const { getCart, currentCart } = useContext(CartContext);
 
-  const { createSession, getSession } = useContext(SessionContext);
-
+  const { createSession, session } = useContext(SessionContext);
   useEffect(() => {
     checkSession().finally(() => {
       setIsCheking(true);
     });
+    getFavoritesIds().then((res) => console.log(res));
   }, [currentUser && currentUser._id]);
 
   useEffect(() => {
-    createSession().then((res) => console.log(res));
-    // createSession().then((res) => {
-    //   res &&
-    //     getSession().then((res) => {
-    //       res &&
-    //         getCart().then((res) => {
-    //           console.log(res);
-    //         });
-    //     });
-    // });
+    createSession().then((res) => console.log(currentCart));
   }, []);
+
+  useEffect(() => {
+    getCart(session?.cart_id).then((res) => console.log(currentCart));
+  }, [session]);
 
   return (
     <Routes location={location} key={location.pathname}>

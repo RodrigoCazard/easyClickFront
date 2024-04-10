@@ -31,9 +31,7 @@ const Navbar = ({ variant }) => {
   return (
     <div className={`${variant && "h-24"} `}>
       <div
-        className={` flex items-center w-screen justify-between z-50 transition-all  ${
-          variant ? "border-b-0" : "border-b-2"
-        } px-4 md:px-12 ${
+        className={` flex items-center w-screen justify-between z-50 transition-all  px-4 md:px-12 ${
           fondoNegro ? "py-1 " : "py-4 "
         }   duration-300 ease-in  ${variant ? "shadow-md" : ""} ${
           !visible ? "-translate-y-full" : "translate-y-0"
@@ -46,7 +44,7 @@ const Navbar = ({ variant }) => {
       >
         <div>
           <Link to="/">
-            <img src={logo} alt="Logo" className="w-32 sm:w-52 " />
+            <img src={logo} alt="Logo" className="w-40 sm:w-52 " />
           </Link>
         </div>
 

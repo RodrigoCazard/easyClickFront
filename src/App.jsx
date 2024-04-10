@@ -32,9 +32,9 @@ function App() {
               <ScrollToTop />
               <AnimatePresence mode="wait">
                 <AppRoutes />
-                <NewCartDrawer></NewCartDrawer>
+
                 <ToastContainer
-                  className={"w-fit text-base md:text-base"}
+                  className={"w-fit text-base md:text-base z-[99999]"}
                   position="bottom-left"
                   autoClose={5000}
                   hideProgressBar={false}
@@ -47,6 +47,7 @@ function App() {
                   theme="light"
                   transition:Slide
                 />
+                <NewCartDrawer></NewCartDrawer>
               </AnimatePresence>
             </HashRouter>
           </CartDrawerProvider>

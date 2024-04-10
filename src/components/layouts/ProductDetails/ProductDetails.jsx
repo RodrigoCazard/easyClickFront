@@ -170,14 +170,15 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
           </Grid>
           <Grid item xs={12} md={!variant ? 5 : 6.5}>
             <div
-              className={` md:mt-0 mt-0 flex-col flex ${!variant ? "gap-14" : "gap-4"
-                }  px-5 py-2`}
+              className={` md:mt-0 mt-0 flex-col flex ${
+                !variant ? "gap-14" : "gap-4"
+              }  px-5 py-2`}
             >
               <div>
                 <div className="flex justify-between mb-2 flex-wrap gap-2">
                   <Link
                     to={`/producto/${paramId || id}`}
-                    className="text-2xl hover:text-brown  text-black cursor-pointer"
+                    className="text-5xl hover:text-brown font-bold text-black mb-2 cursor-pointer"
                   >
                     {product.name}
                   </Link>
@@ -191,12 +192,13 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                   )}
                 </div>
                 <div
-                  className={`flex justify-between flex-wrap items-center gap-4 text-greyLetter ${!variant ? "text-lg" : "text-base"
-                    }`}
+                  className={`flex justify-between flex-wrap items-center gap-4 text-greyLetter ${
+                    !variant ? "text-lg" : "text-base"
+                  }`}
                 >
-                  <p className="text-2xl">
+                  <p className="text-2xl text-black font-bold">
                     {product.discount !== 0 && (
-                      <span className="line-through mr-2">
+                      <span className="line-through mr-2 text-greyLetter font-light">
                         {originalPrice && originalPrice.toFixed(2)}
                       </span>
                     )}
@@ -233,22 +235,24 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
               </div>
 
               <p
-                className={`text-greyLetter  ${!variant ? "text-lg" : "text-base"
-                  }`}
+                className={`text-greyLetter   font-sans ${
+                  !variant ? "text-lg" : "text-base"
+                }`}
               >
                 {product.description}
               </p>
               <div>
                 <div className="mb-2 flex items-center">
-                  <p className="mr-[22px] text-lg">Tamaño </p>
+                  <p className="mr-[22px] text-lg  font-sans ">Tamaño </p>
                   <div className="flex gap-5">
                     {product?.sizes?.map((i) => (
                       <div
                         key={i.size}
-                        className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${selectedSize === i.size
-                          ? "border-black/[0.5] text-black"
-                          : "text-greyLetter"
-                          }`}
+                        className={`relative border-2  text-sm w-9 h-9 rounded-full flex justify-center items-center cursor-pointer ${
+                          selectedSize === i.size
+                            ? "border-black/[0.5] text-black"
+                            : "text-greyLetter"
+                        }`}
                         onClick={() => handleSizeClick(i.size)}
                       >
                         {i.size[0]}
@@ -260,14 +264,23 @@ const ProductDetails = ({ variant, paramId, handleOpen }) => {
                 <div
                   className={`${!variant ? "mb-5" : "mb-2"} flex items-center`}
                 >
-                  <p className="mr-2 sm:mr-11 text-lg">Color</p>
+                  <p className="mr-2 sm:mr-11 text-lg  font-sans ">Color</p>
                   <div className="flex gap-2 sm:gap-5">
                     {availableColors?.map((color) => (
                       <div
                         key={color.name}
                         className={`relative rounded-full w-9 h-9 cursor-pointer`}
                         style={{ backgroundColor: color.hex }}
-                        onClick={() => handleColorClick(color.name, color.hex, product.sizes.find((i) => i.size === selectedSize).variants.find((i) => i.color === color.name).stock)}
+                        onClick={() =>
+                          handleColorClick(
+                            color.name,
+                            color.hex,
+                            product.sizes
+                              .find((i) => i.size === selectedSize)
+                              .variants.find((i) => i.color === color.name)
+                              .stock
+                          )
+                        }
                       >
                         {selectedColor === color.name && (
                           <svg

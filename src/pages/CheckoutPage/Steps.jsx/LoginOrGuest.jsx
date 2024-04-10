@@ -133,6 +133,7 @@ export const LoginOrGuest = ({ handleStep }) => {
         <div className="w-full mt-5 ">
           <BasicButton
             full
+            onClick={handleLogin}
             title={" Iniciar sesión"}
             fullWidth
             type="submit"

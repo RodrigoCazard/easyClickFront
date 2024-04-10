@@ -50,19 +50,20 @@ const Categories = () => {
   ];
 
   return (
-    <Grid container columnSpacing={8} className="justify-center ">
+    <Grid container spacing={8} className="justify-center ">
       {categories.map((category) => (
         <Grid
           key={category.id}
           item
-          md={2}
+          lg={2.4}
+          md={4}
           sm={6}
           xs={12}
           className="flex"
           data-aos="zoom-in"
           data-aos-delay={`${category.id * 200}`}
         >
-          <div className="relative group w-full">
+          <div className="relative group w-full px-12 md:px-10 lg:px-0">
             <div>
               <img
                 src={category.imgSrc}
@@ -75,10 +76,12 @@ const Categories = () => {
                   </div>
                 </Link>
               </div>
-              <h2 className="text-3xl absolute  text-black ml-auto">
+            </div>
+            <Link to={category.link}>
+              <h2 className="absolute group-hover:text-brown cursor-pointer mt-1 ml-2 text-3xl text-center">
                 {category.title}
               </h2>
-            </div>
+            </Link>
           </div>
         </Grid>
       ))}

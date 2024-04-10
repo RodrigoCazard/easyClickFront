@@ -31,6 +31,9 @@ export default function StackCart() {
   const handleLoginRegister = (isRegistering) => {
     navigate("/ingresar", { state: isRegistering });
   };
+  const handleFavorite = () => {
+    navigate("/perfil", { state: 5 });
+  };
 
   const handleLogout = () => {
     logout();
@@ -42,7 +45,7 @@ export default function StackCart() {
       <Stack direction="row" spacing={4}>
         <SearchDrawer></SearchDrawer>
 
-        <div className="hidden lg:block ">
+        <div className="hidden xl:block ">
           {/* ----------------------------- Menu de perfil ----------------------------- */}
 
           <Menu allowHover>
@@ -201,7 +204,12 @@ export default function StackCart() {
           </Menu>
         </div>
 
-        <div className="hidden lg:block">
+        <div
+          onClick={() => {
+            handleFavorite();
+          }}
+          className="hidden xl:block"
+        >
           {" "}
           <FavoriteBorderOutlinedIcon
             className="hover:scale-110 transform transition-transform duration-300 ease-in-out"
@@ -213,11 +221,11 @@ export default function StackCart() {
           />
         </div>
 
-        <div className="hidden lg:block ">
+        <div className="hidden xl:block ">
           <CartDrawer></CartDrawer>
         </div>
 
-        <div className="lg:hidden block">
+        <div className="xl:hidden block">
           <MenuDrawer></MenuDrawer>
         </div>
       </Stack>

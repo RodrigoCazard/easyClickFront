@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { CircularProgress, Divider, Grid, Slider } from "@mui/material";
 import ItemCard from "../../components/shared/Card/ItemCard";
 import prodImg from "../../../public/assets/imgs/mamut-ymago-3-scaled.jpg";
@@ -15,6 +15,7 @@ import {
 import { useParams } from "react-router-dom";
 import { ProductTitle } from "./ProductTitle";
 import ErrorIcon from "@mui/icons-material/Error";
+import { UserContext } from "../../context/UserContext/UserContext";
 const NewCategoriaItem = ({
   item,
   activeFilters,
@@ -78,6 +79,8 @@ export const ProductList = () => {
   const [columnNumber, setColumnNumber] = useState(3);
   const [isLoading, setIsLoading] = useState(false);
   const [value, setValue] = React.useState([0, 100]);
+
+  const { favoritesIds } = useContext(UserContext);
 
   const applyPriceFilter = () => {
     setActiveFilters((prevFilters) => ({
@@ -614,6 +617,9 @@ export const ProductList = () => {
                             key={`${product._id}a`}
                           >
                             <ItemCard
+                              favorite={favoritesIds.includes(
+                                String(product._id)
+                              )}
                               key={product._id}
                               product={product}
                               paramId={product._id}
