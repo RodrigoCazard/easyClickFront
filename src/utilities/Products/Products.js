@@ -5,27 +5,27 @@ export const getAllProducts = async (
   page,
   categoryId,
   categoryName,
-  filter
+  filter,
+  search
 ) => {
   try {
-    const newColors = filter?.color.toString() || "";
-    const newSizes = filter?.size.toString() || "";
-    const newNews = filter?.news.length || "";
-    const newSales = filter?.sales.length || "";
+    const newColors = filter?.color?.toString() || "";
 
+    const newSizes = filter?.size?.toString() || "";
+    const newNews = filter?.news?.length || "";
+
+    const newSales = filter?.sales?.length || "";
+    const newMinPrice = filter?.minPrice || "";
+    const newMaxPrice = filter?.maxPrice || "";
+    const newSort = filter?.sort || "";
+    const newSearch = !search ? "" : search;
     const newCategoryName = categoryName?.split(" ").join("_") || "";
 
-    const response = categoryName
-      ? await globalFetch(
-          `/products/getAll?limit=${limit}&page=${page}&categoryId=${categoryId}&categoryName=${newCategoryName}&color=${newColors}&size=${newSizes}&price=${filter?.minPrice}-${filter?.maxPrice}&sort=${filter?.sort}&news=${newNews}&sales=${newSales}`,
-          "GET",
-          null
-        )
-      : await globalFetch(
-          `/products/getAll?limit=${limit}&page=${page}`,
-          "GET",
-          null
-        );
+    const response = await globalFetch(
+      `/products/getAll?limit=${limit}&page=${page}&categoryId=${categoryId}&categoryName=${newCategoryName}&color=${newColors}&size=${newSizes}&price=${newMinPrice}-${newMaxPrice}&sort=${newSort}&news=${newNews}&sales=${newSales}&search=${newSearch}`,
+      "GET",
+      null
+    );
 
     return response;
   } catch {

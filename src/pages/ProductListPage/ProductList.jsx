@@ -196,21 +196,22 @@ export const ProductList = () => {
     setIsLoading(true);
 
     !category
-      ? getAllProducts(limit, pagination.page, activeFilters).then((res) => {
-          console.log(res);
-          setProducts([]); // Limpiar productos existentes antes de establecer los nuevos
-          setPagination({
-            hasNextPage: res.payload.hasNextPage,
-            hasPrevPage: res.payload.hasPrevPage,
-            nextPage: res.payload.nextPage,
-            prevPage: res.payload.prevPage,
-            page: res.payload.page,
-            totalProducts: res.payload.totalDocs,
-            totalPages: res.payload.totalPages,
-          });
-          setProducts(res.payload.docs); // Establecer los nuevos productos
-          setIsLoading(false);
-        })
+      ? getAllProducts(limit, pagination.page, null, null, activeFilters).then(
+          (res) => {
+            setProducts([]); // Limpiar productos existentes antes de establecer los nuevos
+            setPagination({
+              hasNextPage: res.payload.hasNextPage,
+              hasPrevPage: res.payload.hasPrevPage,
+              nextPage: res.payload.nextPage,
+              prevPage: res.payload.prevPage,
+              page: res.payload.page,
+              totalProducts: res.payload.totalDocs,
+              totalPages: res.payload.totalPages,
+            });
+            setProducts(res.payload.docs); // Establecer los nuevos productos
+            setIsLoading(false);
+          }
+        )
       : getAllProducts(
           limit,
           pagination.page,

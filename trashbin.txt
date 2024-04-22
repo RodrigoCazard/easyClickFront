@@ -1,3 +1,888 @@
+    
+        first_name: "",
+        last_name: "",
+ 
+  email: "",
+ 
+variant={'primar'}
+ 
+ items-center
+ 
+justify-center 
+ 
+w-75
+ 
+ResetPassword
+ 
+import Header from "../../components/layouts/Header/Header";
+ 
+import { ResetEmail } from "./ResetEmail";
+ 
+import { ResetPassword } from "./ResetPassword";
+ 
+useEffect(()=>{
+    
+})
+ 
+  <Banner />
+
+  <Section content={<SubCategories />}></Section>
+  <Wholesale />
+  <InfinityLogo></InfinityLogo>
+ 
+  <Banner />
+
+  <Section content={<SubCategories />}></Section>
+  <Wholesale />
+  <InfinityLogo></InfinityLogo>
+  <Section content={<MoreInfo />}></Section>
+ 
+  <Section large content={<Categories />}></Section>
+  <Divider />
+  <Section large content={<ItemList></ItemList>}></Section>
+ 
+  const toggleSidebar = () => {
+    setIsOpen(!isOpen);
+  
+  };
+ 
+ toggleSidebar(false);
+ 
+ isOpen,
+ 
+  useEffect(() => {
+    if (isSearch) {
+      search();
+    }
+  }, [isSearch]);
+ 
+, index
+ 
+, index
+ 
+   favorite={favoritesIds.includes(
+               String(product._id)
+             )}
+ 
+  {searchError ? (
+          <p>No se encontraron resultados.</p>
+        ) : (
+          <div>
+            <p className="text-lg font-semibold">Resultados de la búsqueda:</p>
+            <ul>
+              
+            </ul>
+          </div>
+        )}
+ 
+)}
+ 
+{searchError ? (
+          <p>No se encontraron resultados.</p>
+        ) : (
+          <div>
+            <p className="text-lg font-semibold">Resultados de la búsqueda:</p>
+            <ul>
+              {searchResults.map((product, index) => (
+                <li key={index}>{product.name}</li>
+              ))}
+            </ul>
+          </div>
+ 
+     {isSearch && }
+ 
+8
+ 
+   {isOpen && (
+        <div className="absolute bottom-0 left-0 w-full bg-white p-4 border-t border-gray-300">
+          
+        </div>
+      )}
+ 
+  {isOpen && (
+        <div className="absolute bottom-0 left-0 w-full bg-white p-4 border-t border-gray-300">
+         
+        </div>
+      )}
+ 
+/ Limpiar el error al cerrar el cajón
+ 
+// Resetear la búsqueda al cerrar el cajón
+ 
+    console.log("a");
+ 
+ console.log("a");
+ 
+    console.log("a");
+ 
+
+    console.log("a");
+ 
+null
+ 
+ null, null, null,
+ 
+filter?.
+ 
+filter?
+ 
+filter?.
+ 
+null
+ 
+    console.log(search);
+ 
+$search={search}
+ 
+  setIsOpen(false);
+ 
+= categoryName
+      ?
+ 
+const response = categoryName
+      ?
+ 
+ : await globalFetch(
+ 
+         `/products/getAll?limit=${limit}&page=${page}`,
+          "GET",
+          null
+        );
+ 
+  : await globalFetch(
+          `/products/getAll?limit=${limit}&page=${page}`,
+          "GET",
+          null
+        );
+ 
+  const response = categoryName
+      ?
+ 
+
+    console.log("estoy haciendo el filtros");
+ 
+console.log(res);
+ 
+favoritesIds
+ 
+ token
+ 
+  {
+    console.log(favorite);
+  }
+ 
+, favorite 
+ 
+ )}
+ 
+{products.length === 0 ? (
+            <h2>No hay productos en favorito</h2>
+          ) :
+ 
+ // Manejar el error adecuadamente, ya sea mostrando un mensaje o
+        // realizando alguna otra acción.
+ 
+consol
+ 
+   console.log("esto lo hace");
+ 
+products
+ 
+   {" "}
+ 
+(id) => id === product._id
+ 
+String(
+ 
+String(
+ 
+      {console.log(favoritesIds)}
+                            {console.log(product._id)}
+ 
+onsole.log(
+                              favoritesIds.includes((id) => product._id == id)
+                            )
+ 
+favoritesIds.includes((id) => 
+ 
+ === id
+ 
+, favoritesIds 
+ 
+  useEffect(() => {
+    favoritesIds();
+  }, [favorites]);
+ 
+, favorite
+ 
+       getFavoritesIds,
+ 
+ toast.error("Error al agregar a favoritos");
+ 
+  useEffect
+ 
+  const []
+ 
+ setIsFavorite(!isFavorite);
+ 
+  console.log(product);
+ 
+paramId={product._id}
+ 
+, addOrDeleteFavorite
+ 
+, getFavorites
+ 
+aramId
+ 
+  await getFavorites().then((res) => setProducts(res.payload));
+ 
+ // Cambia el estado de favorito primero
+ 
+// Actualiza la lista de productos
+ 
+getFavorites
+ 
+  toggleFavorite={toggleFavorite}
+ 
+ // Dependencia directa de getFavorites
+ 
+toggleFavorite(paramId);
+ 
+toggleFavorite,
+ 
+true
+ 
+isRegistering
+ 
+  const { addOrDeleteFavorite } = useContext(UserContext);
+
+ 
+isFavorite,
+ 
+  // Resto de tu lógica...
+ 
+/ Llama a la función toggleFavorite del padre
+ 
+
+    setUpdateTrigger(!updateTrigger);
+ 
+  const [isFavorite, setIsFavorite] = useState(false);
+  const handleFavorite = () => {
+ 
+  };
+ 
+ // Lógica para agregar/quitar favorito
+    // ...
+
+    // Actualizar el estado updateTrigger para forzar el renderizado del componente padre
+ 
+  const [isFavorite,setIsFavorite] = useState(false);
+ 
+console.log(res);
+ 
+import { CartContext } from "../../../context/CartContext/Cartcontext";
+ 
+then
+ 
+.then
+ 
+rowSpacing={10}
+ 
+pacing={2}
+ 
+"false"
+ 
+FavoriteSection
+ 
+const getFavoritesIds = async
+ 
+      toast.success("Dirección agregada correctamente");
+ 
+pdateOne/add/billing_address
+ 
+
+      const user = response.payload;
+
+      const billing_address = user.billing_address;
+
+      setBilling_address(billing_address);
+
+      setCurrentUser(user);
+ 
+group-hover:hidden transition duration-500 
+ 
+-1/2 -translate-x-1/2
+ 
+d:text-xl
+ 
+ml-2
+ 
+column
+ 
+.toFixed(2)
+ 
+currentCart
+ 
+ console.log(currentCart);
+ 
+& currentCart?.items?.length
+ 
+   className=""
+ 
+     setSession(response.payload);
+ 
+    console.log("holi");
+ 
+res
+ 
+, currentCart
+ 
+ // createSession().then((res) => {
+    //   res &&
+    //     getSession().then((res) => {
+    //       res &&
+    //         getCart().then((res) => {
+    //           console.log(res);
+    //         });
+    //     });
+    // });
+ 
+Cookie
+ 
+    return { message: response.message };
+ 
+  getSession().then((res) =>
+        getCart(res.payload.cart_id).then((res) => console.log(res))
+      );
+ 
+  console.log(cart_id);
+ 
+    getCart(response.payload.cart_id).then((res) => console.log(res));
+ 
+ else
+ 
+.then()
+ 
+, { children)
+ 
+then(res => )
+ 
+ setCurrentCart(response.payload);
+        toast.success("Producto agregado correctamente");
+        return { message: response.message };
+ 
+response.payload.
+ 
+response.payload.
+ 
+response.payload.
+ 
+  const { createCart, mergeCart } = useContext(CartContext);
+ 
+ getCart();
+ 
+message, error, token
+ 
+  console.log(currentCart)
+ 
+ull
+ 
+    </div>
+ 
+<div style={{ textAlign: "center" }}>
+ 
+  <Typography variant="body1">Cargando...</Typography>
+ 
+// Si token está disponible, avanzamos al paso 1
+ 
+    // Verificamos si token ya se resolvió
+ 
+  useEffect(() => {}, [token]);
+ 
+
+  useEffect(() => {
+    setStep();
+    setIsLoading(false);
+  }, [token]);
+ 
+/ Assume loading is complete when token is available
+ 
+// Loading until token is available
+ 
+setIsLoading(true);
+ 
+ setIsLoading(false);
+ 
+  setStep(!token ? 0 : 1);
+ 
+firstStep
+ 
+true
+ 
+|| true
+ 
+html{
+  width: ;
+}
+ 
+body {
+  width: 100vw;
+}
+ 
+ ${
+          variant ? "border-b-0" : "border-b-2"
+        }
+ 
+xs: 2
+ 
+autoFocus
+ 
+text-black
+ 
+text-black
+ 
+ <style>{animationStyles}</style>
+ 
+const animationStyles = `
+  @keyframes changeGradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animatedGradientText {
+    background: linear-gradient(90deg, #FF6B6B 0% , #446b24 25% , #ffff6a 50%, #f06023 75%, #00C9FF 100%);
+    background-size: 300% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: changeGradient 5s ease infinite;
+  }
+`;
+ 
+  <Link to={"/productos/kids"}>
+            <Item
+              sx={{
+                borderRadius: "0px",
+                outline: "none",
+                boxShadow: "none",
+                backgroundColor: "transparent",
+              }}
+            >
+              <p className="font-bubbleGum font-bold text-4xl animatedGradientText transition-all  group flex gap-1">
+                <span className=" transition-all  ">K</span>
+                <span className=" transition-all ">i</span>
+                <span className=" transition-all ">d</span>
+                <span className=" transition-all ">s</span>
+              </p>
+            </Item>
+          </Link>
+ 
+.length
+ 
+import { Link } from "react-router-dom";
+ 
+, setEmptyCart
+ 
+  useEffect(() => {
+    console.log(currentCart);
+  }, [currentCart.length === 0]);
+
+ 
+  <Grid item xs={5}>
+                    <p className="text-sm text-greyLetter   "> $200</p>
+                  </Grid>
+ 
+<Grid item xs={7}>
+                <p className="text-sm text-greyLetter">Producto 2 x2</p>
+              </Grid>
+              <Grid item xs={5}>
+                <p className="text-sm text-greyLetter   "> $200</p>
+              </Grid>
+ 
+ <Grid item xs={5}>
+                <p className="text-sm text-greyLetter   "> $200</p>
+              </Grid>
+              <Grid item xs={7}>
+                <p className="text-sm text-greyLetter">Producto 2 x2</p>
+              </Grid>
+              <Grid item xs={5}>
+                <p className="text-sm text-greyLetter   "> $200</p>
+              </Grid>
+ 
+  <div
+            onClick={() => {
+              setIsBillingAddress(true);
+              handleClickOpen();
+            }}
+            className="flex flex-col mt-12 justify-center text-center   items-center h-full cursor-pointer transition hover:scale-105 hover:text-brown"
+          >
+            <AddCircleOutlineIcon sx={{ fontSize: 50 }}></AddCircleOutlineIcon>
+            <h3>Agregar una nueva direccion</h3>
+          </div>
+ 
+p></p>
+ 
+ handleClose={handleClose}
+ 
+const handleContinue = () => {
+    handle
+}
+
+ 
+method="POST"
+ 
+action="#"
+ 
+mt-12
+ 
+mt-5 
+ 
+Registrarse
+ 
+onClick={handleLoginAndRegister}
+ 
+ </>
+ 
+  <>
+ 
+  } 
+      
+ 
+} else if (
+        e.target.name === "first_name" ||
+        e.target.name === "last_name"
+      ) 
+ 
+ else if (e.target.name === "email") {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]: e.target.value.toLowerCase(),
+        });
+ 
+else {
+      if (e.target.name === "confirm_password") {
+        setConfirm_password(e.target.value);
+      }
+ 
+ }
+ 
+ if (!showRegister) {
+ 
+else {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]: e.target.value,
+        });
+      }
+ 
+{
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]:
+            e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1),
+        });
+ 
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+ 
+  const toggleRepeatPasswordVisibility = () => {
+    setShowRepeatPassword((prevShowRepeatPassword) => !prevShowRepeatPassword);
+  };
+ 
+createSession,
+ 
+register,
+ 
+  navigate("/");
+ 
+       if (!showRegister) {
+ 
+}
+ 
+else {
+          const errorMessage = validateUserRegistration(
+            userToRegister,
+            confirm_password
+          );
+          if (errorMessage) {
+            toast.error(errorMessage);
+            setIsLoading(false);
+          } else {
+            register(userToRegister)
+              .then((res) => {
+                if (!res.errors) {
+                  toast.success(res.message);
+                  handleShowRegister();
+                  setUserToRegister({
+                    email: "",
+                    password: "",
+                    first_name: "",
+                    last_name: "",
+                  });
+                  setConfirm_password("");
+                } else {
+                  if (Array.isArray(res.errors)) {
+                    res.errors.map((error) => {
+                      toast.error(error);
+                    });
+                  } else toast.error(res.errors);
+                }
+              })
+              .finally(() => {
+                setIsLoading(false);
+              });
+          }
+        }
+ 
+AndRegister
+ 
+ deleteSession, createSession,
+ 
+deleteSession,
+ 
+<TextField title></TextField>
+ 
+LoginOrGuest
+ 
+ const navigate = useNavigate();
+ 
+navigate("/");
+ 
+0: <LoginOrGuest></LoginOrGuest>
+ 
+   3: 
+ 
+  handleClose();
+ 
+    toast.success(res.message);
+ 
+    toast.success(res.message);
+ 
+    return response;
+ 
+    return response;
+ 
+  }
+ 
+     {
+ 
+  if (response.statusCode === 200 || response.statusCode === 201)
+ 
+  }
+ 
+    {
+ 
+  if (response.statusCode === 200 || response.statusCode === 201)
+ 
+    return res;
+ 
+ return res;
+ 
+pons
+ 
+ return response;
+ 
+es
+ 
+hipping
+ 
+ handleClose();
+ 
+console.log("entro a shipping");
+ 
+     console.log("entro a billing");
+ 
+  console.log("hola");
+ 
+  if (res.statusCode === 200) {
+ 
+ }
+ 
+  if (res.statusCode === 200) {
+ 
+.catch((res) => {
+            if (res.statusCode !== 200)
+              toast.error("Error al agregar la dirección de envío");
+          });
+ 
+.catch((res) => {
+            if (res.statusCode !== 200)
+              toast.error("Error al agregar la dirección de envío");
+          }
+ 
+de envío
+ 
+return response;
+ 
+errro
+ 
+error
+ 
+ return response;
+ 
+   console.log("hola");
+ 
+console.log("hola 2");
+ 
+// Deshabilita el botón cuando se alcanza el límite
+ 
+  console.log("hola");
+ 
+console.log("entro");
+ 
+  const { addShippingAddress, addBillingAddress } = useContext(UserContext);
+ 
+ addShippingAddress={addShippingAddress}
+          addBillingAddress={addBillingAddress}
+ 
+   deleteAddress,
+ 
+    shipping_addresses,
+        billing_address
+ 
+ addShippingAddress,
+    addBillingAddress,
+ 
+  addShippingAddress,
+  addBillingAddress,
+ 
+   addShippingAddress,
+    addBillingAddress,
+ 
+ addShippingAddress={addShippingAddress}
+            addBillingAddress={addBillingAddress}
+ 
+address
+ 
+address
+ 
+.then(() => handleAddAddress()
+ 
+(address) => {
+ 
+handleClose,
+ 
+handleClose={handleClose}
+ 
+/ Cierra el formulario después de agregar la dirección
+ 
+ handleClose();
+ 
+ handleClose();
+ 
+   deleteAddress,
+ 
+shipping_addresses,
+    billing_address,
+ 
+   deleteAddress,
+ 
+ shipping_addresses,
+        billing_address,
+ 
+ addShippingAddress,
+  addBillingAddress,
+ 
+ <DialogActions>
+       
+        </DialogActions>
+ 
+
+          <button type="submit">Subscribe</button>
+ 
+ <DialogTitle>Subscribe</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            To subscribe to this website, please enter your email address here.
+            We will send updates occasionally.
+          </DialogContentText>
+        </DialogContent>
+ 
+ <TextField
+            autoFocus
+            required
+            margin="dense"
+            id="name"
+            name="email"
+            label="Email Address"
+            type="email"
+            fullWidth
+            variant="standard"
+          />
+ 
+PaperProps={{
+          component: 'form',
+          onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
+            event.preventDefault();
+            const formData = new FormData(event.currentTarget);
+            const formJson = Object.fromEntries((formData as any).entries());
+            const email = formJson.email;
+            console.log(email);
+            handleClose();
+          },
+        }}
+ 
+  console.log(currentUser.billing_address.length);
+ 
+   console.log(currentUser.billing_address);
+ 
+length
+ 
+=== 0
+ 
+  console.log(currentUser.billing_addresses);
+ 
+.length
+ 
+div>
+ 
+ </div>
+ 
+import ShippingAddressForm from "./ShippingAddressForm"; 
+ 
+ console.log(newPage);
+ 
+|| 1
+ 
+index
+ 
+{console.log(currentUser.billing_address[0])}
+ 
+billing_currentUser.
+ 
+address.
+ 
+overflow-y-scroll
+ 
+overflow-x-hidden
+ 
+<p className="text-base text-greyLetter mb-6  ">
+          Elije tu direccion de envio
+        </p>
+ 
+jusfify-center
+ 
+titl
+ 
+oMax
+ 
+ console.log(currentUser);
+    console.log(currentUser.billing_address);
+    console.log(currentUser.shipping_addresses);
+ 
+</div>
+ 
+      {address.address}
+ 
+AddressCardaaaa
+ 
     console.log(currentUser.shipping_addresses);
  
 AddressStep

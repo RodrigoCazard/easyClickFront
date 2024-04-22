@@ -26,6 +26,7 @@ export default function Carousel() {
           left: "3rem",
           transform: "translateY(-50%)",
           color: "grey",
+
           zIndex: 100,
           "&:hover": {
             color: "black",
@@ -53,6 +54,7 @@ export default function Carousel() {
     autoplaySpeed: 3500,
     infinite: true,
     speed: 1000,
+    arrows: false,
     slidesToShow: 1,
     slidesToScroll: 1,
     responsive: [

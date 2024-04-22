@@ -21,7 +21,8 @@ import {
 import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 
 import { UserContext } from "../../../context/UserContext/UserContext";
-const ItemCard = ({ product, paramId, variant, favorite }) => {
+import { toast } from "react-toastify";
+const ItemCard = ({ product, paramId, variant }) => {
   const isNewProduct = () => {
     const currentDate = new Date(); // Obtener la fecha actual
     const productDate = new Date(product.date_created);
@@ -30,16 +31,24 @@ const ItemCard = ({ product, paramId, variant, favorite }) => {
 
     return differenceInDays < 30;
   };
-  {
-    console.log(favorite);
-  }
-  const [isFavorite, setIsFavorite] = useState(favorite);
 
-  const { addOrDeleteFavorite } = useContext(UserContext);
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const { addOrDeleteFavorite, token, favoritesIds } = useContext(UserContext);
 
   const [isLoading, setIsLoading] = useState(false);
 
+  useEffect(() => {
+    if (favoritesIds.includes(product._id)) setIsFavorite(true);
+    else setIsFavorite(false);
+  }, [favoritesIds, token]);
+
   const toggleFavorite = async () => {
+    if (!token) {
+      toast.error("Debes ingresar para agregar a favoritos");
+      return 0;
+    }
+
     setIsLoading(true);
 
     await addOrDeleteFavorite(product._id)

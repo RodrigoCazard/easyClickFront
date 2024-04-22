@@ -7,7 +7,8 @@ import BasicButton from "../../../components/core/Button/BasicButton";
 import { toast } from "react-toastify";
 
 export const PersonalInfoSection = () => {
-  const { currentUser, update, checkSession } = useContext(UserContext);
+  const { currentUser, update, sendChangePassword, sendChangeEmail } =
+    useContext(UserContext);
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -16,6 +17,16 @@ export const PersonalInfoSection = () => {
     last_name: currentUser.last_name,
     display_name: currentUser.display_name,
   });
+
+  const handleChangePassword = () => {
+    setIsLoading(true);
+    sendChangePassword().finally(() => setIsLoading(false));
+  };
+
+  const handleChangeEmail = () => {
+    setIsLoading(true);
+    sendChangeEmail().finally(() => setIsLoading(false));
+  };
 
   const updateUser = () => {
     setIsLoading(true);
@@ -117,14 +128,19 @@ export const PersonalInfoSection = () => {
           de un correo electronico
         </h2>
         <div className="flex flex-wrap gap-10 mt-10 justify-center lg:justify-start">
-          <BasicButton
-            title={"Cambiar contraseña"}
-            className="mt-5"
-          ></BasicButton>
-          <BasicButton
-            title={"Cambiar correo electronico"}
-            className="mt-5"
-          ></BasicButton>
+          <div onClick={handleChangePassword}>
+            <BasicButton
+              full
+              title={"Cambiar contraseña"}
+              className="mt-5"
+            ></BasicButton>
+          </div>
+          <div onClick={handleChangeEmail}>
+            <BasicButton
+              title={"Cambiar correo electronico"}
+              className="mt-5"
+            ></BasicButton>
+          </div>
         </div>
       </Grid>
     </Grid>

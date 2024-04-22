@@ -221,6 +221,7 @@ export const UserProvider = ({ children }) => {
 
     if (response.statusCode === 200 || response.statusCode === 201) {
       toast.success("Sesión cerrada correctamente");
+      setFavoritesIds([]);
       setCurrentUser(null);
       setToken(null);
       setId(null);
@@ -286,9 +287,104 @@ export const UserProvider = ({ children }) => {
     }
   };
 
+  const sendChangePassword = async () => {
+    try {
+      const response = await globalFetch(
+        `/users/sendResetPassword`,
+        "POST",
+        null,
+        null
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        toast.success(response.message);
+      } else {
+        toast.error(response.errors);
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
+
+  const resetPassword = async (data) => {
+    console.log(data);
+    try {
+      const response = await globalFetch(
+        `/users/resetPassword`,
+        "POST",
+        null,
+        data
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        setFavoritesIds([]);
+        setCurrentUser(null);
+        setToken(null);
+        setId(null);
+        updateSession();
+        return { code: 1, message: response.message };
+      } else if (response.statusCode === 400) {
+        return { code: 2, message: response.errors };
+      } else {
+        return { code: -1, message: response.errors };
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
+
+  const sendChangeEmail = async () => {
+    try {
+      const response = await globalFetch(
+        `/users/sendResetEmail`,
+        "POST",
+        null,
+        null
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        toast.success(response.message);
+      } else {
+        toast.error(response.errors);
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
+
+  const resetEmail = async (data) => {
+    console.log(data);
+    try {
+      const response = await globalFetch(
+        `/users/resetEmail`,
+        "POST",
+        null,
+        data
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        setFavoritesIds([]);
+        setCurrentUser(null);
+        setToken(null);
+        setId(null);
+        updateSession();
+        return { code: 1, message: response.message };
+      } else if (response.statusCode === 400) {
+        return { code: 2, message: response.errors };
+      } else {
+        return { code: -1, message: response.errors };
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
   return (
     <UserContext.Provider
       value={{
+        sendChangeEmail,
+        resetEmail,
+        resetPassword,
+        sendChangePassword,
         favoritesIds,
         getFavoritesIds,
         getFavorites,

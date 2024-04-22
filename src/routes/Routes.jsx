@@ -15,6 +15,9 @@ import { ProductListPage } from "../pages/ProductListPage/ProductListPage.jsx";
 import { CartContext } from "../context/CartContext/Cartcontext.jsx";
 import { SessionContext } from "../context/SessionContext/SessionContext.jsx";
 import { CheckoutPage } from "../pages/CheckoutPage/CheckoutPage.jsx";
+import { ResetPasswordPage } from "../pages/ResetPasswordEmail/ResetPasswordPage.jsx";
+import { ResetEmailPage } from "../pages/ResetPasswordEmail/ResetEmailPage.jsx";
+
 export default function AppRoutes() {
   const location = useLocation();
 
@@ -49,12 +52,15 @@ export default function AppRoutes() {
       <Route path="/producto/:id" element={<ProductPage />} />
       <Route path="/productos" element={<ProductListPage />} />
       <Route path="/productos/:category" element={<ProductListPage />} />
+      <Route path="/cambiar/contraseña/:key" element={<ResetPasswordPage />} />
+      <Route path="/cambiar/email/:key" element={<ResetEmailPage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route
         path="/productos/:category/:subCategory"
         element={<ProductListPage />}
       />
       <Route path="/proximamente" element={<ComingSoonPage />} />
+
       {/* <Route path="/test" element={<Test />} /> */}
       <Route path="/ingresar" element={<LoginRegisterPage />}></Route>
       <Route path="*" element={<Navigate to="/" />} />
