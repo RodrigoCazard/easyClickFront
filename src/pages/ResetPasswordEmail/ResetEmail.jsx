@@ -10,7 +10,7 @@ const ResetEmail = ({ keyId }) => {
   console.log(keyId);
   const [isLoading, setIsLoading] = useState(false);
 
-  const { resetPassword } = useContext(UserContext);
+  const { resetEmail } = useContext(UserContext);
 
   const [emailChange, setEmailChange] = useState({
     password: "",
@@ -32,22 +32,21 @@ const ResetEmail = ({ keyId }) => {
   const handleChangePassword = async (e) => {
     setIsLoading(true);
     e.preventDefault();
-    resetPassword(emailChange)
+    resetEmail(emailChange)
       .then((res) => {
         if (res.code === 1) {
-          toast.success("Contraseña cambiada correctamente");
+          toast.success("Correo electronico cambiado correctamente");
           navigate("/ingresar");
         } else if (res.code === 2) {
           res.message.map((error) => toast.error(error));
         } else {
           navigate("/perfil");
           toast.error(
-            "Hubo un error, solicite nuevamente el cambio de contraseña"
+            "Hubo un error, solicite nuevamente el cambio de correo electronico"
           );
         }
       })
       .finally(() => setIsLoading(false));
-    console.log("Implementar lógica para cambiar la contraseña");
   };
 
   return (

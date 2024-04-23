@@ -4,11 +4,15 @@ import SearchIcon from "@mui/icons-material/Search";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { getAllProducts } from "../../../../utilities/Products/Products";
 import ItemCard from "../../../shared/Card/ItemCard";
+import { toast } from "react-toastify";
+import { Grid } from "@mui/material";
+import BasicButton from "../../../core/Button/BasicButton";
 
+//el inverso es la clave de tu exito
 const SearchDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isSearch, setIsSearch] = useState(false);
+
   const [searchResults, setSearchResults] = useState([]);
   const [searchError, setSearchError] = useState(false);
 
@@ -21,13 +25,18 @@ const SearchDrawer = () => {
   };
 
   const search = async () => {
-    setIsSearch(true);
+    setSearchResults([]);
+    if (searchQuery === "") {
+      toast.error("Debe ingresar algo que buscar");
+      setSearchError(false);
+      return 0;
+    }
+
     console.log("Búsqueda realizada:", searchQuery);
     const res = await getAllProducts(5, 1, null, null, {}, searchQuery);
     console.log(res);
-    if (res && res.payload && res.payload.docs.length === 0) {
-      setSearchError(true);
-      setIsSearch;
+    if (res.payload.docs.length === 0) {
+      setSearchError(false);
     } else {
       setSearchResults(res.payload.docs);
       setSearchError(true);
@@ -44,10 +53,8 @@ const SearchDrawer = () => {
   const toggleSidebar = () => {
     toggleBodyScroll(!isOpen);
     setIsOpen(!isOpen);
-    if (!isOpen) {
-      setIsSearch(false);
-      setSearchError(false);
-    }
+
+    setSearchError(false);
   };
 
   return (
@@ -68,9 +75,7 @@ const SearchDrawer = () => {
         ></div>
       )}
       <div
-        className={`flex items-center justify-center absolute top-0 h-[250px] transition-all lg:h-[400px] ${
-          isSearch && "lg:h-[600px]"
-        }  w-full left-0 bg-white z-20 transform transition-transform duration-300 ease-in-out ${
+        className={`flex items-center justify-center absolute top-0  search h-[140p x]  lg:h-[210px]   w-full left-0 bg-white z-20 transform transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-y-0" : "-translate-y-full"
         }`}
       >
@@ -80,13 +85,7 @@ const SearchDrawer = () => {
         >
           <HighlightOffIcon fontSize="large" />
         </button>
-        <div
-          className={`${
-            searchError
-              ? "absolute -translate-y-48 transition-all duration-500"
-              : "-translate-y-0 transition-all duration-500"
-          } w-[90%] lg:w-[50%] text-greyLetter `}
-        >
+        <div className={`transition-all w-[90%] lg:w-[50%] text-greyLetter `}>
           <p className="mb-5">¿Qué estás buscando?</p>
           <div className="relative">
             <input
@@ -104,16 +103,27 @@ const SearchDrawer = () => {
             </button>
           </div>
         </div>
-        {/* <div>
-          {searchResults.map((product) => (
-            <ItemCard
-              key={product._id}
-              product={product}
-              paramId={product._id}
-            />
-          ))}
-        </div> */}
       </div>
+      <Grid
+        container
+        columnSpacing={4}
+        className={`${
+          !searchError
+            ? "lg:-translate-y-[850px] h:-translate-y-[810px]"
+            : "translate-y-0"
+        } lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[130px]  lg:pt-[220px] px-10 `}
+      >
+        {searchResults.map((product) => (
+          <Grid key={product._id} item xs={2.4}>
+            <ItemCard product={product} paramId={product._id} />
+          </Grid>
+        ))}
+        <Grid item xs={12} className="flex items-center justify-center ">
+          <div className="mb-6">
+            <BasicButton title={"Ver mas resultados"} />
+          </div>
+        </Grid>
+      </Grid>
     </div>
   );
 };

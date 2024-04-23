@@ -137,6 +137,7 @@ export const PersonalInfoSection = () => {
           </div>
           <div onClick={handleChangeEmail}>
             <BasicButton
+              full
               title={"Cambiar correo electronico"}
               className="mt-5"
             ></BasicButton>

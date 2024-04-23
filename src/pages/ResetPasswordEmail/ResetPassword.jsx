@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { TextField } from "../../components/core/Input/TextField";
 import BasicButton from "../../components/core/Button/BasicButton";
 import { Backdrop, CircularProgress } from "@mui/material";
@@ -45,14 +45,17 @@ const ResetPassword = ({ keyId }) => {
 
   const navigate = useNavigate();
 
+  const [isComplete, setIsComplete] = useState(false);
+
+  useEffect(() => {}, [isComplete]);
+
   const handleChangePassword = async (e) => {
     setIsLoading(true);
     e.preventDefault();
     resetPassword(passwordChange)
       .then((res) => {
         if (res.code === 1) {
-          toast.success("Contraseña cambiada correctamente");
-          navigate("/ingresar");
+          setIsComplete(true);
         } else if (res.code === 2) {
           res.message.map((error) => toast.error(error));
         } else {
@@ -76,73 +79,77 @@ const ResetPassword = ({ keyId }) => {
           <CircularProgress color="warning" size={60} thickness={3} />
         </Backdrop>
       )}
-      <form
-        className="flex flex-col w-[600px] mx-auto mt-20"
-        onSubmit={handleChangePassword}
-      >
-        <div className="relative">
-          <TextField
-            label={"Contraseña anterior"}
-            name={"oldPassword"}
-            type={showOldPassword ? "text" : "password"}
-            value={passwordChange.oldPassword}
-            onChange={handleOnChange}
-            placeholder={"Ingrese tu contraseña anterior"}
-          />
-          <button
-            onClick={() => toggleVisibility("password")}
-            className="absolute top-1/2 -translate-y-1/2 right-4"
-            size="sm"
-            type="button"
-          >
-            {showOldPassword ? "Ocultar" : "Mostrar"}
-          </button>
-        </div>
-        <div className="relative">
-          <TextField
-            label={"Nueva contraseña"}
-            name={"newPassword"}
-            type={showNewPassword ? "text" : "password"}
-            value={passwordChange.newPassword}
-            onChange={handleOnChange}
-            placeholder={"Ingrese tu nueva contraseña"}
-          />
-          <button
-            onClick={() => toggleVisibility("password")}
-            className="absolute top-1/2 -translate-y-1/2 right-4"
-            size="sm"
-            type="button"
-          >
-            {showNewPassword ? "Ocultar" : "Mostrar"}
-          </button>
-        </div>
-        <div className="relative">
-          <TextField
-            label={"Repetir nueva contraseña"}
-            name={"confirmNewPassword"}
-            type={showRepeatPassword ? "text" : "password"}
-            value={passwordChange.confirmNewPassword}
-            onChange={handleOnChange}
-            placeholder={"Repite tu nueva contraseña"}
-          />
-          <button
-            onClick={() => toggleVisibility("password")}
-            className="absolute top-1/2 -translate-y-1/2 right-4"
-            size="sm"
-            type="button"
-          >
-            {showRepeatPassword ? "Ocultar" : "Mostrar"}
-          </button>
-        </div>
-        <div className="mt-5">
-          <BasicButton
-            title={"Cambiar contraseña"}
-            type="submit"
-            full
-            fullWidth
-          />
-        </div>
-      </form>
+      {isComplete ? (
+        <div>Completito</div>
+      ) : (
+        <form
+          className="flex flex-col w-[600px] mx-auto mt-20"
+          onSubmit={handleChangePassword}
+        >
+          <div className="relative">
+            <TextField
+              label={"Contraseña anterior"}
+              name={"oldPassword"}
+              type={showOldPassword ? "text" : "password"}
+              value={passwordChange.oldPassword}
+              onChange={handleOnChange}
+              placeholder={"Ingrese tu contraseña anterior"}
+            />
+            <button
+              onClick={() => toggleVisibility("password")}
+              className="absolute top-1/2 -translate-y-1/2 right-4"
+              size="sm"
+              type="button"
+            >
+              {showOldPassword ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
+          <div className="relative">
+            <TextField
+              label={"Nueva contraseña"}
+              name={"newPassword"}
+              type={showNewPassword ? "text" : "password"}
+              value={passwordChange.newPassword}
+              onChange={handleOnChange}
+              placeholder={"Ingrese tu nueva contraseña"}
+            />
+            <button
+              onClick={() => toggleVisibility("password")}
+              className="absolute top-1/2 -translate-y-1/2 right-4"
+              size="sm"
+              type="button"
+            >
+              {showNewPassword ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
+          <div className="relative">
+            <TextField
+              label={"Repetir nueva contraseña"}
+              name={"confirmNewPassword"}
+              type={showRepeatPassword ? "text" : "password"}
+              value={passwordChange.confirmNewPassword}
+              onChange={handleOnChange}
+              placeholder={"Repite tu nueva contraseña"}
+            />
+            <button
+              onClick={() => toggleVisibility("password")}
+              className="absolute top-1/2 -translate-y-1/2 right-4"
+              size="sm"
+              type="button"
+            >
+              {showRepeatPassword ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
+          <div className="mt-5">
+            <BasicButton
+              title={"Cambiar contraseña"}
+              type="submit"
+              full
+              fullWidth
+            />
+          </div>
+        </form>
+      )}
     </>
   );
 };
