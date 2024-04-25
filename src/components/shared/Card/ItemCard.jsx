@@ -24,7 +24,7 @@ import { UserContext } from "../../../context/UserContext/UserContext";
 import { toast } from "react-toastify";
 const ItemCard = ({ product, paramId, variant }) => {
   const isNewProduct = () => {
-    const currentDate = new Date(); // Obtener la fecha actual
+    const currentDate = new Date();
     const productDate = new Date(product.date_created);
     const differenceInTime = currentDate.getTime() - productDate.getTime();
     const differenceInDays = differenceInTime / (1000 * 3600 * 24);

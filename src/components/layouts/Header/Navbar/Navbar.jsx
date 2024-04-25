@@ -31,7 +31,7 @@ const Navbar = ({ variant }) => {
   return (
     <div className={`${variant && "h-24"} `}>
       <div
-        className={` flex items-center w-screen justify-between z-50 transition-all  px-4 md:px-12 ${
+        className={` flex items-center w-screen justify-between z-30 transition-all  px-4 md:px-12 ${
           fondoNegro ? "py-1 " : "py-4 "
         }   duration-300 ease-in  ${variant ? "shadow-md" : ""} ${
           !visible ? "-translate-y-full" : "translate-y-0"

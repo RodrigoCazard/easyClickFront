@@ -97,7 +97,7 @@ const ItemList = ({ variant }) => {
           {!variant ? "Nuestros productos" : "Relacionados"}
         </p>
         {!variant && (
-          <div className="flex gap-2 mb-10 mt-5 ">
+          <div className="flex gap-2 mb-10 mt-5 flex-wrap justify-center">
             {buttons.map((button) => (
               <button
                 key={button.id}

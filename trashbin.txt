@@ -1,3 +1,263 @@
+ow
+ 
+-mt-10
+ 
+bg-black 
+ 
+className="mt-[220px]  lg:mt-[300px] "
+ 
+alse
+ 
+res && res.payload && 
+ 
+res && res.payload &&
+ 
+setSearchError(false);
+ 
+  if (!isOpen) {
+ 
+      searchError(true);
+ 
+searchError(false);
+ 
+setSearching(true);
+ 
+  const [searching, setSearching] = useState(false);
+ 
+    setSearching(false);
+ 
+      setSearching(false);
+ 
+  const [searching, setSearching] = useState(false);
+ 
+  setSearchQuery("");
+ 
+   setSearching(false);
+ 
+setSearchError(false);
+ 
+absolute 
+ 
+absolute 
+ 
+ ${searchError }
+ 
+transition-all
+ 
+${
+          searchError && "lg:h-[150px] "
+        }
+ 
+${
+         
+          }
+ 
+   searchError
+              ? "absolute transition-all duration-500"
+              : "-translate-y-0 transition-all duration-500"
+ 
+-translate-y-20 
+ 
+${
+          searchError && "lg:h-[600px] "
+        }
+ 
+{
+ 
+transition-all
+ 
+  setIsSearch(false);
+ 
+  const [isSearch, setIsSearch] = useState(false);
+ 
+setIsSearch(false);
+ 
+ setIsSearch(true);
+ 
+ setIsSearch(true);
+ 
+  setIsSearch;
+ 
+  useEffect(() => {
+    toast.error("Error en la busqueda");
+  }, [searchError]);
+ 
+    console.log("Implementar lógica para cambiar la contraseña");
+ 
+assword
+ 
+    <TextField
+          label={"Email anterior"}
+          name={"oldEmail"}
+          value={emailChange.oldEmail}
+          onChange={handleOnChange}
+          placeholder={"Ingrese tu correo electronico anterior"}
+        />
+ 
+    oldEmail: "",
+ 
+ type={showOldPassword ? "text" : "password"}
+ 
+type={showNewPassword ? "text" : "password"}
+ 
+     type={showRepeatPassword ? "text" : "password"}
+ 
+    <button
+            onClick={() => toggleVisibility("password")}
+            className="absolute top-1/2 -translate-y-1/2 right-4"
+            size="sm"
+            type="button"
+          >
+            {showRepeatPassword ? "Ocultar" : "Mostrar"}
+          </button>
+        </div>
+ 
+       <div className="relative">
+ 
+   <button
+            onClick={() => toggleVisibility("password")}
+            className="absolute top-1/2 -translate-y-1/2 right-4"
+            size="sm"
+            type="button"
+          >
+            {showNewPassword ? "Ocultar" : "Mostrar"}
+          </button>
+        </div>
+ 
+   <div className="relative">
+ 
+ <button
+            onClick={() => toggleVisibility("password")}
+            className="absolute top-1/2 -translate-y-1/2 right-4"
+            size="sm"
+            type="button"
+          >
+            {showOldPassword ? "Ocultar" : "Mostrar"}
+          </button>
+        </div>
+ 
+ <div className="relative">
+ 
+  const toggleVisibility = (field) => {
+    if (field === "password") {
+      setShowOldPassword((prevShowPassword) => !prevShowPassword);
+    } else if (field === "newPassword") {
+      setShowNewPassword((prevShowRepeatPassword) => !prevShowRepeatPassword);
+    } else if (field === "confirmNewPassword") {
+      setShowRepeatPassword(
+        (prevShowRepeatPassword) => !prevShowRepeatPassword
+      );
+    }
+  };
+ 
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+ 
+
+import { ResetEmailPage } from "../pages/ResetPasswordEmail/ResetEmailPage.jsx";
+ 
+import {
+  ResetPasswordEmail,
+  ResetPasswordPage,
+} from "../pages/ResetPasswordEmail/ResetPasswordPage.jsx";
+ 
+import ResetPassword from "./ResetPassword";
+ 
+import ResetEmail from "./ResetEmail";
+ 
+  : (
+        <Section content={<ResetEmail />}></Section>
+      )}
+ 
+  {isPassword ? (
+ 
+)
+ 
+Email
+ 
+Email
+ 
+1
+ 
+ontraseña cambiada correctamente
+ 
+toast.error(
+ 
+ogin
+ 
+ response.errors.map((error) => {
+          toast.error(error);
+        });
+ 
+|| response.statusCode === 201
+ 
+() => navigate("/perfil")
+ 
+  console.log(key);
+ 
+.then((res) => toast.success(res.message));
+ 
+onsole.log
+ 
+checkSession
+ 
+ setIsLoading(true);
+   const errorMessage = validateUserUpdate(user);
+   if (errorMessage) {
+     toast.error(errorMessage);
+     setIsLoading(false);
+   } else {
+     update(user).finally(() => {
+       setIsLoading(false);
+     });
+   }
+ 
+mt-4
+ 
+   </div>
+ 
+     <div className="relative">
+ 
+ <label className="block text-gray-700 mb-2">Contraseña</label>
+ 
+ console.log(
+      passwordChange.confirmNewPassword,
+      passwordChange.newPassword,
+      passwordChange.oldPassword
+    );
+ 
+  // Aquí debes implementar la lógica para cambiar la contraseña
+    // Puedes realizar la validación de la contraseña anterior,
+    // la coincidencia de las nuevas contraseñas, etc.
+ 
+  if (!showRegister) {
+      setUserToLogin({ ...userToLogin, [e.target.name]: e.target.value });
+    } else {
+      if (e.target.name === "confirm_password") {
+        setConfirm_password(e.target.value);
+      } else if (e.target.name === "email") {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]: e.target.value.toLowerCase(),
+        });
+      } else if (
+        e.target.name === "first_name" ||
+        e.target.name === "last_name"
+      ) {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]:
+            e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1),
+        });
+      } else {
+        setUserToRegister({
+          ...userToRegister,
+          [e.target.name]: e.target.value,
+        });
+      }
+    }
+ 
     
         first_name: "",
         last_name: "",
