@@ -6,6 +6,7 @@ import ProfilePage from "../pages/ProfilePage/ProfilePage";
 import ProductPage from "../pages/ProductPage/ProductPage";
 
 import { UserContext } from "../context/UserContext/UserContext.jsx";
+import { ProductContext } from "../context/ProductContext/ProductContext.jsx";
 import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx";
 import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
 // import { Test } from "../components/Test/Test.jsx";
@@ -20,6 +21,8 @@ import { ResetEmailPage } from "../pages/ResetPasswordEmail/ResetEmailPage.jsx";
 
 export default function AppRoutes() {
   const location = useLocation();
+
+  const { consultNewProducts, newProductsIds } = useContext(ProductContext);
 
   const { currentUser, checkSession, getFavoritesIds } =
     useContext(UserContext);
@@ -37,6 +40,9 @@ export default function AppRoutes() {
 
   useEffect(() => {
     createSession().then((res) => console.log(currentCart));
+    if (newProductsIds.length === 0) {
+      consultNewProducts().then((res) => console.log(res));
+    }
   }, []);
 
   useEffect(() => {
