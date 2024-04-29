@@ -1,3 +1,388 @@
+    try {
+        const response = await globalFetch(`/users/forgotP`, "POST", null, {
+          code: code,
+        });
+        if (response.statusCode !== 200) {
+          response.errors.map((error) => {
+            toast.error(error);
+          });
+        } else {
+          toast.success(response.message);
+          setPageState("codeValidated");
+        }
+      } catch (error) {
+        console.log(error);
+      }
+ 
+/ Estado inicial: idle
+ 
+  e.preventDefault();
+    // Lógica para cambiar la contraseña
+ 
+</div>
+ 
+   <div className="relative">
+ 
+className="relative"
+ 
+(prevShowRepeatPassword) => !prev
+ 
+(prevShowRepeatPassword) => 
+ 
+ onSubmit={handleChangePassword}
+ 
+  if (field === "password") {
+      setShowOldPassword((prevShowPassword) => !prevShowPassword);
+    } else 
+ 
+   confirmNewPassword: "",
+    key: keyId || "",
+ 
+ponse
+ 
+toast.success(res.message);
+ 
+ console.log(emai)
+ 
+ponse
+ 
+ponse
+ 
+Validated
+ 
+ // Una vez enviado el correo, cambia el estado de la página a "code"
+ 
+console.log(code);
+ 
+console.log(code);
+ 
+// Asignar el estado code al valor del input
+ 
+   onChage={()=>{
+                    
+                }}
+ 
+      value={email}
+ 
+ onChange={}
+ 
+<p className="text-center">
+                Se ha enviado un código de verificación a tu correo electrónico
+                para recuperar tu contraseña. Si no has recibido el correo
+                electrónico en unos minutos, puedes hacer clic en el botón{" "}
+                <span className="underline text-brown cursor-pointer ">
+                  Reenviar
+                </span>
+                .
+              </p>
+            </div>
+            <div className="flex justify-center mt-10 flex-col items-center">
+ 
+  color: "brown",
+ 
+ color: "lightskyblue",
+ 
+ backgroundColor: "black",
+ 
+    padding: 9,
+                  border: "1px solid black",
+                  width: "35px",
+ 
+  style={{display:'flex',gap}}
+ 
+display:'flex',
+ 
+   marginLeft: 8,
+ 
+   style={{ display: "flex", gap: 2 }}
+ 
+import { reactCodeInput } from "CodeInputField.scss";
+ 
+  inputStyle={{ padding: 1 }}
+ 
+style={{padding:'4'}
+ 
+ const props = {
+    inputStyle: {
+      fontFamily: "monospace",
+      margin: "4px",
+      MozAppearance: "textfield",
+      width: "15px",
+      borderRadius: "3px",
+      fontSize: "14px",
+      height: "26px",
+      paddingLeft: "7px",
+      backgroundColor: "black",
+      color: "lightskyblue",
+      border: "1px solid lightskyblue",
+    },
+    inputStyleInvalid: {
+      fontFamily: "monospace",
+      margin: "4px",
+      MozAppearance: "textfield",
+      width: "15px",
+      borderRadius: "3px",
+      fontSize: "14px",
+      height: "26px",
+      paddingLeft: "7px",
+      backgroundColor: "black",
+      color: "red",
+      border: "1px solid red",
+    },
+  };
+ 
+  className: reactCodeInput,
+ 
+import { reactCodeInput } from "CodeInputField.scss";
+ 
+ por favor revisa tu bandeja de
+                entrada y spam. Si aún no lo has recibido,
+ 
+div
+ 
+Ingresar codigo
+ 
+      onSubmit={handleChangeEmail}
+ 
+ // Una vez enviado el correo, cambia el estado de la página a "code"
+ 
+// Renderizar solo cuando el estado es "code"
+ 
+
+      {/* Agrega más condiciones para renderizar otros estados si es necesario */}
+ 
+/*
+ 
+email
+ 
+then((res) => {
+        if (res.code === 1) {
+          setIsComplete(true);
+        } else if (res.code === 2) {
+          res.message.map((error) => toast.error(error));
+        } else {
+          navigate("/perfil");
+          toast.error(
+            "Hubo un error, solicite nuevamente el cambio de contraseña"
+          );
+        }
+      })
+ 
+import { TextField } from "@mui/material";
+ 
+ntraseña
+ 
+    {showOldPassword ? "Ocultar" : "Mostrar"}
+          </button>
+ 
+  <button
+            onClick={() => toggleVisibility("password")}
+            className="absolute top-1/2 -translate-y-1/2 right-4"
+            size="sm"
+            type="button"
+          >
+ 
+ ...prevPasswordEmail,
+      [name]: value
+ 
+hange
+ 
+   <div className="relative">
+                <TextField
+                  label={"Nueva contraseña"}
+                  name={"newPassword"}
+                  type={showNewPassword ? "text" : "password"}
+                  value={passwordChange.newPassword}
+                  onChange={handleOnChange}
+                  placeholder={"Ingrese tu nueva contraseña"}
+                />
+                <button
+                  onClick={() => toggleVisibility("password")}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                  type="button"
+                >
+                  {showNewPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
+              <div className="relative">
+                <TextField
+                  label={"Repetir nueva contraseña"}
+                  name={"confirmNewPassword"}
+                  type={showRepeatPassword ? "text" : "password"}
+                  value={passwordChange.confirmNewPassword}
+                  onChange={handleOnChange}
+                  placeholder={"Repite tu nueva contraseña"}
+                />
+                <button
+                  onClick={() => toggleVisibility("password")}
+                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  size="sm"
+                  type="button"
+                >
+                  {showRepeatPassword ? "Ocultar" : "Mostrar"}
+                </button>
+              </div>
+ 
+   : (
+ 
+   {isComplete ? (
+            <div>Completito</div>
+          ) 
+ 
+ForgotPassword
+ 
+esetEmail keyId={key}
+ 
+    href="#"
+ 
+onClick={moveForgot}
+ 
+   if (!currentUser) {
+      return <Navigate to="/ingresar" />;
+    }
+ 
+PFAlvarez-React/login
+ 
+
+  return <Route {...rest} element={element} />;
+ 
+      </PrivateRoute>
+ 
+  <PrivateRoute>
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+  // Si el usuario no está autenticado, redirigir a la página de inicio de sesión
+ 
+Private
+ 
+Private
+ 
+Private
+ 
+send
+ 
+      setFavoritesIds([]);
+        setCurrentUser(null);
+        setToken(null);
+        setId(null);
+        updateSession();
+ 
+      setFavoritesIds([]);
+        setCurrentUser(null);
+        setToken(null);
+        setId(null);
+ 
+ console.log(data);
+ 
+  const handleResize = () => checkIsMobile();
+ 
+  setIsMobile(bool);
+ 
+    console.log(bool);
+    console.log(isMobile);
+ 
+const 
+ 
+console.log(window.innerWidth <= 700);
+ 
+false
+ 
+console.log(window.innerWidth);
+ 
+const [isMobile, setIsMobile] = useState(false);
+ 
+// Cerrar el drawer si la pantalla es móvil
+ 
+flex 
+ 
+// Obtener la fecha actual
+ 
+// Limpia el evento al desmontar el componente
+ 
+ // Suscríbete al evento resize para actualizar el estado si cambia el tamaño de la ventana
+
+ 
+/ Al montar el componente, comprueba si es móvil
+ 
+/ Ajusta este valor según lo que consideres como resolución móvil
+ 
+async
+ 
+ setIsloading(true);
+    setSearchResults([]);
+    if (searchQuery === "") {
+      toast.error("Debe ingresar algo que buscar");
+      setSearchError(false);
+      setIsloading(false);
+      return 0;
+    }
+
+    console.log("Búsqueda realizada:", searchQuery);
+    const res = await getAllProducts(5, 1, null, null, {}, searchQuery);
+    console.log(res);
+    if (res.payload.docs.length === 0) {
+      setSearchError(false);
+      toast.error("No se encontraron resultados");
+    } else {
+      setSearchResults(res.payload.docs);
+      setSearchError(true);
+    }
+    setSearchQuery("");
+    setIsloading(false);
+ 
+h:
+ 
+h:
+ 
+cd
+ 
+   {isLoading && (
+  
+
+      )}
+ 
+       </Backdrop>
+ 
+    <Backdrop
+          sx={{
+            color: "#fff",
+            zIndex: (theme) => theme.zIndex.drawer + 1,
+          }}
+          open={isLoading}
+        >
+ 
+ top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+ 
+     top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            position: "absolute",
+            height: "100%",
+ 
+   </>
+ 
+ <>
+ 
 ow
  
 -mt-10

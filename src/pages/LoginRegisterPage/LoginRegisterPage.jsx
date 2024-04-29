@@ -4,7 +4,7 @@ import BasicButton from "../../components/core/Button/BasicButton";
 import logo from "../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import { UserContext } from "../../context/UserContext/UserContext";
 import { Slide, toast } from "react-toastify";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import BackButton from "../../components/core/Button/BackButton.jsx";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -235,12 +235,12 @@ const PaginaInicioSesionRegistro = () => {
             </div>
 
             <div className="text-right mt-2">
-              <a
-                href="#"
+              <Link
+                to={"/olvidar/contraseña"}
                 className="text-sm font-semibold text-gray-700 hover:text-black focus:text-black"
               >
                 ¿Olvidaste tu contraseña?
-              </a>
+              </Link>
             </div>
             <div onClick={handleLoginAndRegister} className="w-full mt-5 ">
               <BasicButton

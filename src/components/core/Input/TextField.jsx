@@ -9,6 +9,7 @@ export const TextField = ({
   small,
   noRequired,
   variant,
+  type,
 }) => {
   const handleOnchange = (e) => {
     onChange(e);
@@ -20,7 +21,7 @@ export const TextField = ({
         {!noRequired && <span className="text-proRed ">*</span>}
       </label>
       <input
-        type="text"
+        type={type || "text"}
         name={name}
         id=""
         value={value}

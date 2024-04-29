@@ -353,7 +353,6 @@ export const UserProvider = ({ children }) => {
   };
 
   const resetEmail = async (data) => {
-    console.log(data);
     try {
       const response = await globalFetch(
         `/users/resetEmail`,
@@ -378,9 +377,52 @@ export const UserProvider = ({ children }) => {
       console.log(res);
     }
   };
+
+  const sendForgotPassword = async (email) => {
+    console.log(email);
+    try {
+      const response = await globalFetch(
+        `/users/sendForgotPassword`,
+        "POST",
+        null,
+        { email: email }
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        toast.success(response.message);
+      } else {
+        toast.error(response.errors);
+      }
+      return response;
+    } catch (res) {
+      console.log(res);
+    }
+  };
+  const forgotPassword = async (data) => {
+    try {
+      const response = await globalFetch(
+        `/users/forgotPassword`,
+        "POST",
+        null,
+        data
+      );
+
+      if (response.statusCode === 200 || response.statusCode === 201) {
+        return { code: 1, message: response.message };
+      } else if (response.statusCode === 400) {
+        return { code: 2, message: response.errors };
+      } else {
+        return { code: -1, message: response.errors };
+      }
+    } catch (res) {
+      console.log(res);
+    }
+  };
   return (
     <UserContext.Provider
       value={{
+        forgotPassword,
+        sendForgotPassword,
         sendChangeEmail,
         resetEmail,
         resetPassword,
