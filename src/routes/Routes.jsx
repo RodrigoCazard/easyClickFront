@@ -4,6 +4,7 @@ import HomePage from "../pages/HomePage/HomePage";
 import ProfilePage from "../pages/ProfilePage/ProfilePage";
 import ProductPage from "../pages/ProductPage/ProductPage";
 import { UserContext } from "../context/UserContext/UserContext.jsx";
+import { ProductContext } from "../context/ProductContext/ProductContext.jsx";
 import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx";
 import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
 import { useLocation } from "react-router-dom";
@@ -20,6 +21,12 @@ import { ForgotPasswordPage } from "../pages/ResetPasswordEmail/ForgotPasswordPa
 
 export default function AppRoutes() {
   const location = useLocation();
+<<<<<<< HEAD
+=======
+
+  const { consultNewProducts, newProductsIds } = useContext(ProductContext);
+
+>>>>>>> 64b34ae6e42a03cae2efb9c4a38e0e79871daeef
   const { currentUser, checkSession, getFavoritesIds } =
     useContext(UserContext);
   const [isChecking, setIsChecking] = useState(false);
@@ -35,6 +42,9 @@ export default function AppRoutes() {
 
   useEffect(() => {
     createSession().then((res) => console.log(currentCart));
+    if (newProductsIds.length === 0) {
+      consultNewProducts().then((res) => console.log(res));
+    }
   }, []);
 
   useEffect(() => {

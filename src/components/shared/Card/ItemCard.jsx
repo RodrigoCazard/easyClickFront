@@ -8,6 +8,8 @@ import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import { useContext, useEffect, useState } from "react";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 
+import { ProductContext } from "../../../context/ProductContext/ProductContext.jsx";
+
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { Link } from "react-router-dom";
@@ -23,13 +25,15 @@ import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 import { UserContext } from "../../../context/UserContext/UserContext";
 import { toast } from "react-toastify";
 const ItemCard = ({ product, paramId, variant }) => {
-  const isNewProduct = () => {
-    const currentDate = new Date();
-    const productDate = new Date(product.date_created);
-    const differenceInTime = currentDate.getTime() - productDate.getTime();
-    const differenceInDays = differenceInTime / (1000 * 3600 * 24);
 
-    return differenceInDays < 30;
+  const { newProductsIds } = useContext(ProductContext);
+
+  const isNewProduct = () => {
+
+    const isNew = newProductsIds.includes(product._id);
+
+    return isNew ? true : false;
+
   };
 
   const [isFavorite, setIsFavorite] = useState(false);
@@ -92,6 +96,8 @@ const ItemCard = ({ product, paramId, variant }) => {
     setColors([...colorSet]);
 
     setColorsHexs([...colorHexSet]);
+
+
   }, [product]);
 
   return (
@@ -108,9 +114,8 @@ const ItemCard = ({ product, paramId, variant }) => {
         className="rounded-none"
       >
         <DialogBody
-          className={`h-[482px] relative ${
-            width <= 899 ? "overflow-y-scroll" : "overflow-y-hidden"
-          }`}
+          className={`h-[482px] relative ${width <= 899 ? "overflow-y-scroll" : "overflow-y-hidden"
+            }`}
         >
           <ProductDetails
             variant={true}
@@ -118,9 +123,8 @@ const ItemCard = ({ product, paramId, variant }) => {
             handleOpen={handleOpen}
           ></ProductDetails>
           <div
-            className={`absolute top-0 ${
-              width <= 899 ? "left-0" : `right-0`
-            } w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg`}
+            className={`absolute top-0 ${width <= 899 ? "left-0" : `right-0`
+              } w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg`}
             onClick={handleOpen}
           >
             <CloseRoundedIcon />
@@ -140,9 +144,8 @@ const ItemCard = ({ product, paramId, variant }) => {
 
         {isNewProduct() && (
           <div
-            className={`  ${
-              product.discount ? "top-14" : "top-4"
-            } absolute z-50 px-2 py-1  left-4 bg-green text-white text-base`}
+            className={`  ${product.discount ? "top-14" : "top-4"
+              } absolute z-50 px-2 py-1  left-4 bg-green text-white text-base`}
           >
             Nuevo
           </div>
@@ -282,14 +285,13 @@ const ItemCard = ({ product, paramId, variant }) => {
                 ""
               )}
               <span
-                className={`text-gray-800 font-notoBold ${
-                  product.discount ? "ml-3" : "ml-0"
-                }`}
+                className={`text-gray-800 font-notoBold ${product.discount ? "ml-3" : "ml-0"
+                  }`}
               >
                 <span className={`text-gray-800 font-notoBold `}>Desde </span>$
                 {Math.abs(
                   (product.min_price * product.discount) / 100 -
-                    product.min_price
+                  product.min_price
                 ).toFixed(2)}
               </span>
             </p>
