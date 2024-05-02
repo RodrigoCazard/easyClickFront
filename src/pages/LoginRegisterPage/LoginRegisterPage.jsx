@@ -132,21 +132,42 @@ const PaginaInicioSesionRegistro = () => {
       setUserToLogin({ ...userToLogin, [e.target.name]: e.target.value });
     } else {
       if (e.target.name === "confirm_password") {
-        setConfirm_password(e.target.value);
+        // Validar longitud máxima de 50 caracteres para la contraseña de confirmación
+        if (e.target.value.length <= 50) {
+          setConfirm_password(e.target.value);
+        }
+      } else if (e.target.name === "password") {
+        // Validar longitud máxima de 50 caracteres para la contraseña
+        if (e.target.value.length <= 50) {
+          setUserToRegister({
+            ...userToRegister,
+            [e.target.name]: e.target.value,
+          });
+        }
       } else if (e.target.name === "email") {
-        setUserToRegister({
-          ...userToRegister,
-          [e.target.name]: e.target.value.toLowerCase(),
-        });
+        // Validar longitud máxima de 50 caracteres para el correo electrónico
+        if (e.target.value.length <= 50) {
+          setUserToRegister({
+            ...userToRegister,
+            [e.target.name]: e.target.value.toLowerCase(),
+          });
+        }
       } else if (
         e.target.name === "first_name" ||
         e.target.name === "last_name"
       ) {
-        setUserToRegister({
-          ...userToRegister,
-          [e.target.name]:
-            e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1),
-        });
+        // Validar solo letras y espacios en blanco para nombre y apellido
+        if (/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]*$/.test(e.target.value)) {
+          // Validar longitud máxima de 50 caracteres para nombre y apellido
+          if (e.target.value.length <= 50) {
+            setUserToRegister({
+              ...userToRegister,
+              [e.target.name]:
+                e.target.value.charAt(0).toUpperCase() +
+                e.target.value.slice(1),
+            });
+          }
+        }
       } else {
         setUserToRegister({
           ...userToRegister,
