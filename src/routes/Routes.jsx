@@ -8,7 +8,7 @@ import { ProductContext } from "../context/ProductContext/ProductContext.jsx";
 import LoginRegisterPage from "../pages/LoginRegisterPage/LoginRegisterPage.jsx";
 import ComingSoonPage from "../pages/ComingSoonPage/ComingSoonPage.jsx";
 import { useLocation } from "react-router-dom";
-import ScrollToTop from "../utilities/ScrollToTop/ScrollToTop.jsx";
+
 import { ProductListPage } from "../pages/ProductListPage/ProductListPage.jsx";
 import { CartContext } from "../context/CartContext/Cartcontext.jsx";
 import { SessionContext } from "../context/SessionContext/SessionContext.jsx";

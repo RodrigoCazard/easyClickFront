@@ -8,16 +8,18 @@ import { toast } from "react-toastify";
 import { Backdrop, CircularProgress, Grid } from "@mui/material";
 import BasicButton from "../../../core/Button/BasicButton";
 import { Navigate, useNavigate } from "react-router-dom";
+import useScreenSize from "../../../../hooks/useScreenSize/useScreenSize";
 
-//el inverso es la clave de tu exito
 const SearchDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-
   const [searchResults, setSearchResults] = useState([]);
   const [searchError, setSearchError] = useState(false);
-
   const [isLoading, setIsloading] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [limit, setLimit] = useState(5);
+
+  const screenSize = useScreenSize();
 
   const toggleBodyScroll = (lock) => {
     if (lock) {
@@ -27,22 +29,30 @@ const SearchDrawer = () => {
     }
   };
 
-  const [isMobile, setIsMobile] = useState(false);
+  const navigate = useNavigate();
 
   const checkIsMobile = () => {
-    setIsMobile(window.innerWidth <= 700);
+    setIsMobile(screenSize.width <= 800);
+    console.log(isMobile);
+  };
+
+  const changeLimit = () => {
+    if (screenSize.width < 1536) setLimit(4);
+    else if (screenSize.width < 1200) setLimit(2);
+    else if (screenSize.width < 900) setLimit(2);
+    else if (screenSize.width < 620) setLimit(1);
+    else setLimit(5);
   };
 
   useEffect(() => {
     checkIsMobile();
-
+    changeLimit();
     window.addEventListener("resize", checkIsMobile);
     return () => {
       window.removeEventListener("resize", checkIsMobile);
     };
-  }, []);
+  });
 
-  const navigate = useNavigate();
   const search = async () => {
     setIsloading(true);
     setSearchResults([]);
@@ -50,12 +60,10 @@ const SearchDrawer = () => {
       toast.error("Debe ingresar algo que buscar");
       setSearchError(false);
       setIsloading(false);
-      return 0;
+      return;
     }
 
-    console.log("Búsqueda realizada:", searchQuery);
-    const res = await getAllProducts(3, 1, null, null, {}, searchQuery);
-    console.log(res);
+    const res = await getAllProducts(limit, 1, null, null, {}, searchQuery);
     if (res.payload.docs.length === 0) {
       setSearchError(false);
       toast.error("No se encontraron resultados");
@@ -84,7 +92,6 @@ const SearchDrawer = () => {
   const toggleSidebar = () => {
     toggleBodyScroll(!isOpen);
     setIsOpen(!isOpen);
-
     setSearchError(false);
   };
 
@@ -143,11 +150,10 @@ const SearchDrawer = () => {
             !searchError
               ? "lg:-translate-y-[850px] -translate-y-[810px]"
               : "translate-y-0"
-          } lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 `}
+          } overflow-y-scroll lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 `}
         >
-          {/* 2.4 */}
           {searchResults.map((product) => (
-            <Grid key={product._id} item xs={2.4}>
+            <Grid key={product._id} item xl={2.4} lg={3} md={4} sm={6} xs={12}>
               {" "}
               <ItemCard product={product} paramId={product._id} />
             </Grid>
