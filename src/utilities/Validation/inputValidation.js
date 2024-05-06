@@ -50,7 +50,7 @@ const isPasswordValid = (name) => {
 };
 
 const isPhoneValid = (phone) => {
-  if (typeof phone !== "string" || phone.length > 7 || phone.length < 10) {
+  if (typeof phone !== "string" || phone.length < 8 || phone.length > 9) {
     return false;
   }
 
@@ -79,7 +79,7 @@ const arePasswordsMatching = (password1, password2) => {
   return true;
 };
 
-export const validateUserRegistration = (formData, confirm_password) => {
+export const validateUserRegistration = (formData) => {
   if (!isAllFieldsComplete(formData)) {
     return "Debe completar todos los campos";
   }
@@ -98,7 +98,7 @@ export const validateUserRegistration = (formData, confirm_password) => {
   if (!isPasswordValid(formData.password)) {
     return "La contraseña debe tener 8 o más caracteres";
   }
-  if (!arePasswordsMatching(formData.password, confirm_password)) {
+  if (!arePasswordsMatching(formData.password, formData.confirm_password)) {
     return "Las contraseñas no coinciden";
   }
   return null;
