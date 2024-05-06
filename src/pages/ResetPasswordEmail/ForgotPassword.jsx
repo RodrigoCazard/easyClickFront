@@ -97,6 +97,7 @@ const ForgotPassword = () => {
     try {
       const response = await globalFetch(`/users/validateCode`, "POST", null, {
         code: code,
+        email: email,
       });
       if (response.statusCode !== 200) {
         response.errors.map((error) => {

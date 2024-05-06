@@ -11,6 +11,7 @@ const SelectField = ({
   small,
   noRequired,
   variant,
+  disabled,
 }) => {
   const handleChange = (e) => {
     onChange(e, name);
@@ -48,6 +49,7 @@ const SelectField = ({
           value: option.isoCode,
           label: option?.name?.replace(" Department", ""),
         }))}
+        isDisabled={disabled}
         placeholder={placeholder}
         styles={customStyles}
       />
