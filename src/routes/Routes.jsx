@@ -21,12 +21,9 @@ import { ForgotPasswordPage } from "../pages/ResetPasswordEmail/ForgotPasswordPa
 
 export default function AppRoutes() {
   const location = useLocation();
-<<<<<<< HEAD
-=======
 
   const { consultNewProducts, newProductsIds } = useContext(ProductContext);
 
->>>>>>> 64b34ae6e42a03cae2efb9c4a38e0e79871daeef
   const { currentUser, checkSession, getFavoritesIds } =
     useContext(UserContext);
   const [isChecking, setIsChecking] = useState(false);
