@@ -6,6 +6,11 @@ import { Backdrop, CircularProgress } from "@mui/material";
 import ReactCodeInput from "react-code-input";
 import { globalFetch } from "../../hooks/useFetch/useFetch";
 import { toast } from "react-toastify";
+import {
+  validateEmail,
+  validatePasswordAndConfirmPassword,
+} from "../../utilities/Validation/inputValidation";
+import { useNavigate } from "react-router-dom";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
@@ -22,21 +27,39 @@ const ForgotPassword = () => {
 
   const handleOnChange = (e) => {
     const { value } = e.target;
-    setEmail(value);
+
+    if (value.length <= 50) {
+      setEmail(value);
+    }
   };
+
+  const navigate = useNavigate();
   const handleOnChangePassword = (e) => {
     const { name, value } = e.target;
-    setPasswordChange((prevPasswordChange) => ({
-      ...prevPasswordChange,
-      [name]: value,
-    }));
+
+    // Validar longitud máxima de 50 caracteres
+    if (value.length <= 50) {
+      setPasswordChange((prevPasswordChange) => ({
+        ...prevPasswordChange,
+        [name]: value,
+      }));
+    }
   };
 
   const changePassword = async () => {
     setIsLoading(true);
-    forgotPassword({ ...passwordChange, email })
-      .then((res) => console.log(res))
-      .finally(() => setIsLoading(false));
+    const errorMessage = validatePasswordAndConfirmPassword(passwordChange);
+    if (errorMessage) {
+      toast.error(errorMessage);
+      setIsLoading(false);
+    } else {
+      forgotPassword({ ...passwordChange, email, code })
+        .then((res) => toast.success(res.message))
+        .finally(() => {
+          setIsLoading(false);
+          navigate("/ingresar");
+        });
+    }
   };
 
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -53,20 +76,23 @@ const ForgotPassword = () => {
 
   const sendEmail = () => {
     setIsLoading(true);
-    sendForgotPassword(email)
-      .then((res) => {
-        if (res.statusCode !== 200) {
-          res.errors.map((error) => {
-            toast.error(error);
-          });
-        } else {
-          setPageState("code");
-        }
-        console.log(res);
-      })
-      .finally(() => setIsLoading(false));
+    const errorMessage = validateEmail(email);
+    if (errorMessage) {
+      toast.error(errorMessage);
+      setIsLoading(false);
+    } else {
+      sendForgotPassword(email)
+        .then((res) => {
+          if (res.statusCode !== 200) {
+            toast.error(res.errors[0]);
+          } else {
+            setPageState("code");
+          }
+          console.log(res);
+        })
+        .finally(() => setIsLoading(false));
+    }
   };
-
   const validateCode = async () => {
     try {
       const response = await globalFetch(`/users/validateCode`, "POST", null, {

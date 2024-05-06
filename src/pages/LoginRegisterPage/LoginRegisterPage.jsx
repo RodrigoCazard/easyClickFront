@@ -21,8 +21,7 @@ const PaginaInicioSesionRegistro = () => {
 
   const { register, login } = useContext(UserContext);
 
-  const { deleteSession, createSession, updateSession } =
-    useContext(SessionContext);
+  const { updateSession } = useContext(SessionContext);
 
   const [isLoading, setIsLoading] = useState(false);
   const [showRegister, setShowRegister] = useState(isRegistering || false);
@@ -33,11 +32,11 @@ const PaginaInicioSesionRegistro = () => {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
-  const [confirm_password, setConfirm_password] = useState("");
+
   const [userToRegister, setUserToRegister] = useState({
     email: "",
     password: "",
-
+    confirm_password: "",
     first_name: "",
     last_name: "",
   });
@@ -84,10 +83,7 @@ const PaginaInicioSesionRegistro = () => {
           });
       }
     } else {
-      const errorMessage = validateUserRegistration(
-        userToRegister,
-        confirm_password
-      );
+      const errorMessage = validateUserRegistration(userToRegister);
       if (errorMessage) {
         toast.error(errorMessage);
         setIsLoading(false);
@@ -100,6 +96,7 @@ const PaginaInicioSesionRegistro = () => {
               setUserToRegister({
                 email: "",
                 password: "",
+                confirm_password: "",
                 first_name: "",
                 last_name: "",
               });
@@ -132,21 +129,45 @@ const PaginaInicioSesionRegistro = () => {
       setUserToLogin({ ...userToLogin, [e.target.name]: e.target.value });
     } else {
       if (e.target.name === "confirm_password") {
-        setConfirm_password(e.target.value);
+        // Validar longitud máxima de 50 caracteres para la contraseña de confirmación
+        if (e.target.value.length <= 50) {
+          setUserToRegister({
+            ...userToRegister,
+            [e.target.name]: e.target.value,
+          });
+        }
+      } else if (e.target.name === "password") {
+        // Validar longitud máxima de 50 caracteres para la contraseña
+        if (e.target.value.length <= 50) {
+          setUserToRegister({
+            ...userToRegister,
+            [e.target.name]: e.target.value,
+          });
+        }
       } else if (e.target.name === "email") {
-        setUserToRegister({
-          ...userToRegister,
-          [e.target.name]: e.target.value.toLowerCase(),
-        });
+        // Validar longitud máxima de 50 caracteres para el correo electrónico
+        if (e.target.value.length <= 50) {
+          setUserToRegister({
+            ...userToRegister,
+            [e.target.name]: e.target.value.toLowerCase(),
+          });
+        }
       } else if (
         e.target.name === "first_name" ||
         e.target.name === "last_name"
       ) {
-        setUserToRegister({
-          ...userToRegister,
-          [e.target.name]:
-            e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1),
-        });
+        // Validar solo letras y espacios en blanco para nombre y apellido
+        if (/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]*$/.test(e.target.value)) {
+          // Validar longitud máxima de 50 caracteres para nombre y apellido
+          if (e.target.value.length <= 50) {
+            setUserToRegister({
+              ...userToRegister,
+              [e.target.name]:
+                e.target.value.charAt(0).toUpperCase() +
+                e.target.value.slice(1),
+            });
+          }
+        }
       } else {
         setUserToRegister({
           ...userToRegister,
@@ -210,7 +231,7 @@ const PaginaInicioSesionRegistro = () => {
 
             <div className="mt-4 relative">
               <label className="block text-gray-700 mb-2">Contraseña</label>
-              <div className="relative">
+              <div className="relative group">
                 {" "}
                 <input
                   type={showPassword ? "text" : "password"}
@@ -220,12 +241,12 @@ const PaginaInicioSesionRegistro = () => {
                   id=""
                   placeholder="Ingrese la contraseña"
                   minLength="6"
-                  className="w-full px-4 py-3 rounded-lg bg-gray-200  border-2 focus:border-black
-                    focus:bg-white focus:outline-none"
+                  className="group w-full px-4 py-3 rounded-lg bg-gray-200  border-2 focus:border-black
+                      focus:bg-white focus:outline-none"
                 />
                 <button
                   onClick={togglePasswordVisibility}
-                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  className="absolute top-1/2 -translate-y-1/2 right-4 bg-gray-200 group-focus:bg-white  z-10"
                   size="sm"
                   type="button"
                 >
@@ -382,7 +403,7 @@ const PaginaInicioSesionRegistro = () => {
                 <button
                   type="button"
                   onClick={togglePasswordVisibility}
-                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  className="absolute top-1/2 -translate-y-1/2 right-4 bg-white z-10"
                   size="sm"
                 >
                   {showPassword ? "Ocultar" : "Mostrar"}
@@ -398,7 +419,7 @@ const PaginaInicioSesionRegistro = () => {
                 <input
                   type={showRepeatPassword ? "text" : "password"}
                   name="confirm_password"
-                  value={confirm_password}
+                  value={userToRegister.confirm_password}
                   onChange={handleOnChange}
                   id=""
                   placeholder="Ingrese la contraseña"
@@ -409,7 +430,7 @@ const PaginaInicioSesionRegistro = () => {
                 <button
                   type="button"
                   onClick={toggleRepeatPasswordVisibility}
-                  className="absolute top-1/2 -translate-y-1/2 right-4"
+                  className="absolute top-1/2 -translate-y-1/2 right-4 bg-white z-10  "
                   size="sm"
                 >
                   {showRepeatPassword ? "Ocultar" : "Mostrar"}

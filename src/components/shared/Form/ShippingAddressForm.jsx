@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Grid } from "@mui/material";
 import { TextField } from "../../../components/core/Input/TextField";
 import { TextAreaField } from "../../../components/core/Input/TextAreaField";
@@ -6,7 +6,8 @@ import BasicButton from "../../../components/core/Button/BasicButton";
 import { validateAddress } from "../../../utilities/Validation/inputValidation";
 import { toast } from "react-toastify";
 import { UserContext } from "../../../context/UserContext/UserContext";
-
+import SelectField from "../../core/Input/SelectField";
+import { Country, State, City } from "country-state-city";
 const ShippingAddressForm = ({
   variant,
   isBillingAddress,
@@ -17,6 +18,8 @@ const ShippingAddressForm = ({
 }) => {
   const { addShippingAddress, addBillingAddress } = useContext(UserContext);
 
+  const [stateCode, setStateCode] = useState("");
+
   const [address, setAddress] = useState({
     state: "",
     location: "",
@@ -26,20 +29,35 @@ const ShippingAddressForm = ({
     commentary: "",
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (e, name) => {
+    if (e.label) {
+      if (name === "state") {
+        setStateCode(e.value);
+        setAddress(address.location == "");
+      }
+      setAddress((prevAddress) => ({
+        ...prevAddress,
+        [name]: e.label,
+      }));
+    } else {
+      const { name, value } = e.target;
 
-    setAddress((prevAddress) => ({
-      ...prevAddress,
-      [name]:
-        name === "phone"
-          ? value
-          : value.charAt(0).toUpperCase() + value.slice(1),
-    }));
+      let updatedValue = value;
+
+      if (name === "phone") {
+        updatedValue = value.replace(/\D/g, "");
+      } else if (name === "name") {
+        updatedValue = value.replace(/[^a-zA-Z\s]/g, "");
+      }
+
+      setAddress((prevAddress) => ({
+        ...prevAddress,
+        [name]: updatedValue.charAt(0).toUpperCase() + updatedValue.slice(1), // Capitalizar la primera letra
+      }));
+    }
   };
 
   const handleSubmit = (e) => {
-    console.log(isBillingAddress);
     e.preventDefault();
 
     const addressToValidate = { ...address };
@@ -83,22 +101,25 @@ const ShippingAddressForm = ({
           ></TextField>
         </Grid>
         <Grid item xs={12} lg={6}>
-          <TextField
+          {/* Usa el nuevo componente SelectField */}
+          <SelectField
             label="Departamento"
-            placeholder="Tu departamento"
             name="state"
-            onChange={handleChange}
+            placeholder="Selecciona un departamento"
             value={address.state}
-          ></TextField>
+            onChange={handleChange}
+            options={State.getStatesOfCountry("UY")}
+          />
         </Grid>
         <Grid item xs={12} lg={6}>
-          <TextField
+          <SelectField
             label="Localidad"
             placeholder="Tu localidad"
             name="location"
             onChange={handleChange}
             value={address.location}
-          ></TextField>
+            options={City.getCitiesOfState("UY", stateCode)}
+          ></SelectField>
         </Grid>
         <Grid item xs={12}>
           <TextField

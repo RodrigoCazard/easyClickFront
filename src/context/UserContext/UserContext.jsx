@@ -29,7 +29,9 @@ export const UserProvider = ({ children }) => {
       password: userData.password,
       first_name: userData.first_name,
       last_name: userData.last_name,
+      confirm_password: userData.confirm_password,
     };
+    console.log(userToRegister);
     try {
       const response = await globalFetch(
         "/users/register",

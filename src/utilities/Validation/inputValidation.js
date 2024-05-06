@@ -18,7 +18,11 @@ const isAllFieldsComplete = (data) => {
 };
 
 const isNameValid = (name) => {
-  if (typeof name !== "string" || name.length < 5) {
+  if (typeof name !== "string" || name.length < 5 || name.length > 50) {
+    return false;
+  }
+
+  if (!/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]*$/.test(name)) {
     return false;
   }
 
@@ -26,7 +30,11 @@ const isNameValid = (name) => {
 };
 
 const isFristLastNameValid = (name) => {
-  if (typeof name !== "string" || name.length < 3) {
+  if (typeof name !== "string" || name.length < 3 || name.length > 50) {
+    return false;
+  }
+
+  if (!/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]*$/.test(name)) {
     return false;
   }
 
@@ -34,7 +42,7 @@ const isFristLastNameValid = (name) => {
 };
 
 const isPasswordValid = (name) => {
-  if (typeof name !== "string" || name.length < 8) {
+  if (typeof name !== "string" || name.length < 8 || name.length > 50) {
     return false;
   }
 
@@ -42,7 +50,7 @@ const isPasswordValid = (name) => {
 };
 
 const isPhoneValid = (phone) => {
-  if (typeof phone !== "string" || phone.length < 9) {
+  if (typeof phone !== "string" || phone.length < 8 || phone.length > 9) {
     return false;
   }
 
@@ -71,7 +79,7 @@ const arePasswordsMatching = (password1, password2) => {
   return true;
 };
 
-export const validateUserRegistration = (formData, confirm_password) => {
+export const validateUserRegistration = (formData) => {
   if (!isAllFieldsComplete(formData)) {
     return "Debe completar todos los campos";
   }
@@ -90,7 +98,7 @@ export const validateUserRegistration = (formData, confirm_password) => {
   if (!isPasswordValid(formData.password)) {
     return "La contraseña debe tener 8 o más caracteres";
   }
-  if (!arePasswordsMatching(formData.password, confirm_password)) {
+  if (!arePasswordsMatching(formData.password, formData.confirm_password)) {
     return "Las contraseñas no coinciden";
   }
   return null;
@@ -168,4 +176,35 @@ export const validateAddress = (formData) => {
   }
 
   return null; // Si todas las validaciones pasan, devuelve null (sin errores)
+};
+export const validateEmail = (formData) => {
+  if (!formData) {
+    return "Debe ingresar el correo electrónico";
+  }
+
+  if (!isEmailValid(formData)) {
+    return "El correo electrónico no es válido";
+  }
+
+  return null; // Si todas las validaciones pasan, devuelve null (sin errores)
+};
+
+export const validatePasswordAndConfirmPassword = (formData) => {
+  if (!isAllFieldsComplete(formData)) {
+    return "Debe completar todo los campos";
+  }
+
+  if (!isPasswordValid(formData.newPassword)) {
+    return "La nueva contraseña debe tener 8 o más caracteres";
+  }
+  if (!isPasswordValid(formData.confirmNewPassword)) {
+    return "La confirmacion de la contraseña debe tener 8 o más caracteres";
+  }
+  if (
+    !arePasswordsMatching(formData.newPassword, formData.confirmNewPassword)
+  ) {
+    return "Las contraseñas no coinciden";
+  }
+
+  return null;
 };
