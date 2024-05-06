@@ -33,7 +33,10 @@ const ShippingAddressForm = ({
     if (e.label) {
       if (name === "state") {
         setStateCode(e.value);
-        setAddress(address.location == "");
+        setAddress((prevAddress) => ({
+          ...prevAddress,
+          location: "",
+        }));
       }
       setAddress((prevAddress) => ({
         ...prevAddress,

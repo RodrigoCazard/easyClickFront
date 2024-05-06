@@ -22,10 +22,6 @@ const isNameValid = (name) => {
     return false;
   }
 
-  if (!/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]*$/.test(name)) {
-    return false;
-  }
-
   return true;
 };
 
