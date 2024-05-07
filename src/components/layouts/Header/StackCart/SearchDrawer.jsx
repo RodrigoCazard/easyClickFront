@@ -25,22 +25,24 @@ const SearchDrawer = () => {
 
   const screenSize = useScreenSize();
 
+  const [activeWindow, setActiveWindow] = useState(null);
+
   const isWindow = {
 
     desktopXl: {
-      active: screenSize.width > 1536,
+      active: screenSize.width > 1534,
       limit: 5
     },
     desktop: {
-      active: screenSize.width <= 1536 && screenSize.width > 1024,
+      active: screenSize.width <= 1534 && screenSize.width > 1198,
       limit: 4
     },
     tablet: {
-      active: screenSize.width > 768 && screenSize.width <= 1024,
+      active: screenSize.width > 898 && screenSize.width <= 1198,
       limit: 3
     },
     mobile: {
-      active: screenSize.width <= 768,
+      active: screenSize.width <= 900,
       limit: 2
     }
 
@@ -62,36 +64,55 @@ const SearchDrawer = () => {
 
   };
 
+  const changeActiveWindow = () => {
+
+    const whichWindow = Object.keys(isWindow).find((key) =>
+      isWindow[key].active
+    );
+
+    if (activeWindow === whichWindow) {
+      return;
+    }
+
+    setActiveWindow(whichWindow);
+    console.log(activeWindow)
+
+  }
+
   const changeLimit = () => {
 
-    const whichWindow = Object.keys(isWindow).find((key) => isWindow[key].active);
-
-    setLimit(isWindow[whichWindow].limit);
-
-    console.log("Limit:", limit);
+    if (activeWindow) {
+      setLimit(isWindow[activeWindow].limit);
+    }
 
   };
 
-  useEffect(() => {
-
-    const result = searchApi();
-
-    if (!result.status) {
-      toast.error(result.error);
-    }
-
-    setSearchError(result.status);
-
-  }, [limit]);
 
   useEffect(() => {
     checkIsMobile();
-    changeLimit();
+    changeActiveWindow();
     window.addEventListener("resize", checkIsMobile);
     return () => {
       window.removeEventListener("resize", checkIsMobile);
     };
   });
+
+  useEffect(() => {
+
+    changeLimit();
+
+  }, [activeWindow]);
+
+
+  useEffect(() => {
+    const result = searchApi();
+
+    if (!result.status) {
+      toast.error(result.error);
+    }
+  }, [limit]);
+
+
 
   const searchApi = async () => {
 
@@ -215,9 +236,9 @@ const SearchDrawer = () => {
           container
           columnSpacing={4}
           className={`${!searchError
-            ? "lg:-translate-y-[720px] -translate-y-[680px]"
+            ? "lg:-translate-y-[820px] -translate-y-[780px]"
             : "translate-y-0"
-            } lg:h-[720px]  h-[680px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 overflow-hidden `}
+            } lg:h-[820px]  h-[780px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 overflow-hidden `}
         >
           {searchResults?.map((product) => (
             <Grid key={product._id} item xl={2.4} lg={3} md={4} sm={6} xs={12}>
@@ -225,22 +246,11 @@ const SearchDrawer = () => {
               <ItemCard product={product} paramId={product._id} />
             </Grid>
           ))}
-
-        </Grid>
-        {/* Quiero hacer que este grid aparezca por debajo del grid anterior */}
-        <Grid
-          container
-          className={`${!searchError
-            ? "lg:-translate-y-[1320px] -translate-y-[1280px]"
-            : "translate-y-0"
-            } lg:h-[720px]  h-[680px] bg-white w-full left-0 top-0 absolute transition-all duration-500 px-10 overflow-hidden `}
-        >
           <Grid item xs={12} className="flex justify-center ">
             <div className="mb-6 absolute bottom-0">
               <BasicButton title={"Ver mas resultados"} />
             </div>
           </Grid>
-
 
         </Grid>
       </div>
