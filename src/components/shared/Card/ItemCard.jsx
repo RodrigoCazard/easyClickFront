@@ -25,15 +25,12 @@ import ProductDetails from "../../layouts/ProductDetails/ProductDetails";
 import { UserContext } from "../../../context/UserContext/UserContext";
 import { toast } from "react-toastify";
 const ItemCard = ({ product, paramId, variant }) => {
-
   const { newProductsIds } = useContext(ProductContext);
 
   const isNewProduct = () => {
-
     const isNew = newProductsIds.includes(product._id);
 
     return isNew ? true : false;
-
   };
 
   const [isFavorite, setIsFavorite] = useState(false);
@@ -96,15 +93,13 @@ const ItemCard = ({ product, paramId, variant }) => {
     setColors([...colorSet]);
 
     setColorsHexs([...colorHexSet]);
-
-
   }, [product]);
 
   return (
     <div
       data-aos="fade-zoom-in"
       data-aos-delay={product?._id * 100}
-      data-aos-offset="300"
+      data-aos-offset="200"
       className={`${variant && "mx-2"} group`}
     >
       <Dialog
@@ -114,8 +109,9 @@ const ItemCard = ({ product, paramId, variant }) => {
         className="rounded-none"
       >
         <DialogBody
-          className={`h-[482px] relative ${width <= 899 ? "overflow-y-scroll" : "overflow-y-hidden"
-            }`}
+          className={`h-[482px] relative ${
+            width <= 899 ? "overflow-y-scroll" : "overflow-y-hidden"
+          }`}
         >
           <ProductDetails
             variant={true}
@@ -123,8 +119,9 @@ const ItemCard = ({ product, paramId, variant }) => {
             handleOpen={handleOpen}
           ></ProductDetails>
           <div
-            className={`absolute top-0 ${width <= 899 ? "left-0" : `right-0`
-              } w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg`}
+            className={`absolute top-0 ${
+              width <= 899 ? "left-0" : `right-0`
+            } w-8 h-8 flex justify-center items-center cursor-pointer bg-black text-white text-lg`}
             onClick={handleOpen}
           >
             <CloseRoundedIcon />
@@ -144,8 +141,9 @@ const ItemCard = ({ product, paramId, variant }) => {
 
         {isNewProduct() && (
           <div
-            className={`  ${product.discount ? "top-14" : "top-4"
-              } absolute z-50 px-2 py-1  left-4 bg-green text-white text-base`}
+            className={`  ${
+              product.discount ? "top-14" : "top-4"
+            } absolute z-50 px-2 py-1  left-4 bg-green text-white text-base`}
           >
             Nuevo
           </div>
@@ -285,13 +283,14 @@ const ItemCard = ({ product, paramId, variant }) => {
                 ""
               )}
               <span
-                className={`text-gray-800 font-notoBold ${product.discount ? "ml-3" : "ml-0"
-                  }`}
+                className={`text-gray-800 font-notoBold ${
+                  product.discount ? "ml-3" : "ml-0"
+                }`}
               >
                 <span className={`text-gray-800 font-notoBold `}>Desde </span>$
                 {Math.abs(
                   (product.min_price * product.discount) / 100 -
-                  product.min_price
+                    product.min_price
                 ).toFixed(2)}
               </span>
             </p>
