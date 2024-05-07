@@ -16,6 +16,7 @@ import { CheckoutPage } from "../pages/CheckoutPage/CheckoutPage.jsx";
 import { ResetPasswordPage } from "../pages/ResetPasswordEmail/ResetPasswordPage.jsx";
 import { ResetEmailPage } from "../pages/ResetPasswordEmail/ResetEmailPage.jsx";
 import { ForgotPasswordPage } from "../pages/ResetPasswordEmail/ForgotPasswordPage.jsx";
+import WoodCagePage from "../pages/WoodCarePage/WoodCagePage.jsx";
 
 // Componente de protección de ruta
 
@@ -91,6 +92,7 @@ export default function AppRoutes() {
         element={<ProductListPage />}
       />
       <Route path="/proximamente" element={<ComingSoonPage />} />
+      <Route path="/cuidado_de_la_madera" element={<WoodCagePage />} />
       <Route path="/ingresar" element={<LoginRegisterPage />} />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
