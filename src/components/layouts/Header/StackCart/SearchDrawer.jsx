@@ -25,6 +25,27 @@ const SearchDrawer = () => {
 
   const screenSize = useScreenSize();
 
+  const isWindow = {
+
+    desktopXl: {
+      active: screenSize.width > 1536,
+      limit: 5
+    },
+    desktop: {
+      active: screenSize.width <= 1536 && screenSize.width > 1024,
+      limit: 4
+    },
+    tablet: {
+      active: screenSize.width > 768 && screenSize.width <= 1024,
+      limit: 3
+    },
+    mobile: {
+      active: screenSize.width <= 768,
+      limit: 2
+    }
+
+  }
+
   const toggleBodyScroll = (lock) => {
     if (lock) {
       document.body.style.overflow = "hidden";
@@ -42,12 +63,26 @@ const SearchDrawer = () => {
   };
 
   const changeLimit = () => {
-    if (screenSize.width < 1536) setLimit(4);
-    else if (screenSize.width < 1200) setLimit(2);
-    else if (screenSize.width < 900) setLimit(2);
-    else if (screenSize.width < 620) setLimit(1);
-    else setLimit(5);
+
+    const whichWindow = Object.keys(isWindow).find((key) => isWindow[key].active);
+
+    setLimit(isWindow[whichWindow].limit);
+
+    console.log("Limit:", limit);
+
   };
+
+  useEffect(() => {
+
+    const result = searchApi();
+
+    if (!result.status) {
+      toast.error(result.error);
+    }
+
+    setSearchError(result.status);
+
+  }, [limit]);
 
   useEffect(() => {
     checkIsMobile();
@@ -61,9 +96,9 @@ const SearchDrawer = () => {
   const searchApi = async () => {
 
     const params = {
-      limit,
+      limit: limit ? limit : 5,
       page: 1,
-      search: searchQuery,
+      search: searchQuery ? searchQuery : undefined,
     }
 
     const res = await getSearchProducts(params);
@@ -77,7 +112,7 @@ const SearchDrawer = () => {
 
     setSearchQuery("");
 
-    const status = res.products.length > 0;
+    const status = res.products?.length > 0;
 
     return {
       message: "Búsqueda realizada correctamente",
@@ -180,21 +215,33 @@ const SearchDrawer = () => {
           container
           columnSpacing={4}
           className={`${!searchError
-            ? "lg:-translate-y-[850px] -translate-y-[810px]"
+            ? "lg:-translate-y-[720px] -translate-y-[680px]"
             : "translate-y-0"
-            } lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 `}
+            } lg:h-[720px]  h-[680px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 overflow-hidden `}
         >
-          {searchResults.map((product) => (
+          {searchResults?.map((product) => (
             <Grid key={product._id} item xl={2.4} lg={3} md={4} sm={6} xs={12}>
               {" "}
               <ItemCard product={product} paramId={product._id} />
             </Grid>
           ))}
-          <Grid item xs={12} className="flex items-center justify-center ">
-            <div className="mb-6">
+
+        </Grid>
+        {/* Quiero hacer que este grid aparezca por debajo del grid anterior */}
+        <Grid
+          container
+          className={`${!searchError
+            ? "lg:-translate-y-[1320px] -translate-y-[1280px]"
+            : "translate-y-0"
+            } lg:h-[720px]  h-[680px] bg-white w-full left-0 top-0 absolute transition-all duration-500 px-10 overflow-hidden `}
+        >
+          <Grid item xs={12} className="flex justify-center ">
+            <div className="mb-6 absolute bottom-0">
               <BasicButton title={"Ver mas resultados"} />
             </div>
           </Grid>
+
+
         </Grid>
       </div>
     </>

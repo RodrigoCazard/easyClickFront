@@ -49,7 +49,9 @@ export const ProductProvider = ({ children }) => {
 
             try {
 
-                  const endpoint = `/products/getAll?limit=${params.limit}&page=${params.page}&search=${params.search}`;
+                  const searchQuery = params.search ? `&search=${params.search}` : "";
+
+                  const endpoint = `/products/getAll?limit=${params.limit}&page=${params.page}${searchQuery}`;
 
                   const response = await globalFetch(
                         endpoint,
