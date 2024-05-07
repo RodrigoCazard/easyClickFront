@@ -60,7 +60,6 @@ const SearchDrawer = () => {
 
   const checkIsMobile = () => {
     setIsMobile(screenSize.width <= 800);
-    console.log(isMobile);
 
   };
 
@@ -75,7 +74,6 @@ const SearchDrawer = () => {
     }
 
     setActiveWindow(whichWindow);
-    console.log(activeWindow)
 
   }
 
