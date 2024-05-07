@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
@@ -9,8 +9,12 @@ import { Backdrop, CircularProgress, Grid } from "@mui/material";
 import BasicButton from "../../../core/Button/BasicButton";
 import { Navigate, useNavigate } from "react-router-dom";
 import useScreenSize from "../../../../hooks/useScreenSize/useScreenSize";
+import { ProductContext } from "../../../../context/ProductContext/ProductContext";
 
 const SearchDrawer = () => {
+
+  const { searchProducts, getSearchProducts } = useContext(ProductContext);
+
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -20,6 +24,29 @@ const SearchDrawer = () => {
   const [limit, setLimit] = useState(5);
 
   const screenSize = useScreenSize();
+
+  const [activeWindow, setActiveWindow] = useState(null);
+
+  const isWindow = {
+
+    desktopXl: {
+      active: screenSize.width > 1534,
+      limit: 5
+    },
+    desktop: {
+      active: screenSize.width <= 1534 && screenSize.width > 1198,
+      limit: 4
+    },
+    tablet: {
+      active: screenSize.width > 898 && screenSize.width <= 1198,
+      limit: 3
+    },
+    mobile: {
+      active: screenSize.width <= 900,
+      limit: 2
+    }
+
+  }
 
   const toggleBodyScroll = (lock) => {
     if (lock) {
@@ -33,25 +60,86 @@ const SearchDrawer = () => {
 
   const checkIsMobile = () => {
     setIsMobile(screenSize.width <= 800);
-    console.log(isMobile);
+
   };
 
+  const changeActiveWindow = () => {
+
+    const whichWindow = Object.keys(isWindow).find((key) =>
+      isWindow[key].active
+    );
+
+    if (activeWindow === whichWindow) {
+      return;
+    }
+
+    setActiveWindow(whichWindow);
+
+  }
+
   const changeLimit = () => {
-    if (screenSize.width < 1536) setLimit(4);
-    else if (screenSize.width < 1200) setLimit(2);
-    else if (screenSize.width < 900) setLimit(2);
-    else if (screenSize.width < 620) setLimit(1);
-    else setLimit(5);
+
+    if (activeWindow) {
+      setLimit(isWindow[activeWindow].limit);
+    }
+
   };
+
 
   useEffect(() => {
     checkIsMobile();
-    changeLimit();
+    changeActiveWindow();
     window.addEventListener("resize", checkIsMobile);
     return () => {
       window.removeEventListener("resize", checkIsMobile);
     };
   });
+
+  useEffect(() => {
+
+    changeLimit();
+
+  }, [activeWindow]);
+
+
+  useEffect(() => {
+    const result = searchApi();
+
+    if (!result.status) {
+      toast.error(result.error);
+    }
+  }, [limit]);
+
+
+
+  const searchApi = async () => {
+
+    const params = {
+      limit: limit ? limit : 5,
+      page: 1,
+      search: searchQuery ? searchQuery : undefined,
+    }
+
+    const res = await getSearchProducts(params);
+
+    if (res.errors) {
+      toast.error(res.errors);
+      setSearchError(false);
+    }
+
+    setSearchResults(res.products);
+
+    setSearchQuery("");
+
+    const status = res.products?.length > 0;
+
+    return {
+      message: "Búsqueda realizada correctamente",
+      status: status,
+      error: !status ? "No se han encontraron resultados" : null,
+    };
+
+  };
 
   const search = async () => {
     setIsloading(true);
@@ -63,15 +151,15 @@ const SearchDrawer = () => {
       return;
     }
 
-    const res = await getAllProducts(limit, 1, null, null, {}, searchQuery);
-    if (res.payload.docs.length === 0) {
-      setSearchError(false);
-      toast.error("No se encontraron resultados");
-    } else {
-      setSearchResults(res.payload.docs);
-      setSearchError(true);
+    console.log("Búsqueda realizada:", searchQuery);
+    const result = await searchApi();
+
+    if (!result.status) {
+      toast.error(result.error);
     }
-    setSearchQuery("");
+
+    setSearchError(result.status);
+
     setIsloading(false);
   };
 
@@ -114,9 +202,8 @@ const SearchDrawer = () => {
           ></div>
         )}
         <div
-          className={`flex items-center justify-center absolute top-0  search h-[170px]  lg:h-[210px]   w-full left-0 bg-white z-20 transform transition-transform duration-300 ease-in-out ${
-            isOpen ? "translate-y-0" : "-translate-y-full"
-          }`}
+          className={`flex items-center justify-center absolute top-0  search h-[170px]  lg:h-[210px]   w-full left-0 bg-white z-20 transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-y-0" : "-translate-y-full"
+            }`}
         >
           <button
             className="p-4 absolute right-2 top-1 lg:right-6 lg:top-2 hover:text-black text-black/[0.5] hover:scale-110 transition"
@@ -146,23 +233,23 @@ const SearchDrawer = () => {
         <Grid
           container
           columnSpacing={4}
-          className={`${
-            !searchError
-              ? "lg:-translate-y-[850px] -translate-y-[810px]"
-              : "translate-y-0"
-          } overflow-y-scroll lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 `}
+          className={`${!searchError
+            ? "lg:-translate-y-[820px] -translate-y-[780px]"
+            : "translate-y-0"
+            } lg:h-[820px]  h-[780px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 overflow-hidden `}
         >
-          {searchResults.map((product) => (
+          {searchResults?.map((product) => (
             <Grid key={product._id} item xl={2.4} lg={3} md={4} sm={6} xs={12}>
               {" "}
               <ItemCard product={product} paramId={product._id} />
             </Grid>
           ))}
-          <Grid item xs={12} className="flex items-center justify-center ">
-            <div className="mb-6">
+          <Grid item xs={12} className="flex justify-center ">
+            <div className="mb-6 absolute bottom-0">
               <BasicButton title={"Ver mas resultados"} />
             </div>
           </Grid>
+
         </Grid>
       </div>
     </>
