@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
@@ -8,9 +8,13 @@ import { toast } from "react-toastify";
 import { Backdrop, CircularProgress, Grid } from "@mui/material";
 import BasicButton from "../../../core/Button/BasicButton";
 import { Navigate, useNavigate } from "react-router-dom";
+import { ProductContext } from "../../../../context/ProductContext/ProductContext.jsx";
 
 //el inverso es la clave de tu exito
 const SearchDrawer = () => {
+
+  const { searchProducts, getSearchProducts } = useContext(ProductContext);
+
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -18,6 +22,8 @@ const SearchDrawer = () => {
   const [searchError, setSearchError] = useState(false);
 
   const [isLoading, setIsloading] = useState(false);
+
+  const [limit, setLimit] = useState(5);
 
   const toggleBodyScroll = (lock) => {
     if (lock) {
@@ -42,7 +48,37 @@ const SearchDrawer = () => {
     };
   }, []);
 
+  const searchApi = async () => {
+
+    const params = {
+      limit,
+      page: 1,
+      search: searchQuery,
+    }
+
+    const res = await getSearchProducts(params);
+
+    if (res.errors) {
+      toast.error(res.errors);
+      setSearchError(false);
+    }
+
+    setSearchResults(res.products);
+
+    setSearchQuery("");
+
+    const status = res.products.length > 0;
+
+    return {
+      message: "Búsqueda realizada correctamente",
+      status: status,
+      error: !status ? "No se han encontraron resultados" : null,
+    };
+
+  }
+
   const navigate = useNavigate();
+
   const search = async () => {
     setIsloading(true);
     setSearchResults([]);
@@ -54,16 +90,14 @@ const SearchDrawer = () => {
     }
 
     console.log("Búsqueda realizada:", searchQuery);
-    const res = await getAllProducts(3, 1, null, null, {}, searchQuery);
-    console.log(res);
-    if (res.payload.docs.length === 0) {
-      setSearchError(false);
-      toast.error("No se encontraron resultados");
-    } else {
-      setSearchResults(res.payload.docs);
-      setSearchError(true);
+    const result = await searchApi();
+
+    if (!result.status) {
+      toast.error(result.error);
     }
-    setSearchQuery("");
+
+    setSearchError(result.status);
+
     setIsloading(false);
   };
 
@@ -107,9 +141,8 @@ const SearchDrawer = () => {
           ></div>
         )}
         <div
-          className={`flex items-center justify-center absolute top-0  search h-[170px]  lg:h-[210px]   w-full left-0 bg-white z-20 transform transition-transform duration-300 ease-in-out ${
-            isOpen ? "translate-y-0" : "-translate-y-full"
-          }`}
+          className={`flex items-center justify-center absolute top-0  search h-[170px]  lg:h-[210px]   w-full left-0 bg-white z-20 transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-y-0" : "-translate-y-full"
+            }`}
         >
           <button
             className="p-4 absolute right-2 top-1 lg:right-6 lg:top-2 hover:text-black text-black/[0.5] hover:scale-110 transition"
@@ -139,11 +172,10 @@ const SearchDrawer = () => {
         <Grid
           container
           columnSpacing={4}
-          className={`${
-            !searchError
-              ? "lg:-translate-y-[850px] -translate-y-[810px]"
-              : "translate-y-0"
-          } lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 `}
+          className={`${!searchError
+            ? "lg:-translate-y-[850px] -translate-y-[810px]"
+            : "translate-y-0"
+            } lg:h-[850px]  h-[810px] bg-white w-full left-0 top-0 absolute transition-all duration-500 pt-[170px]  lg:pt-[220px] px-10 `}
         >
           {/* 2.4 */}
           {searchResults.map((product) => (
