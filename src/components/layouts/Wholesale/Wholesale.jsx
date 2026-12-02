@@ -57,7 +57,7 @@ const Wholesale = () => {
     <div className="relative w-full h-[800px] ">
       <div className="bg-black/[0.4] w-full h-full absolute "></div>
       <img
-        src="https://source.unsplash.com/random"
+        src={Img}
         className="w-full h-full object-cover  "
         alt="Wholesale Background"
       ></img>

@@ -13,6 +13,7 @@ import {
   validateUserRegistration,
 } from "../../utilities/Validation/inputValidation.js";
 import { SessionContext } from "../../context/SessionContext/SessionContext.jsx";
+import LoginImg from "../../../public/assets/imgs/LoginRegister/acta.plus-6.jpg";
 const PaginaInicioSesionRegistro = () => {
   const navigate = useNavigate();
 
@@ -194,7 +195,7 @@ const PaginaInicioSesionRegistro = () => {
       )}
       <div className="bg-indigo-600 hidden md:block md:w-1/2 xl:w-2/3 h-screen">
         <img
-          src="https://source.unsplash.com/random"
+          src={LoginImg}
           alt=""
           className="w-full h-full  object-cover"
         />

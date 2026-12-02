@@ -4,6 +4,7 @@ import Logo from "../../../public/assets/imgs/logoEjemplo_coloreado.png";
 import Grid from "@mui/material/Grid";
 import BackButton from "../../components/core/Button/BackButton";
 import { motion } from "framer-motion";
+import ComingSoonImg from "../../../public/assets/imgs/mamut-ymago-3-scaled.jpg";
 
 const ComingSoonPage = () => {
       return (
@@ -53,7 +54,7 @@ const ComingSoonPage = () => {
                         </Grid>
                         <Grid item xs={12} sm={6} className="w-full h-full sm:block hidden">
                               <img
-                                    src="https://source.unsplash.com/random"
+                                    src={ComingSoonImg}
                                     className="w-full h-full object-cover"
                               ></img>
                         </Grid>

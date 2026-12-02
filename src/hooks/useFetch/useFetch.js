@@ -1,42 +1,16 @@
-/* export const fetchProducts = async (sId, limit, page) => {
+import { mockFetch } from "../../mocks/mockApi";
 
-      try {
-
-            const response = sId ? await fetch(`https://pfalvarez-production.up.railway.app/api/products?limit=${limit !== 0 ? limit : 100}&page=${page !== 0 ? page : 1}&query=${sId}`, {
-                  method: 'GET',
-                  credentials: 'include'
-            }) : await fetch('https://pfalvarez-production.up.railway.app/api/products', {
-                  method: 'GET',
-                  credentials: 'include'
-            });
-
-            const products = await response.json();
-
-            if (response.ok) {
-                  return products;
-
-            } else {
-
-                  console.log(products.message)
-
-                  throw new Error(products.message);
-
-            }
-
-      } catch (error) {
-
-
-            console.error(error)
-
-            return error;
-
-      }
-
-}; */
+// MODO DEMO: con USE_MOCKS = true la app NO se conecta a ningún backend,
+// todas las llamadas devuelven datos hardcodeados de src/mocks/.
+// Para volver a usar la API real, poner USE_MOCKS = false.
+const USE_MOCKS = true;
 
 export const globalFetch = async (ENDPOINT, METHOD, TOKEN, BODY) => {
-      const url =
-            import.meta.env.VITE_APP_API_URL_DEV;
+      if (USE_MOCKS) {
+            return mockFetch(ENDPOINT, METHOD, BODY);
+      }
+
+      const url = import.meta.env.VITE_APP_API_URL_DEV;
       try {
             const options = {
                   method: METHOD,

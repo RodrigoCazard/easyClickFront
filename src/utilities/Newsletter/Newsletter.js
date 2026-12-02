@@ -16,8 +16,8 @@ export const suscribeNoRegisted = async (email) => {
       email
     );
 
-    toast.success(res.message);
-    toast.error(res.errors);
+    if (res.errors) toast.error(res.errors[0] || res.message);
+    else toast.success(res.message);
     return res;
   } catch (error) {
     console.error(error);

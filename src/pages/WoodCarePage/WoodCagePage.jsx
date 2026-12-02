@@ -4,6 +4,7 @@ import Navbar from "../../components/layouts/Header/Navbar/Navbar";
 import Footer from "../../components/layouts/Footer/Footer";
 import PageTitle from "../../components/shared/PageTitle/PageTitle";
 import { Grid } from "@mui/material";
+import WoodCareImg from "../../../public/assets/imgs/mamut-ymago-2-scaled.jpg";
 
 const WoodCagePage = () => {
   return (
@@ -73,7 +74,7 @@ const WoodCagePage = () => {
             </Grid>
             <Grid item xs={12} lg={6}>
               <div className="h-[550px] overflow-hidden object-center object-contain">
-                <img src="https://source.unsplash.com/random" alt="" />
+                <img src={WoodCareImg} alt="" />
               </div>
             </Grid>
           </Grid>
